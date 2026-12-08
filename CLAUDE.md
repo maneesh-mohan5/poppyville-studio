@@ -121,6 +121,7 @@ python -m poppyville validate --all [--novelty]
 python -m poppyville render-script <script.json> --srt
 python -m poppyville storyboard <script.json> --max-clip 8
 python -m poppyville animatic <script.json>       # free timing-preview video, never the episode
+python -m poppyville produce <script.json> [--tech-test]   # local production run (docs/production-engine.md)
 python -m poppyville title-check --episode <script.json> --thumb "2-3 words"
 python -m poppyville style-prompts --character sophie
 python -m poppyville plan --n 7 --write

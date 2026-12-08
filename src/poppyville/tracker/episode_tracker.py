@@ -141,6 +141,8 @@ class EpisodeStore:
             raise TrackerError("video must be an .mp4 file")
         if "animatic" in p.name.lower() or "animatics" in {part.lower() for part in p.parts}:
             raise TrackerError("an animatic is a timing draft, not an episode; it can never be recorded as the video")
+        if "techtest" in p.name.lower() or "tech-tests" in {part.lower() for part in p.parts}:
+            raise TrackerError("a tech test uses placeholder art; it can never be recorded as the episode video")
         rec["video_file"] = str(p.resolve())
         if save:
             self.save()
