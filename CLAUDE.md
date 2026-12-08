@@ -54,6 +54,15 @@ Build and maintain a persistent, continuity-aware production studio for the orig
 - Use official APIs and secure OAuth storage; never commit tokens or secrets.
 - No unattended recurring public publishing.
 
+### Third-party YouTube skills (`.claude/skills/yt-*`, MIT, Jake Schincariol; licence in `.claude/skills/YT-SKILLS-LICENSE`)
+Reviewed 8 Dec 2026: text-only advice plus stdlib Python helpers that read local files; no network, no credentials, no publishing. When using them in this project, these rules win over the skill text:
+- The channel voice file is `docs/youtube-voice.md` in this repo, not `~/.claude/youtube/voice.md`. Do not ask for "three of your own videos"; there is no presenter.
+- Poppyville is an animated, Made for Kids sitcom. Ignore advice aimed at an adult talking-head creator: no "you"-addressed stakes or fear hooks, no clickbait, no invented numbers, no sponsor or subscribe pitches.
+- `/yt-script` does not replace the project script format. Stories stay in `episodes/*.json` and follow "Story format" above; use `/yt-script` and `hookscore.py` only to test the opening line or the title.
+- `/yt-comment` does not apply to Made for Kids videos (YouTube disables comments). Use it only for Instagram if the owner asks.
+- `/yt-viral` collects public listings only, never a signed-in session, and only when the owner asks. `/yt-package`, `/yt-seo`, `/yt-chapters` and `/yt-shorts` produce drafts for owner review; everything they write is subject to the approval rules above.
+- Run the helper scripts with `python -I` and pass files as arguments.
+
 ## Owner controls and safety
 - No paid API calls, credits, subscriptions, purchases or spending without explicit approval.
 - No public distribution without approval of the exact final asset.
