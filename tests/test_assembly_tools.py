@@ -157,8 +157,9 @@ def test_check_video_reports_missing_file(tmp_path):
 
 def test_cli_init_assembly_writes_once(tmp_repo, capsys):
     script = str(tmp_repo / "episodes/episode-003-five-apples.json")
-    assert main(["init-assembly", script]) == 0
     out = tmp_repo / "episodes/assembly/episode-003-five-apples-assembly.json"
+    out.unlink(missing_ok=True)  # the repo copy may already hold a committed manifest
+    assert main(["init-assembly", script]) == 0
     m = json.loads(out.read_text(encoding="utf-8"))
     assert m["episode_id"] == "PV-003" and m["script"] == "episodes/episode-003-five-apples.json"
     assert main(["init-assembly", script]) == 1  # refuses to overwrite edits
@@ -167,6 +168,7 @@ def test_cli_init_assembly_writes_once(tmp_repo, capsys):
 
 def test_cli_prompt_pack_one_clip_per_shot_matches_manifest(tmp_repo, ep3):
     script = str(tmp_repo / "episodes/episode-003-five-apples.json")
+    (tmp_repo / "episodes/assembly/episode-003-five-apples-assembly.json").unlink(missing_ok=True)
     assert main(["prompt-pack", script]) == 0
     pack = (tmp_repo / "episodes/prompt-packs/episode-003-five-apples-prompts.md").read_text(encoding="utf-8")
     man = json.loads((tmp_repo / "episodes/assembly/episode-003-five-apples-assembly.json").read_text(encoding="utf-8"))
