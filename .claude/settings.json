@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m poppyville validate:*)",
+      "Bash(python -m poppyville render-script:*)",
+      "Bash(python -m poppyville storyboard:*)",
+      "Bash(python -m poppyville animatic:*)",
+      "Bash(python -m poppyville plan:*)",
+      "Bash(python -m poppyville status)",
+      "Bash(python -m poppyville estimate-cost:*)",
+      "Bash(python -m poppyville check-publish:*)",
+      "Bash(python -m poppyville title-check:*)",
+      "Bash(python -m poppyville style-prompts:*)",
+      "Bash(python -m poppyville controls)",
+      "Bash(python -m pytest:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(ffprobe:*)"
+    ],
+    "ask": [
+      "Bash(python -m poppyville approve:*)",
+      "Bash(python -m poppyville register:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(npm install:*)",
+      "Bash(pip install:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./records/publishing_controls.json)",
+      "Write(./records/publishing_controls.json)"
+    ]
+  }
+}
