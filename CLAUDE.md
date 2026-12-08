@@ -20,6 +20,13 @@ The owner has approved one automatic run per day that drafts **one** new standal
 2. Picks one idea itself, obeying the editorial cool-down rules and avoiding repeats of recent plots, jokes, lessons and character pairings.
 3. Writes the script JSON in `episodes/` and renders its `.md`, then runs `python -m poppyville validate` on it and the test suite. A script that fails validation is fixed or not submitted.
 4. Opens a pull request from its own new branch into `main` titled `Story draft: <story title>`, with a short summary, the validator result and any safety-review warnings for the owner.
+Run notes (8 Dec 2026, these override older wording in the scheduled task's own prompt):
+- Install first: `python -m pip install -e ".[test]"`; after that `python -m poppyville ...` works without PYTHONPATH.
+- The unnamed supporting friend has id `leos_friend` (an older note called him `NEIGHBOUR_TBD`). Do not use him or any
+  other supporting character until the owner names and approves them.
+- The series introduction (`episodes/episode-000-series-introduction.json`, category `series_introduction`) is a one-time welcome, not a story: never write another and
+  never use it as a format example. Use the formats in `.claude/skills/pv-episode/formats.md`.
+- Also run `python -m poppyville title-check --episode <file>`; titles must pass (no episode, part or season labels).
 It may **not**: merge any pull request, push to `main`, mark a script approved, select a story for production, create storyboards beyond what the script needs, generate images, video, voice or music, call paid services, or upload or publish anything. If a run cannot produce a passing script, it opens no pull request and leaves a note in the run summary instead.
 - Before drafting, read the series bible, character bible, style guide, continuity ledger, prior scripts, recent story history and current owner instructions.
 - After an approved script, update the continuity ledger, character/location state, story-history index and asset requirements. Do not silently rewrite canon.

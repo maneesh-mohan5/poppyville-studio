@@ -12,7 +12,7 @@ def run(*argv):
 def test_validate_all_pilots(tmp_repo, capsys):
     assert run("validate", "--all") == 0
     out = capsys.readouterr().out
-    assert out.count("PASS") == 3
+    assert out.count("PASS") == len(list((tmp_repo / "episodes").glob("episode-*.json")))
 
 
 def test_validate_fails_on_a_broken_script(tmp_repo, capsys):
@@ -27,7 +27,8 @@ def test_validate_fails_on_a_broken_script(tmp_repo, capsys):
 def test_register_then_storyboard_moves_status_forward(tmp_repo, capsys):
     assert run("register", "--all") == 0
     hist = json.loads((tmp_repo / "stories/episode-history.json").read_text())["episodes"]
-    assert [h["episode_id"] for h in hist] == ["PV-001", "PV-002", "PV-003"]
+    ids = [h["episode_id"] for h in hist]
+    assert ids[-3:] == ["PV-001", "PV-002", "PV-003"] and len(ids) == len(list((tmp_repo / "episodes").glob("episode-*.json")))
     assert {h["production_status"] for h in hist} == {"validated"}
     assert run("storyboard", str(tmp_repo / "episodes/episode-001-breakfast-mixup.json")) == 0
     assert (tmp_repo / "episodes/storyboards/episode-001-breakfast-mixup-storyboard.json").is_file()
@@ -41,9 +42,10 @@ def test_register_then_storyboard_moves_status_forward(tmp_repo, capsys):
 def test_register_is_idempotent(tmp_repo, capsys):
     run("register", "--all")
     assert run("register", "--all") == 0  # already-registered episodes are skipped, not an error
-    assert capsys.readouterr().out.count("already registered") == 3
+    n = len(list((tmp_repo / "episodes").glob("episode-*.json")))
+    assert capsys.readouterr().out.count("already registered") == n
     hist = json.loads((tmp_repo / "stories/episode-history.json").read_text())["episodes"]
-    assert len(hist) == 3
+    assert len(hist) == n
 
 
 def test_register_refuses_invalid_script(tmp_repo):

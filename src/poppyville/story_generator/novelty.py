@@ -75,6 +75,13 @@ def check_novelty(candidate: dict[str, Any], history: list[dict[str, Any]], rule
              and (cand_no is None or h.get("number", 0) < cand_no)]
     cd = rules["cooldowns"]
 
+    special = rules.get("special_categories", {}).get(fp.get("category"))
+    if special:
+        same = [h for h in history if h.get("category") == fp.get("category") and h.get("episode_id") != fp.get("episode_id")]
+        if len(same) >= special.get("max_count", 1):
+            rep.error("E_SPECIAL_LIMIT", f"'{fp.get('category')}' is limited to {special.get('max_count', 1)} "
+                      f"(already: {', '.join(h.get('episode_id', '?') for h in same)})", "category")
+
     def cooldown(rule_name: str, label: str, value: Any, getter) -> None:
         if value in (None, "", ()):
             return

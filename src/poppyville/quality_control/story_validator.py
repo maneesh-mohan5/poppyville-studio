@@ -59,7 +59,7 @@ def validate_episode(ep: dict[str, Any], bible: dict[str, Any], locations: dict[
         return rep  # nothing more can be checked
 
     # ---- 2. category, format, duration -----------------------------------------------
-    if ep.get("category") not in rules["category_allocation"]:
+    if ep.get("category") not in rules["category_allocation"] and ep.get("category") not in rules.get("special_categories", {}):
         rep.error("E_CATEGORY", f"unknown category '{ep.get('category')}'", "category")
     if ep.get("aspect_ratio") != "9:16":
         rep.error("E_ASPECT", "aspect_ratio must be '9:16' (vertical Shorts)", "aspect_ratio")
