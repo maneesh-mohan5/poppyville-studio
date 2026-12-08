@@ -106,3 +106,22 @@ def test_scenarios_scale_with_attempts(ep1, bible, locations, pricing):
 def test_monthly_projection():
     m = monthly_projection(14.0, 3, fixed_monthly_usd=40)
     assert m["episodes"] == 90 and m["variable_usd"] == 1260.0 and m["total_usd"] == 1300.0
+
+
+# ---- generated character bible ---------------------------------------------------------------
+def test_character_bible_markdown_covers_all_characters_and_flags_proposals(bible):
+    from poppyville.bible_docs import render_character_bible_md
+    md = render_character_bible_md(bible)
+    for c in bible["characters"].values():
+        assert f"## {c['name']} -" in md and c["prompt_tag"] in md
+    assert "PROPOSED" in md and "not yet designed or approved" in md
+    assert "| Kiran | 100 |" in md and "| Pepper | 15 |" in md
+    assert "| Avi | 38 | 3 |" in md and "| Momo | 27 | no speech |" in md
+
+
+def test_neighbourhood_markdown_lists_every_location(locations):
+    from poppyville.bible_docs import render_neighbourhood_md
+    md = render_neighbourhood_md(locations)
+    for lid, loc in locations.items():
+        assert f"`{lid}`" in md and loc["name"] in md
+    assert "No magical kingdom" in md

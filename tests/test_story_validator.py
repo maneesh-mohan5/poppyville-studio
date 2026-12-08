@@ -150,3 +150,9 @@ def test_unknown_category(ep1, bible, locations, rules):
 def test_empty_scenes_returns_early(ep1, bible, locations, rules):
     ep1["scenes"] = []
     assert not run(ep1, bible, locations, rules).ok
+
+
+def test_safety_review_warning_names_the_shots_and_words(ep1, bible, locations, rules):
+    rep = run(ep1, bible, locations, rules)
+    msg = next(i.message for i in rep.warnings if i.code == "W_SAFETY_REVIEW")
+    assert ":" in msg and "001-" in msg  # e.g. '001-05:stove' tells the reviewer exactly where to look

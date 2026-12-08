@@ -232,7 +232,8 @@ def validate_episode(ep: dict[str, Any], bible: dict[str, Any], locations: dict[
     if hazards_found and not ep.get("safety_notes"):
         rep.error("E_SAFETY_NOTES", f"hazard words present ({', '.join(hazards_found[:6])}) but 'safety_notes' is empty", "safety_notes")
     elif hazards_found:
-        rep.warn("W_SAFETY_REVIEW", f"hazard words in {len(hazards_found)} places; a human must review these shots for safe behaviour", "safety_notes")
+        rep.warn("W_SAFETY_REVIEW", f"hazard words in {len(hazards_found)} places; a human must review these shots for safe behaviour: "
+                 + ", ".join(hazards_found), "safety_notes")
 
     if ep.get("educational_topic") and not ep.get("educational_claims"):
         rep.error("E_EDU_CLAIMS", "an educational topic needs 'educational_claims' that a human can fact-check", "educational_claims")
