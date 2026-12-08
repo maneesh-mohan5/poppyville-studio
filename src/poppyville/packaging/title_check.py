@@ -38,6 +38,8 @@ def check_title(title: str, thumb: str = "", character_names: list[str] | None =
     for phrase in CLICKBAIT:
         if re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", low):
             rep.error("E_CLICKBAIT", f"'{phrase}' is clickbait or pressure; not allowed on a kids channel", "title")
+    if re.search(r"\b(episode|ep\.?\s*\d+|part\s*\d+|season\s*\d+|chapter\s*\d+)\b|#\s*\d+", low):
+        rep.error("E_EPISODE_LANGUAGE", "sitcom format: no episode, part, season or number labels shown to viewers", "title")
     caps = [w for w in re.findall(r"[A-Za-z]{2,}", t) if w.isupper()]
     if caps:
         rep.error("E_SHOUTING", f"all-caps words in the title ({', '.join(caps)}); write in normal case", "title")

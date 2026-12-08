@@ -14,10 +14,14 @@
 - The owner's 13 reference videos were analysed (`docs/research/reference-videos-2026-12.md`); new working tools
   were added: free animatic renderer, kid-safe title check, style-prompt sheets, `/pv-*` production skills.
 - The three pilot scripts remain unselected drafts. The series introduction is still the first deliverable.
+- Owner decisions from pull request #1 (branch `import-source-tree`) were carried onto `main`: the sitcom format
+  (standalone stories, no episode labels shown to viewers; `title-check` now rejects them) and the daily scheduled
+  script-drafting run that may only open pull requests. Pull request #1 is now superseded by this merge and can be closed.
+- The supporting friend is `leos_friend` on `main` (the PR used `NEIGHBOUR_TBD`); the owner still needs to name him.
 
 ## Verified
 
-- `python -m pytest -q`: **136 passed**; `python -m poppyville validate --all`: 3 of 3 pass.
+- `python -m pytest -q`: **140 passed**; `python -m poppyville validate --all`: 3 of 3 pass.
 - One CI workflow (`.github/workflows/tests.yml`) now runs the real test suite, validates scripts and scans for
   secrets and media on every push.
 - No video render of an episode, paid generation call, or upload was performed. Animatics are timing drafts only.

@@ -1,6 +1,6 @@
 ---
 name: pv-episode
-description: Write one new Poppyville episode script end to end (plan slot or seed idea -> JSON script -> validate -> storyboard -> animatic) without spending anything. Use for "write episode N", "script the next one", "turn IDEA-0xx into an episode".
+description: Write one new standalone Poppyville story script end to end (plan slot or seed idea -> JSON script -> validate -> storyboard -> animatic) without spending anything. Use for "write episode N", "script the next one", "turn IDEA-0xx into an episode".
 ---
 
 # pv-episode
@@ -29,3 +29,4 @@ Nothing here generates paid video or uploads anything.
 - Max: three words at most. Charlie and Daisy never speak.
 - Educational facts go in `educational_claims` and must be true.
 - Never write "subscribe", "comment" or any call to action into a kids episode.
+- Sitcom format: one complete standalone story; no "last time", cliffhangers, parts or episode numbers shown to viewers.

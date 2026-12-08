@@ -90,3 +90,8 @@ def test_style_sheet_keeps_character_fixed_and_flags_owner_decision(bible):
     assert md.count(tag) == len(usable)
     assert "Owner decision needed" in md and "Toy bricks" in md
     assert "## 10. Toy bricks" not in md  # brand-adjacent style is listed as avoid, with no prompt
+
+
+@pytest.mark.parametrize("title", ["Episode 4: Charlie's Bath", "Max's Big Day Part 2", "Season 1 Apples", "Sophie #3"])
+def test_sitcom_format_rejects_episode_labels(title):
+    assert "E_EPISODE_LANGUAGE" in check_title(title, "", NAMES).codes()
