@@ -1,0 +1,5 @@
+{
+  "description": "Generation jobs, failures and costs. Currently empty: no paid generation has been run and no credits have been spent.",
+  "total_spend_usd": 0.0,
+  "jobs": []
+}

@@ -1,0 +1,4 @@
+{
+  "description": "Publishing events (queued, published, failed, cancelled). Currently empty: nothing has been uploaded.",
+  "events": []
+}

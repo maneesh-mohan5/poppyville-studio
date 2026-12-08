@@ -1,0 +1,818 @@
+{
+  "episode_id": "PV-003",
+  "title": "Where Did the Five Apples Go?",
+  "aspect_ratio": "9:16",
+  "fps": 24,
+  "target_resolution": "1080x1920",
+  "max_clip_seconds": 8.0,
+  "max_reference_slots": 3,
+  "summary": {
+    "shots": 14,
+    "clips": 8,
+    "total_shot_seconds": 44.0,
+    "max_characters_in_one_shot": 4,
+    "shots_over_reference_limit": [
+      "003-13"
+    ],
+    "missing_reference_images": [
+      "assets/character-references/anika/front.png",
+      "assets/character-references/anika/three-quarter.png",
+      "assets/character-references/avi/front.png",
+      "assets/character-references/avi/three-quarter.png",
+      "assets/character-references/kabir/front.png",
+      "assets/character-references/kabir/three-quarter.png",
+      "assets/character-references/momo/front.png",
+      "assets/character-references/momo/three-quarter.png",
+      "assets/character-references/pepper/front.png",
+      "assets/character-references/pepper/three-quarter.png",
+      "assets/character-references/riya/front.png",
+      "assets/character-references/riya/three-quarter.png"
+    ]
+  },
+  "shots": [
+    {
+      "shot_id": "003-01",
+      "scene_no": 1,
+      "beat": "hook",
+      "start": 0.0,
+      "end": 3.0,
+      "duration": 3.0,
+      "shot_type": "top-down close-up",
+      "camera": "Top-down close-up on a wicker basket, static with a slight push-in",
+      "location": "kitchen",
+      "characters": [
+        "anika",
+        "pepper"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "anika": [
+          "assets/character-references/anika/front.png",
+          "assets/character-references/anika/three-quarter.png"
+        ],
+        "pepper": [
+          "assets/character-references/pepper/front.png",
+          "assets/character-references/pepper/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: top-down close-up. Camera: Top-down close-up on a wicker basket, static with a slight push-in. Action: Top-down close-up of a wicker basket on a sunny kitchen counter. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers's hand drops five shiny red apples one by one into the basket, each landing with a bouncy pop and a large rounded numeral from 1 to 5 popping above it. After the fifth apple, a pair of bright green cat eyes glints out of focus from the top of the fridge in the background, where Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar is watching. Slight push-in. Expressions: Anika: cheerful (hands only); Pepper: wide-eyed pupils, watching. Duration 3.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [],
+      "sfx": [
+        "pop 1",
+        "pop 2",
+        "pop 3",
+        "pop 4",
+        "pop 5",
+        "tiny curious sting"
+      ],
+      "music": "Bouncy counting pops, glockenspiel on each number",
+      "on_screen_text": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5 (large rounded numerals, one per apple, matching the palette)"
+      ],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-02",
+      "scene_no": 2,
+      "beat": "situation",
+      "start": 3.0,
+      "end": 6.5,
+      "duration": 3.5,
+      "shot_type": "medium two-shot",
+      "camera": "Medium two-shot at the counter, gentle dolly-in",
+      "location": "kitchen",
+      "characters": [
+        "anika",
+        "riya"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "anika": [
+          "assets/character-references/anika/front.png",
+          "assets/character-references/anika/three-quarter.png"
+        ],
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium two-shot. Camera: Medium two-shot at the counter, gentle dolly-in. Action: Medium two-shot at a sunny kitchen counter. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers leans on the counter and gestures toward a basket of red apples. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces stands on a small step stool beside her, eager. Anika says 'We need five apples. Please count them!' Gentle dolly-in. Expressions: Anika: warm, encouraging; Riya: keen, ready to prove herself. Duration 3.5 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "anika",
+          "line": "We need five apples. Please count them!",
+          "delivery": "warm and encouraging"
+        }
+      ],
+      "sfx": [
+        "kitchen ambience",
+        "step stool creak"
+      ],
+      "music": "Warm kitchen theme, ukulele",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-03",
+      "scene_no": 2,
+      "beat": "situation",
+      "start": 6.5,
+      "end": 9.5,
+      "duration": 3.0,
+      "shot_type": "close-up",
+      "camera": "Close-up on Riya and her pointing finger, with the basket in soft focus",
+      "location": "kitchen",
+      "characters": [
+        "riya",
+        "anika"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ],
+        "anika": [
+          "assets/character-references/anika/front.png",
+          "assets/character-references/anika/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up. Camera: Close-up on Riya and her pointing finger, with the basket in soft focus. Action: Close-up of Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces touching each of five red apples in a wicker basket with her index finger and counting 'One, two, three, four, five!', a large rounded numeral popping above each apple as she touches it. After five she raises both arms in triumph. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers, off-screen, says 'Perfect!'. Sunny kitchen, soft focus. Expressions: Riya: focused, then proud grin; Anika: off-screen, proud. Duration 3.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "riya",
+          "line": "One, two, three, four, five!",
+          "delivery": "clear, rhythmic counting"
+        },
+        {
+          "character": "anika",
+          "line": "Perfect!",
+          "delivery": "off-screen, warm"
+        }
+      ],
+      "sfx": [
+        "pop 1",
+        "pop 2",
+        "pop 3",
+        "pop 4",
+        "pop 5",
+        "tiny cheer sparkle"
+      ],
+      "music": "Counting pops, glockenspiel",
+      "on_screen_text": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5 (numerals pop over each apple as Riya touches it)"
+      ],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-04",
+      "scene_no": 2,
+      "beat": "situation",
+      "start": 9.5,
+      "end": 11.5,
+      "duration": 2.0,
+      "shot_type": "wide",
+      "camera": "Wide shot of the kitchen, static",
+      "location": "kitchen",
+      "characters": [
+        "anika",
+        "riya"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "anika": [
+          "assets/character-references/anika/front.png",
+          "assets/character-references/anika/three-quarter.png"
+        ],
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide. Camera: Wide shot of the kitchen, static. Action: Wide shot of a sunny kitchen. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers and Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces walk out of frame toward a pantry door, leaving a wicker basket of five apples alone on the counter. Anika calls 'Back in a minute!' over her shoulder. Static camera. Expressions: Anika: relaxed, friendly; Riya: skipping with pride. Duration 2.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "anika",
+          "line": "Back in a minute!",
+          "delivery": "casual"
+        }
+      ],
+      "sfx": [
+        "footsteps leaving",
+        "door creak"
+      ],
+      "music": "Warm kitchen theme fading to quiet",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-05",
+      "scene_no": 3,
+      "beat": "incident",
+      "start": 11.5,
+      "end": 14.5,
+      "duration": 3.0,
+      "shot_type": "close-up tracking",
+      "camera": "Close-up on the counter, tracking with the rolling apple, then a tilt down to the floor",
+      "location": "kitchen",
+      "characters": [
+        "pepper"
+      ],
+      "reference_slots_needed": 1,
+      "reference_images": {
+        "pepper": [
+          "assets/character-references/pepper/front.png",
+          "assets/character-references/pepper/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up tracking. Camera: Close-up on the counter, tracking with the rolling apple, then a tilt down to the floor. Action: Close-up on a sunny kitchen counter. Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar silently hops up and taps a red apple in a wicker basket with her white-socked paw. The apple rolls off the counter edge and drops, plop, into a small yellow bowl on the floor, which wobbles. Pepper hops down, sits beside the basket and calmly washes her paw. Tracking shot following the apple, then a tilt down. Expressions: Pepper: innocent, sly, a quick half-smile. Duration 3.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [],
+      "sfx": [
+        "soft cat hop",
+        "paw tap",
+        "apple roll",
+        "plop",
+        "bowl wobble"
+      ],
+      "music": "Sneaky tip-toe pizzicato",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-06",
+      "scene_no": 3,
+      "beat": "incident",
+      "start": 14.5,
+      "end": 18.0,
+      "duration": 3.5,
+      "shot_type": "medium",
+      "camera": "Medium shot over Kabir's shoulder toward the basket",
+      "location": "kitchen",
+      "characters": [
+        "kabir",
+        "riya"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "kabir": [
+          "assets/character-references/kabir/front.png",
+          "assets/character-references/kabir/three-quarter.png"
+        ],
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot over Kabir's shoulder toward the basket. Action: Medium shot over Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers's shoulder toward the apple basket. Kabir stands on a stool, touches four apples in turn counting 'One, two, three, four!' then holds up four fingers and says 'Only four apples!' with a puzzled face. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces comes in behind him carrying a big mixing bowl. Sunny kitchen. Expressions: Kabir: confident counting turning to puzzled; Riya: puzzled. Duration 3.5 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "kabir",
+          "line": "One, two, three, four!",
+          "delivery": "bouncy"
+        },
+        {
+          "character": "kabir",
+          "line": "Only four apples!",
+          "delivery": "puzzled, loud"
+        }
+      ],
+      "sfx": [
+        "stool scrape",
+        "bowl clunk on the counter"
+      ],
+      "music": "Light 'detective' pizzicato walk",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-07",
+      "scene_no": 3,
+      "beat": "incident",
+      "start": 18.0,
+      "end": 21.0,
+      "duration": 3.0,
+      "shot_type": "medium close-up",
+      "camera": "Medium close-up on Riya, push-in to her eyes",
+      "location": "kitchen",
+      "characters": [
+        "riya"
+      ],
+      "reference_slots_needed": 1,
+      "reference_images": {
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium close-up. Camera: Medium close-up on Riya, push-in to her eyes. Action: Medium close-up of Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces at the counter touching apples in a wicker basket, counting silently, her finger stopping at four. She gasps and says 'Four? Where did the fifth apple go?' with wide eyes. Sunny kitchen, slow push-in. Expressions: Riya: confident, shock, determined. Duration 3.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "riya",
+          "line": "Four? Where did the fifth apple go?",
+          "delivery": "astonished"
+        }
+      ],
+      "sfx": [
+        "gasp",
+        "tiny question-mark sting"
+      ],
+      "music": "Light 'detective' pizzicato walk",
+      "on_screen_text": [
+        "4 (numeral popping over the last apple, then a question mark)"
+      ],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-08",
+      "scene_no": 3,
+      "beat": "incident",
+      "start": 21.0,
+      "end": 24.5,
+      "duration": 3.5,
+      "shot_type": "split montage",
+      "camera": "Quick cut between low shots: Kabir under the table, Riya at the cupboard",
+      "location": "kitchen",
+      "characters": [
+        "kabir",
+        "riya"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "kabir": [
+          "assets/character-references/kabir/front.png",
+          "assets/character-references/kabir/three-quarter.png"
+        ],
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: split montage. Camera: Quick cut between low shots: Kabir under the table, Riya at the cupboard. Action: Two quick low shots in a sunny kitchen. First: Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers crawls under the breakfast table, peering around the chair legs and saying 'Not here!'. Second: Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces opens a low cupboard, pots and pans clatter out, and she says 'Not here!'. Playful quick cuts. Expressions: Kabir: detective squint; Riya: searching, determined. Duration 3.5 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "kabir",
+          "line": "Not here!",
+          "delivery": "muffled, under the table"
+        },
+        {
+          "character": "riya",
+          "line": "Not here!",
+          "delivery": "echoing from the cupboard"
+        }
+      ],
+      "sfx": [
+        "pots clatter",
+        "chair squeak",
+        "comedic whistle"
+      ],
+      "music": "Light 'detective' pizzicato walk",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-09",
+      "scene_no": 3,
+      "beat": "incident",
+      "start": 24.5,
+      "end": 27.5,
+      "duration": 3.0,
+      "shot_type": "medium",
+      "camera": "Medium shot, tracking Momo as he trots in, then a push to the toy",
+      "location": "kitchen",
+      "characters": [
+        "momo",
+        "riya"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "momo": [
+          "assets/character-references/momo/front.png",
+          "assets/character-references/momo/three-quarter.png"
+        ],
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot, tracking Momo as he trots in, then a push to the toy. Action: Medium shot. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag trots into a sunny kitchen proudly carrying a squeaky yellow toy duck in his mouth and drops it at Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces's feet, tail wagging. Riya laughs and says 'That's not an apple, Momo!'. Tracking shot. Expressions: Momo: proud, expecting praise; Riya: amused patience. Duration 3.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "riya",
+          "line": "That's not an apple, Momo!",
+          "delivery": "laughing"
+        }
+      ],
+      "sfx": [
+        "paws trotting",
+        "squeaky toy squeak",
+        "tail thumps"
+      ],
+      "music": "Light 'detective' pizzicato walk",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-10",
+      "scene_no": 3,
+      "beat": "incident",
+      "start": 27.5,
+      "end": 30.5,
+      "duration": 3.0,
+      "shot_type": "close-up",
+      "camera": "Slow push-in on Pepper beside the basket, Kabir's face enters soft in the foreground",
+      "location": "kitchen",
+      "characters": [
+        "pepper",
+        "kabir"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "pepper": [
+          "assets/character-references/pepper/front.png",
+          "assets/character-references/pepper/three-quarter.png"
+        ],
+        "kabir": [
+          "assets/character-references/kabir/front.png",
+          "assets/character-references/kabir/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up. Camera: Slow push-in on Pepper beside the basket, Kabir's face enters soft in the foreground. Action: Close-up of Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar sitting perfectly still beside a wicker apple basket with her tail curled around her white-socked paws. Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers's face leans into the foreground in soft focus, squinting suspiciously, whispering 'Pepper, did you see it?'. Pepper gives one slow innocent blink. Slow push-in. Expressions: Pepper: perfectly innocent slow blink; Kabir: suspicious squint. Duration 3.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "kabir",
+          "line": "Pepper, did you see it?",
+          "delivery": "whispered detective voice"
+        }
+      ],
+      "sfx": [
+        "soft purr",
+        "tiny mew"
+      ],
+      "music": "Light 'detective' pizzicato walk",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-11",
+      "scene_no": 4,
+      "beat": "resolution",
+      "start": 30.5,
+      "end": 34.0,
+      "duration": 3.5,
+      "shot_type": "floor-level medium",
+      "camera": "Floor-level shot at toddler height, tracking Avi as he waddles into frame",
+      "location": "kitchen",
+      "characters": [
+        "avi",
+        "riya",
+        "kabir"
+      ],
+      "reference_slots_needed": 3,
+      "reference_images": {
+        "avi": [
+          "assets/character-references/avi/front.png",
+          "assets/character-references/avi/three-quarter.png"
+        ],
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ],
+        "kabir": [
+          "assets/character-references/kabir/front.png",
+          "assets/character-references/kabir/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: floor-level medium. Camera: Floor-level shot at toddler height, tracking Avi as he waddles into frame. Action: Floor-level tracking shot at toddler height. Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes waddles into a sunny kitchen holding a small yellow bowl with a shiny red apple inside, lifting it proudly with both hands and saying 'Apple!'. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces and Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers spin around with wide eyes; Riya says 'Found it!'. Expressions: Avi: delighted, proud; Riya: wide-eyed relief; Kabir: wide-eyed amazement. Duration 3.5 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "avi",
+          "line": "Apple!",
+          "delivery": "toddler triumph"
+        },
+        {
+          "character": "riya",
+          "line": "Found it!",
+          "delivery": "delighted"
+        }
+      ],
+      "sfx": [
+        "toddler waddle",
+        "bowl lifting",
+        "discovery fanfare"
+      ],
+      "music": "Bright major discovery fanfare",
+      "on_screen_text": [],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-12",
+      "scene_no": 4,
+      "beat": "resolution",
+      "start": 34.0,
+      "end": 38.0,
+      "duration": 4.0,
+      "shot_type": "top-down close-up",
+      "camera": "Top-down on the basket, static with a slight pull-out as hands enter",
+      "location": "kitchen",
+      "characters": [
+        "riya",
+        "kabir",
+        "avi"
+      ],
+      "reference_slots_needed": 3,
+      "reference_images": {
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ],
+        "kabir": [
+          "assets/character-references/kabir/front.png",
+          "assets/character-references/kabir/three-quarter.png"
+        ],
+        "avi": [
+          "assets/character-references/avi/front.png",
+          "assets/character-references/avi/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: top-down close-up. Camera: Top-down on the basket, static with a slight pull-out as hands enter. Action: Top-down close-up of a wicker basket of five red apples. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces's, Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers's and Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes's hands touch the apples one by one as the three children count 'One, two, three, four, five!' together, a large rounded numeral popping over each apple. On five, Avi's small chubby hand lands on the last apple and he shouts 'Five!'. Slight pull-out. Expressions: Riya: proud leading; Kabir: excited; Avi: excited toddler joy. Duration 4.0 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "riya",
+          "line": "One, two, three, four, five!",
+          "delivery": "all three counting together, rhythmic"
+        },
+        {
+          "character": "avi",
+          "line": "Five!",
+          "delivery": "proud toddler shout"
+        }
+      ],
+      "sfx": [
+        "pop 1",
+        "pop 2",
+        "pop 3",
+        "pop 4",
+        "pop 5",
+        "cheer sparkle"
+      ],
+      "music": "Counting pops return, happy and fuller",
+      "on_screen_text": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5 (numerals pop over each apple)"
+      ],
+      "warnings": []
+    },
+    {
+      "shot_id": "003-13",
+      "scene_no": 5,
+      "beat": "payoff",
+      "start": 38.0,
+      "end": 41.5,
+      "duration": 3.5,
+      "shot_type": "wide",
+      "camera": "Wide shot of the counter, slight dolly-in",
+      "location": "kitchen",
+      "characters": [
+        "anika",
+        "riya",
+        "kabir",
+        "avi"
+      ],
+      "reference_slots_needed": 4,
+      "reference_images": {
+        "anika": [
+          "assets/character-references/anika/front.png",
+          "assets/character-references/anika/three-quarter.png"
+        ],
+        "riya": [
+          "assets/character-references/riya/front.png",
+          "assets/character-references/riya/three-quarter.png"
+        ],
+        "kabir": [
+          "assets/character-references/kabir/front.png",
+          "assets/character-references/kabir/three-quarter.png"
+        ],
+        "avi": [
+          "assets/character-references/avi/front.png",
+          "assets/character-references/avi/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide. Camera: Wide shot of the counter, slight dolly-in. Action: Wide shot of a sunny kitchen counter. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers returns with a cutting board and slices apples on the high counter. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces washes apples at the sink standing on a step stool, while Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers stirs a big bowl at the breakfast table with an oversized spoon and Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board. Anika says 'Five apples! Great counting, everyone!'. Slight dolly-in. Expressions: Anika: proud, warm; Riya: proud helper; Kabir: determined stirring; Avi: clapping delight. Duration 3.5 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [
+        {
+          "character": "anika",
+          "line": "Five apples! Great counting, everyone!",
+          "delivery": "warm and proud"
+        }
+      ],
+      "sfx": [
+        "chop-chop on the board",
+        "water splash",
+        "spoon clinks",
+        "clapping"
+      ],
+      "music": "Counting pops return, happy and fuller",
+      "on_screen_text": [],
+      "warnings": [
+        "needs 4 character references (limit 3); split the shot, use a model with more reference slots, or composite"
+      ]
+    },
+    {
+      "shot_id": "003-14",
+      "scene_no": 5,
+      "beat": "payoff",
+      "start": 41.5,
+      "end": 44.0,
+      "duration": 2.5,
+      "shot_type": "close-up",
+      "camera": "Close-up on Pepper, static, held",
+      "location": "kitchen",
+      "characters": [
+        "pepper",
+        "momo"
+      ],
+      "reference_slots_needed": 2,
+      "reference_images": {
+        "pepper": [
+          "assets/character-references/pepper/front.png",
+          "assets/character-references/pepper/three-quarter.png"
+        ],
+        "momo": [
+          "assets/character-references/momo/front.png",
+          "assets/character-references/momo/three-quarter.png"
+        ]
+      },
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up. Camera: Close-up on Pepper, static, held. Action: Close-up on Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar sitting beside a wicker basket of apples in a sunny kitchen, the happy family blurred behind her. She gives a slow smug blink at the camera, a tiny smile, and her tail tip flicks. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag's wagging tail passes in the background. Static held shot. Expressions: Pepper: smug, slow blink; Momo: happy tail wag (background). Duration 2.5 seconds. Vertical 9:16.",
+      "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+      "dialogue": [],
+      "sfx": [
+        "soft comedic sting",
+        "tiny mew",
+        "kitchen ambience"
+      ],
+      "music": "Soft comedic sting on Pepper's slow blink",
+      "on_screen_text": [],
+      "warnings": []
+    }
+  ],
+  "clips": [
+    {
+      "scene_no": 1,
+      "shot_ids": [
+        "003-01"
+      ],
+      "start": 0.0,
+      "end": 3.0,
+      "duration": 3.0,
+      "characters": [
+        "anika",
+        "pepper"
+      ],
+      "clip_id": "C01",
+      "reference_slots_needed": 2
+    },
+    {
+      "scene_no": 2,
+      "shot_ids": [
+        "003-02",
+        "003-03"
+      ],
+      "start": 3.0,
+      "end": 9.5,
+      "duration": 6.5,
+      "characters": [
+        "anika",
+        "riya"
+      ],
+      "clip_id": "C02",
+      "reference_slots_needed": 2
+    },
+    {
+      "scene_no": 2,
+      "shot_ids": [
+        "003-04"
+      ],
+      "start": 9.5,
+      "end": 11.5,
+      "duration": 2.0,
+      "characters": [
+        "anika",
+        "riya"
+      ],
+      "clip_id": "C03",
+      "reference_slots_needed": 2
+    },
+    {
+      "scene_no": 3,
+      "shot_ids": [
+        "003-05",
+        "003-06"
+      ],
+      "start": 11.5,
+      "end": 18.0,
+      "duration": 6.5,
+      "characters": [
+        "pepper",
+        "kabir",
+        "riya"
+      ],
+      "clip_id": "C04",
+      "reference_slots_needed": 3
+    },
+    {
+      "scene_no": 3,
+      "shot_ids": [
+        "003-07",
+        "003-08"
+      ],
+      "start": 18.0,
+      "end": 24.5,
+      "duration": 6.5,
+      "characters": [
+        "riya",
+        "kabir"
+      ],
+      "clip_id": "C05",
+      "reference_slots_needed": 2
+    },
+    {
+      "scene_no": 3,
+      "shot_ids": [
+        "003-09",
+        "003-10"
+      ],
+      "start": 24.5,
+      "end": 30.5,
+      "duration": 6.0,
+      "characters": [
+        "momo",
+        "riya",
+        "pepper",
+        "kabir"
+      ],
+      "clip_id": "C06",
+      "reference_slots_needed": 4
+    },
+    {
+      "scene_no": 4,
+      "shot_ids": [
+        "003-11",
+        "003-12"
+      ],
+      "start": 30.5,
+      "end": 38.0,
+      "duration": 7.5,
+      "characters": [
+        "avi",
+        "riya",
+        "kabir"
+      ],
+      "clip_id": "C07",
+      "reference_slots_needed": 3
+    },
+    {
+      "scene_no": 5,
+      "shot_ids": [
+        "003-13",
+        "003-14"
+      ],
+      "start": 38.0,
+      "end": 44.0,
+      "duration": 6.0,
+      "characters": [
+        "anika",
+        "riya",
+        "kabir",
+        "avi",
+        "pepper",
+        "momo"
+      ],
+      "clip_id": "C08",
+      "reference_slots_needed": 6
+    }
+  ]
+}

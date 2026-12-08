@@ -30,33 +30,60 @@ See [Series Introduction](docs/series-introduction.md).
 | Charlie | Family dog | — |
 | Daisy | Family cat | — |
 
-The proposed supporting character formerly called Leo is unnamed pending owner approval.
+The proposed supporting character formerly called Leo is unnamed pending owner approval (placeholder `NEIGHBOUR_TBD` in the source files).
+
+## Start here
+
+| If you want to... | Read |
+|---|---|
+| See where we are | [Project Status](docs/PROJECT_STATUS.md), `reports/progress-report-001.md` |
+| Read the existing story drafts | `episodes/episode-001-breakfast-mixup.md`, `-002-muddy-garden.md`, `-003-five-apples.md` |
+| Understand the show | `bible/series-bible.md`, `bible/character-bible.md`, `bible/neighbourhood.md` |
+| Review look, story and safety rules | `bible/visual-style-guide.md`, `bible/storytelling-rules.md`, `bible/child-safety-rules.md` |
+| See animation options and costs | `docs/research/animation-services-2026-12.md` |
+| Review the quality test plan | `docs/animation-test-plan.md` |
+| Read the original brief | `docs/master-instructions.md` |
 
 ## Repository map
 
 - `bible/` — series, character, neighbourhood, visual and safety canon
-- `episodes/` — existing story drafts and storyboards; none is selected for production
+- `episodes/` — existing story drafts (script JSON is the source of truth) and storyboards; none is selected for production
 - `stories/` — idea seeds, editorial rules and history
-- `src/poppyville/` — Python package and CLI
+- `src/poppyville/` — Python package and CLI (`python -m poppyville`)
 - `tests/` — automated tests
-- `assets/` — character and media references
-- `docs/` — production brief, research and test plans
+- `config/` — dated pricing table with sources
+- `assets/` — character and media references (large media stays out of Git)
+- `docs/` — production brief, research, test plans, roadmap
 - `records/` and `review/` — tracking, approvals and review states
+- `archive/`, `schemas/`, `publishing/` — YouTube archive layout, episode schema, publishing boundary
 
-## Current source baseline
+## Commands
 
-- Original source archive: 87 tracked files.
-- Test suite: **118 passed** on the extracted working copy.
-- Main-cast name migration applied throughout the working copy.
-- Series-introduction brief added.
+Developed and tested on Python 3.13 (standard library only; the `anthropic` package is optional, for LLM script writing).
+
+```
+python -m poppyville validate --all        # check scripts against the story rules
+python -m poppyville plan --n 21 --write   # plan the next 21 slots against the content mix
+python -m poppyville storyboard episodes/episode-003-five-apples.json
+python -m poppyville estimate-cost episodes/episode-003-five-apples.json
+python -m poppyville status                # episode tracker
+python -m poppyville check-publish PV-003  # why a video can or cannot be queued
+python -m pytest                           # test suite
+```
+
+## Current state
+
+- Story, validation, planning, storyboard, tracking, cost-estimation and publishing-gate tools work and are tested.
 - No finished animation has been rendered; no paid services used and no videos uploaded.
+- Animation, voice, music, assembly and YouTube upload are not built yet and need owner decisions.
 
 ## Owner controls
 
 - No autonomous episode generation or scheduled production.
 - No paid APIs, credits, subscriptions or spending without explicit approval.
-- No upload or distribution without approval of the exact final asset.
-- Keep credentials out of Git.
+- No upload or distribution without approval of the exact final asset. Rejected, failed and draft videos are never uploaded.
+- Master publishing pause is **on** by default. There is no upload code yet.
+- Keep credentials out of Git; no large media in Git.
 - Treat child-directed content as Made for Kids where applicable and verify platform settings.
 
 See [Project Status](docs/PROJECT_STATUS.md) and [Implementation Roadmap](docs/implementation-roadmap.md).

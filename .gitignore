@@ -6,32 +6,45 @@
 *.key
 secrets/
 credentials/
+credentials*.json
 token.json
+token*.json
 client_secret*.json
 
-# Dependencies
+# Dependencies and Python
 node_modules/
 .venv/
 venv/
 __pycache__/
+*.pyc
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
 # Build and generated media
+# Heavy media lives outside git (cloud storage); only light placeholders are tracked.
 dist/
 build/
 coverage/
 *.mp4
 *.mov
+*.mkv
 *.wav
 *.mp3
 *.m4a
 *.webm
+*.psd
+*.blend1
 renders/
 generated/
+out/
 tmp/
 temp/
+review/*/**/*.mp4
+assets/**/*.glb
+assets/**/*.fbx
+!assets/**/.gitkeep
 
 # Editors and operating systems
 .DS_Store

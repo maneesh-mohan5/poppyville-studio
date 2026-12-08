@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "episodes": [
+    {
+      "episode_id": "PV-001",
+      "number": 1,
+      "title": "The Breakfast Mix-Up",
+      "category": "family_comedy",
+      "characters": [
+        "kiran",
+        "anika",
+        "riya",
+        "kabir",
+        "avi",
+        "momo",
+        "pepper"
+      ],
+      "location": "kitchen",
+      "main_conflict": "Everyone wants a different breakfast and a toddler's mix-up puts bananas in Dad's cereal.",
+      "jokes": [
+        "Avi secretly drops banana pieces into Dad's cereal after saying 'Me too!'",
+        "Momo and Pepper attempt a silent double heist on the breakfast table",
+        "Dad's suspicious chew turns into 'it's actually yummy'"
+      ],
+      "ending_type": "shared_laughter_at_table",
+      "educational_topic": null,
+      "lead_character": "kiran",
+      "slug": "breakfast-mixup",
+      "summary": "Riya wants pancakes, Kabir wants bananas and Avi wants whatever they have. Avi secretly mixes banana pieces into Kiran's cereal while Momo eyes a pancake and Pepper claims a banana. Kiran tries the bananas-in-cereal and loves it; the family laughs and Momo gets his own breakfast.",
+      "script_file": "episodes/episode-001-breakfast-mixup.json",
+      "duration_seconds": 40,
+      "production_status": "storyboarded",
+      "publishing_status": "unpublished",
+      "publication_date": null,
+      "youtube_audience": "made_for_kids",
+      "video_file": null,
+      "qc": {
+        "passed": null,
+        "report": null,
+        "at": null
+      },
+      "approval": null,
+      "created_at": "2026-12-08T12:52:06+00:00"
+    },
+    {
+      "episode_id": "PV-002",
+      "number": 2,
+      "title": "Momo and the Muddy Garden",
+      "category": "educational",
+      "characters": [
+        "kiran",
+        "riya",
+        "kabir",
+        "momo",
+        "anika",
+        "avi"
+      ],
+      "location": "garden",
+      "main_conflict": "Kabir's over-watering turns the seedling bed to mud, and Momo's zoomies make it worse.",
+      "jokes": [
+        "Kabir wobbles under a watering can that is nearly too big for him",
+        "Momo's slow-motion muddy dash ends in a mud splat on Dad",
+        "Momo shakes suds over the whole family at bath time"
+      ],
+      "ending_type": "just_right_echo_and_splash",
+      "educational_topic": "plants need soil water sunlight",
+      "lead_character": "kiran",
+      "slug": "muddy-garden",
+      "summary": "Kiran and Riya plant tomato seedlings and explain what plants need. Kabir enthusiastically gives them far too much water. Momo splashes through the mud and sprays Kiran. Riya spots the soggy seedlings and explains the right amount of water. The family rescues the plants, protects them with a little stick fence, and gives Momo a bubbly bath.",
+      "script_file": "episodes/episode-002-muddy-garden.json",
+      "duration_seconds": 42,
+      "production_status": "storyboarded",
+      "publishing_status": "unpublished",
+      "publication_date": null,
+      "youtube_audience": "made_for_kids",
+      "video_file": null,
+      "qc": {
+        "passed": null,
+        "report": null,
+        "at": null
+      },
+      "approval": null,
+      "created_at": "2026-12-08T12:52:06+00:00"
+    },
+    {
+      "episode_id": "PV-003",
+      "number": 3,
+      "title": "Where Did the Five Apples Go?",
+      "category": "educational",
+      "characters": [
+        "anika",
+        "riya",
+        "kabir",
+        "avi",
+        "pepper",
+        "momo"
+      ],
+      "location": "kitchen",
+      "main_conflict": "A counted apple goes missing and the children cannot find it.",
+      "jokes": [
+        "The audience sees Pepper's silent apple heist that the children miss",
+        "Momo proudly returns with a squeaky toy duck instead of an apple",
+        "Avi finds the apple at floor level in his own little bowl while the older children search high and low"
+      ],
+      "ending_type": "cat_keeps_the_secret",
+      "educational_topic": "counting 1 to 5",
+      "lead_character": "riya",
+      "slug": "five-apples",
+      "summary": "Anika asks Riya to count five apples for a fruit salad, then steps out. Pepper quietly taps one apple off the counter into Avi's little bowl. Kabir counts only four. The children search the kitchen, Momo returns with a toy, and Pepper sits suspiciously calm until Avi finds the fifth apple. They count again, make fruit salad and Pepper keeps her secret.",
+      "script_file": "episodes/episode-003-five-apples.json",
+      "duration_seconds": 44,
+      "production_status": "storyboarded",
+      "publishing_status": "unpublished",
+      "publication_date": null,
+      "youtube_audience": "made_for_kids",
+      "video_file": null,
+      "qc": {
+        "passed": null,
+        "report": null,
+        "at": null
+      },
+      "approval": null,
+      "created_at": "2026-12-08T12:52:06+00:00"
+    }
+  ]
+}

@@ -19,9 +19,10 @@ Build and maintain a persistent, continuity-aware production studio for the orig
 - Audience: children aged 2–8
 - Language: English
 - Main cast: Oliver (father, 36, product designer), Emma (mother, 34, creative professional), Sophie (daughter, 6), Leo (son, 4), Max (youngest son, 2), Charlie (family dog), Daisy (family cat).
-- Keep family relationships, ages, traits and approved designs stable. Supporting character formerly called Leo remains unnamed until owner decision.
+- Keep family relationships, ages, traits and approved designs stable. Supporting character formerly called Leo remains unnamed until owner decision (shown in the source tree as the placeholder `NEIGHBOUR_TBD`).
 - Grounded everyday family/neighbourhood life, blending Indian and international culture; no fantasy setting unless the owner changes canon.
 - Balanced parent roles, inclusive portrayal, gentle humour and age-appropriate learning.
+- The full original owner brief is `docs/master-instructions.md`; read only the part you need.
 
 ## Script and continuity workflow
 1. Read canonical project files and latest continuity records.
@@ -32,6 +33,8 @@ Build and maintain a persistent, continuity-aware production studio for the orig
 6. Present the script for owner review; record approved/rejected/revision state.
 7. Only after script approval, create storyboard, shot breakdown, asset prompts, voice lines and production instructions.
 8. Update continuity and story-history records after the owner approves the canonical story outcome.
+
+Tooling for this workflow: idea → script JSON → `validate` → storyboard → (approved) generation → render → QC → review package → owner approves → publishing queue. Before writing a story, check `stories/episode-history.json` and the cool-down rules in `stories/editorial-rules.json`. Load only the bible files an episode needs.
 
 ## Research and discovery
 - A trend/research module may identify current topics, formats, search interest and audience-safe inspiration.
@@ -46,10 +49,12 @@ Build and maintain a persistent, continuity-aware production studio for the orig
 - Create a high-quality platform-independent master; create destination-specific versions from it.
 - Follow the owner's supplied reference videos once received; do not lock the animation model before reviewing them.
 - Use only original or properly licensed music, sound and voices. Do not clone real children's voices.
+- Never claim a video exists unless a playable file exists and `ffprobe` can read it.
 
 ## YouTube and distribution
 - Design a YouTube metadata updater and uploader with dry-run, private-by-default, idempotency, retry limits, upload verification and audit logs.
 - Never upload, schedule or publish without explicit owner approval of the exact final asset and intended action. Private upload approval does not imply public-release approval.
+- Rejected, failed and draft videos are never uploaded. Never run `python -m poppyville approve ...` unless the owner has just said, in chat, that they approve that episode.
 - Validate Made for Kids settings, title, description, tags, thumbnail, captions and visibility before any YouTube operation.
 - Use official APIs and secure OAuth storage; never commit tokens or secrets.
 - No unattended recurring public publishing.
@@ -58,12 +63,37 @@ Build and maintain a persistent, continuity-aware production studio for the orig
 - No paid API calls, credits, subscriptions, purchases or spending without explicit approval.
 - No public distribution without approval of the exact final asset.
 - No secrets in source, prompts, logs, commits or exports.
-- Child-directed content must not solicit personal information or encourage dangerous imitation.
+- Child-directed content must not solicit personal information or encourage dangerous imitation. Follow `bible/child-safety-rules.md`.
 - Never modify repositories other than Poppyville Studio.
 
 ## Engineering discipline
 - Inspect existing code before replacing it. Preserve working functionality and source history.
-- Keep code, data, prompts and docs versioned; keep generated large media out of Git and track manifests/checksums instead.
+- Keep code, data, prompts and docs versioned; keep generated large media out of Git and track manifests/checksums instead (see `.gitignore`).
 - Add tests for new behavior. Run tests and report exact commands/results.
 - Use small, reviewable commits. Report completed, in-progress, blocked, verification and next milestone.
-- Never claim a feature is implemented or verified until it actually works.
+- Never claim a feature is implemented or verified until it actually works. Distinguish *working*, *prototype* and *proposed* in every report.
+
+## Source layout
+- `bible/` series bible, character bible (JSON = machine source of truth), locations, style, story and safety rules
+- `stories/` editorial rules, story ideas, weekly plan, episode history (story database)
+- `episodes/` `episode-NNN-*.json` = script source of truth; `.md` = rendered script; `storyboards/` = generated
+- `src/poppyville/` Python package (stdlib only; `anthropic` optional). Run tests: `python -m pytest -q`
+- `records/` event logs and publishing controls; `review/` pending / approved / rejected packages
+- `config/pricing.json` price table with sources and dates (verify before spending)
+- `docs/research/` provider research; `docs/animation-test-plan.md`; `reports/` progress reports
+- `archive/`, `schemas/`, `publishing/` YouTube archive layout, episode schema and publishing boundary
+
+## Commands (from repo root)
+```
+python -m poppyville validate --all
+python -m poppyville render-script episodes/episode-001-breakfast-mixup.json
+python -m poppyville storyboard episodes/episode-001-breakfast-mixup.json --max-clip 8
+python -m poppyville plan --n 21
+python -m poppyville status
+python -m poppyville estimate-cost episodes/episode-001-breakfast-mixup.json --model kling-3.0-omni-1080p
+python -m poppyville check-publish PV-001
+python -m poppyville init-review PV-001      # review-package skeleton (never complete without a real video)
+python -m poppyville register --all          # validate + record in the story database
+python -m poppyville render-bible            # regenerate bible/character-bible.md and neighbourhood.md
+python -m pytest
+```

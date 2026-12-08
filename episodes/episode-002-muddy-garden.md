@@ -1,0 +1,222 @@
+# Episode 002 — Momo and the Muddy Garden
+
+_Generated from the episode JSON (the source of truth). Edit the JSON, then re-render._
+
+| Field | Value |
+|---|---|
+| Episode ID | PV-002 |
+| Episode number | 002 |
+| Title | Momo and the Muddy Garden |
+| Content category | Learning and educational stories |
+| Target age group | 2-8 |
+| Duration | ~42 seconds (9:16 vertical) |
+| Story objective | Entertain with garden slapstick while teaching that plants need soil, water and sunshine, and that the right amount of water matters. Riya takes the lead; Kabir learns to say 'oops, sorry'. |
+| Characters appearing | Kiran, Riya, Kabir, Momo, Anika, Avi |
+| Location | Vegetable and fruit garden |
+| Opening hook (0-3 s) | Kabir waddles across the sunny garden with a yellow watering can nearly as big as his chest, sloshing as he goes: 'I'm helping!' |
+| Main conflict | Kabir's over-watering turns the seedling bed to mud, and Momo's zoomies make it worse. |
+| Educational topic | plants need soil water sunlight |
+| Takeaway | Plants need soil, water and sunshine, and just the right amount of water. Saying 'oops, sorry' and helping fix a mistake is the grown-up thing to do. |
+| Ending | Momo shakes sudsy water over everyone; the family laughs, then the camera finds the safe little seedlings in the sunshine while Kiran and Riya say 'Just right!'. |
+
+## Summary
+Kiran and Riya plant tomato seedlings and explain what plants need. Kabir enthusiastically gives them far too much water. Momo splashes through the mud and sprays Kiran. Riya spots the soggy seedlings and explains the right amount of water. The family rescues the plants, protects them with a little stick fence, and gives Momo a bubbly bath.
+
+## Educational claims (a human must fact-check these)
+- Tomato seedlings need soil, water and sunlight to grow.
+- Too much water is as unhelpful for plants as too little; they need the right amount.
+- A muddy dog is washed with warm water and dog shampoo, with an adult helping.
+
+## Child-safety notes
+- Only Kiran handles the trowel; the children use their hands, a child-size watering can and a small plastic spade.
+- The dog bath uses a shallow tub, warm water and dog shampoo, with Anika supervising; Avi sits on a blanket within her arm's reach, holding a rubber duck, and is never near the water alone.
+- No hose is pointed at anyone's face; no deep water or pond appears.
+- Mud is washed off afterwards (hygiene).
+
+## Background music instructions
+Sunny acoustic guitar and marimba with soft garden bird chirps, about 105 BPM. A rising comedic string slide as Kabir pours, bouncy hand-percussion for Momo's dash, a warm resolve for the fix, and a playful splashy button at the end.
+
+| At | Cue |
+|---|---|
+| 0.0s | Sunny acoustic guitar and marimba, wobbly rhythm for Kabir's walk |
+| 3.0s | Calm, curious garden theme under Kiran's explanation |
+| 11.5s | Rising comedic string slide as the water floods the bed |
+| 15.0s | Bouncy hand-percussion zoomies for Momo |
+| 24.0s | Gentle thoughtful marimba as Riya explains |
+| 30.0s | Warm major-key teamwork cue |
+| 37.5s | Splashy playful button ending |
+
+## Scene-by-scene breakdown
+
+### Scene 1 — Hook (0.0s–3.0s) — Vegetable and fruit garden
+Kabir waddles toward the raised beds with an oversized watering can.
+
+#### Shot 002-01 (0.0s–3.0s): low wide tracking
+- **Camera:** Low tracking shot at Kabir's eye level, moving alongside him across the lawn
+- **Characters:** Kabir
+- **Action:** Kabir marches across the sunny garden holding a yellow watering can that is nearly as big as his chest, water sloshing from the spout with each wobbly step.
+- **Facial expressions:** Kabir: determined proud scrunch, tongue out in concentration
+- **Dialogue:**
+  - **Kabir** (proud, breathless): "I'm helping!"
+- **Sound effects:** water slosh, tiny footsteps on grass, birds
+- **Music:** Sunny acoustic guitar and marimba, wobbly rhythm
+- **Animation prompt:** Low tracking shot at a child's eye level in a sunny backyard vegetable garden with raised wooden beds. @kabir marches determinedly with a yellow watering can nearly as big as his chest, water sloshing from the spout with each wobbly step, saying 'I'm helping!'. Bright morning light, green plants in the background.
+
+_Transition out: cut_
+
+### Scene 2 — Situation (3.0s–11.5s) — Vegetable and fruit garden
+Kiran and Riya plant seedlings and explain what plants need; Kiran asks Kabir to water gently.
+
+#### Shot 002-02 (3.0s–6.0s): medium two-shot
+- **Camera:** Medium two-shot at the raised bed, gentle push-in
+- **Characters:** Kiran, Riya
+- **Action:** Kiran and Riya kneel at a raised bed. Kiran holds up a tiny tomato seedling in a small pot and counts three fingers on his other hand.
+- **Facial expressions:** Kiran: warm, teacherly smile; Riya: attentive, curious
+- **Dialogue:**
+  - **Kiran** (calm, clear, friendly): "Plants need soil, water and sunshine."
+- **Sound effects:** soft birds, pot rustle
+- **Music:** Calm, curious garden theme
+- **Animation prompt:** Medium two-shot beside a raised wooden garden bed. @kiran, wearing a mustard gardening apron over his teal henley, kneels and holds up a tiny tomato seedling in a small pot, counting three fingers on his other hand. @riya kneels beside him, listening closely. Kiran says 'Plants need soil, water and sunshine.' Sunny garden, gentle push-in.
+
+#### Shot 002-03 (6.0s–8.5s): insert close-ups
+- **Camera:** Quick cut-in inserts: hands in soil, a water droplet, sun flare; ends on Riya's face
+- **Characters:** Riya
+- **Action:** Three quick inserts: Riya's small hands pressing a seedling into brown soil; a drop of water falling from a can; sunshine glinting through leaves. The last frame is Riya repeating the three words with three fingers up.
+- **Facial expressions:** Riya: proud, confident smile
+- **Dialogue:**
+  - **Riya** (singsong, confident): "Soil, water, sunshine!"
+- **Sound effects:** soft soil pat, water drop plink, sparkle tick
+- **Music:** Calm, curious garden theme
+- **Animation prompt:** Three quick close-up inserts in a sunny garden: @riya's small hands pressing a tomato seedling into brown soil; a single water droplet falling and splashing; sunshine glinting through green leaves. The last frame shows @riya's smiling face as she holds up three fingers and says 'Soil, water, sunshine!'.
+
+#### Shot 002-04 (8.5s–11.5s): medium
+- **Camera:** Medium shot, static, then follow Kiran as he turns away
+- **Characters:** Kiran, Kabir
+- **Action:** Kiran stands, points toward the toolshed and tells Kabir to give the seedlings only a little water. Kabir nods eagerly. Kiran walks to the shed to fetch a trowel.
+- **Facial expressions:** Kiran: gentle, trusting; Kabir: overly eager nodding
+- **Dialogue:**
+  - **Kiran** (kind, patient): "Just a little water, Kabir."
+  - **Kabir** (eager): "Okay!"
+- **Sound effects:** footsteps on grass, bird chirp
+- **Music:** Calm, curious garden theme
+- **Animation prompt:** Medium shot in a sunny vegetable garden. @kiran stands and points toward a green toolshed, kindly telling @kabir 'Just a little water, Kabir.' @kabir nods very eagerly with his yellow watering can and says 'Okay!'. Kiran then walks toward the shed. Bright morning light.
+
+_Transition out: cut_
+
+### Scene 3 — Incident (11.5s–24.0s) — Vegetable and fruit garden
+Kabir over-waters, Momo gallops through the mud and splashes Dad, and Riya spots the problem.
+
+#### Shot 002-05 (11.5s–15.0s): close-up to wide
+- **Camera:** Close-up on the watering can spout, pulling back to a wide of the flooding bed
+- **Characters:** Kabir
+- **Action:** Kabir tips the whole can over the seedling bed. Water pours and pours; brown puddles spread across the soil and the little seedlings lean in the mud.
+- **Facial expressions:** Kabir: gleeful, thinks more is better
+- **Dialogue:**
+  - **Kabir** (happy, helpful): "More! More!"
+- **Sound effects:** glug-glug-glug, water gushing, comic string slide up
+- **Music:** Rising comedic string slide
+- **Animation prompt:** Close-up on the spout of a yellow watering can pouring a heavy stream of water, then pulling back to a wide shot of a raised garden bed where @kabir is happily emptying the whole can. Brown muddy puddles spread across the soil and tiny tomato seedlings droop in the mud. Kabir says 'More! More!'. Sunny garden.
+
+#### Shot 002-06 (15.0s–18.0s): wide slow-motion tracking
+- **Camera:** Wide tracking shot, quick cut to a slow-motion beat as Momo leaps
+- **Characters:** Momo
+- **Action:** Momo, digging near the fence, perks his ears at the splash, then bounds across the garden through the puddles in a joyful slow-motion leap, mud flying from his paws and ears flapping.
+- **Facial expressions:** Momo: zoomies grin, tongue flapping
+- **Dialogue:** none
+- **Sound effects:** excited woof, boing-boing-splash, mud squelches
+- **Music:** Bouncy hand-percussion zoomies
+- **Animation prompt:** Wide tracking shot in a sunny garden. @momo, who was digging near the wooden fence, perks his ears and bounds joyfully across the garden through brown puddles in a slow-motion leap, mud flying from his paws and his ears flapping, tongue out. Bright light, vegetable beds in the background.
+
+#### Shot 002-07 (18.0s–21.0s): medium
+- **Camera:** Medium shot of Kiran returning, then a quick whip to Momo and a freeze on Kiran
+- **Characters:** Kiran, Momo
+- **Action:** Kiran walks back holding a small trowel. Momo leaps in front of him and shakes: mud spatters across Kiran's shirt and face. Kiran freezes, eyes wide, with mud dots on his beard.
+- **Facial expressions:** Kiran: stunned freeze, then a helpless half-smile; Momo: delighted, tail wagging
+- **Dialogue:**
+  - **Kiran** (surprised, laughing): "Momo!"
+- **Sound effects:** splat, wet shake, tiny comedic sting
+- **Music:** Bouncy hand-percussion zoomies
+- **Animation prompt:** Medium shot. @kiran walks back across the garden holding a small trowel. @momo leaps in front of him and shakes his body; muddy water splatters across Kiran's teal shirt and face. Kiran freezes with wide eyes and mud dots on his beard and says 'Momo!'. Sunny garden, quick whip then freeze.
+
+#### Shot 002-08 (21.0s–24.0s): close-up
+- **Camera:** Close-up on Riya's face, then a quick glance cut to the soggy seedlings
+- **Characters:** Riya
+- **Action:** Riya, giggling at the mud splash, looks down at the bed and her eyes widen. She points at the drooping seedlings.
+- **Facial expressions:** Riya: giggle turning into wide-eyed realisation
+- **Dialogue:**
+  - **Riya** (urgent but clear): "Wait! Too much water!"
+- **Sound effects:** gasp, water drip
+- **Music:** Gentle thoughtful marimba
+- **Animation prompt:** Close-up of @riya giggling, then her eyes widening as she looks toward a muddy garden bed and points at drooping tomato seedlings, saying 'Wait! Too much water!'. Sunny garden background.
+
+_Transition out: cut_
+
+### Scene 4 — Resolution (24.0s–37.5s) — Vegetable and fruit garden
+Riya explains the right amount of water, Kabir apologises, the family rescues the seedlings, then Momo gets a bubble bath.
+
+#### Shot 002-09 (24.0s–27.0s): medium
+- **Camera:** Medium shot at Riya's level, static; Kiran and Kabir soft in the background
+- **Characters:** Riya, Kiran, Kabir
+- **Action:** Riya crouches by the bed, holding up one palm like a teacher. Behind her Kiran wipes mud from his beard and Kabir looks down at the puddles.
+- **Facial expressions:** Riya: confident, explaining; Kiran: amused, listening; Kabir: realising
+- **Dialogue:**
+  - **Riya** (clear, confident): "Plants need just the right amount."
+- **Sound effects:** drip drip
+- **Music:** Gentle thoughtful marimba
+- **Animation prompt:** Medium shot of @riya crouching beside a muddy garden bed, holding up one palm like a teacher and saying 'Plants need just the right amount.' Behind her, soft focus: @kiran wipes mud from his beard and @kabir looks down at the puddles. Sunny garden.
+
+#### Shot 002-10 (27.0s–30.0s): close-up
+- **Camera:** Close-up on Kabir, slight push-in
+- **Characters:** Kabir
+- **Action:** Kabir looks at the seedlings, scrunches his face guiltily, then speaks softly to the plants with his hands clasped.
+- **Facial expressions:** Kabir: guilty 'oops' face turning to sincere sorry
+- **Dialogue:**
+  - **Kabir** (small and sincere): "Oops. Sorry, plants!"
+- **Sound effects:** tiny sniffle, soft birds
+- **Music:** Warm major-key teamwork cue
+- **Animation prompt:** Close-up of @kabir looking down at drooping tomato seedlings with a guilty scrunched face, then clasping his hands and saying 'Oops. Sorry, plants!' in a small sincere voice. Sunny garden, slight push-in.
+
+#### Shot 002-11 (30.0s–34.0s): wide
+- **Camera:** Wide shot of the garden bed, static, with a little push-in at the end
+- **Characters:** Kiran, Riya, Kabir, Momo
+- **Action:** Teamwork: Kiran lifts each seedling into a pot of fresh dry soil while Riya pats the soil gently and Kabir carries a small spade and sets a ring of little sticks around the pots as a fence. Momo sits on the lawn with a muddy grin, told to stay.
+- **Facial expressions:** Kiran: warm, proud; Riya: focused; Kabir: proud puffed chest; Momo: obedient muddy grin
+- **Dialogue:**
+  - **Kiran** (warm, proud): "Good team!"
+- **Sound effects:** soil pats, sticks planted, happy dog pant
+- **Music:** Warm major-key teamwork cue
+- **Animation prompt:** Wide shot at a sunny raised garden bed. @kiran lifts tomato seedlings into pots of fresh dry soil while @riya pats the soil gently and @kabir sets a small ring of sticks around the pots as a fence. @momo sits on the lawn with a muddy happy grin. Kiran says 'Good team!'. Slight push-in.
+
+#### Shot 002-12 (34.0s–37.5s): medium
+- **Camera:** Medium shot, static, with a slight dolly-in on Momo
+- **Characters:** Anika, Avi, Momo
+- **Action:** Anika sets a shallow tub of warm water on the lawn; Momo hops in and sits. Anika lathers him with dog shampoo into a bubble beard. Avi sits on a picnic blanket beside the tub, within Anika's arm's reach, holding a rubber duck and watching wide-eyed.
+- **Facial expressions:** Anika: cheerful, in charge; Avi: wide-eyed wonder; Momo: blissful
+- **Dialogue:**
+  - **Anika** (cheerful): "Bath time, Momo!"
+  - **Avi** (toddler delight): "Bubbles!"
+- **Sound effects:** water pour, suds squish, toddler giggle
+- **Music:** Warm major-key teamwork cue
+- **Animation prompt:** Medium shot on a sunny lawn. @anika sets a shallow tub of warm water down and lathers @momo with dog shampoo into a big bubble beard while he sits happily in the tub. @avi sits on a picnic blanket next to the tub, within @anika's arm's reach, holding a small rubber duck, wide-eyed, saying 'Bubbles!'. Anika says 'Bath time, Momo!'. Slight dolly-in.
+
+_Transition out: cut_
+
+### Scene 5 — Payoff (37.5s–42.0s) — Vegetable and fruit garden
+Momo shakes, everyone laughs, and the seedlings glow in the sun.
+
+#### Shot 002-13 (37.5s–42.0s): wide to close-up
+- **Camera:** Wide shot of the lawn for the shake, then a smooth cut-in to the seedlings in a sunbeam
+- **Characters:** Kiran, Riya, Kabir, Momo, Anika, Avi
+- **Action:** Momo shakes his whole body; suds fly over Kiran, Riya, Kabir, Anika and Avi, who all squeal with laughter. Cut to a close-up of the little tomato seedlings standing tall and green behind their stick fence in warm sunlight, with sparkling water drops. Kiran and Riya's voices say the closing words.
+- **Facial expressions:** Kiran: laughing, suds on his nose; Riya: giggling, proud; Kabir: squealing delight; Momo: tail wagging, foam beard; Anika: laughing; Avi: claps with joy
+- **Dialogue:**
+  - **Kiran** (warm): "Just right!"
+  - **Riya** (cheerful echo): "Just right!"
+- **Sound effects:** big wet shake, suds splat, family laughter, gentle sparkle chime, birds
+- **Music:** Splashy playful button ending
+- **Animation prompt:** Wide shot of a sunny lawn. @momo shakes his whole body and soap suds fly over @kiran, @riya, @kabir, @anika and @avi, who all laugh. Then a smooth cut to a close-up of small green tomato seedlings standing tall behind a little stick fence in warm sunlight with sparkling water drops.
+
+_Transition out: end_
+
+## Ending
+Momo shakes sudsy water over everyone; the family laughs, then the camera finds the safe little seedlings in the sunshine while Kiran and Riya say 'Just right!'.
