@@ -282,7 +282,8 @@ def cmd_assemble(args: argparse.Namespace) -> int:
     ep = config.load_episode(_resolve(manifest["script"]))
     try:
         res = assemble(manifest, _root(), ep, config.load_character_bible(), _video_format(args),
-                       allow_placeholders=args.allow_placeholders, keep_work=args.keep_work)
+                       allow_placeholders=args.allow_placeholders, keep_work=args.keep_work,
+                       burn_captions=args.burn_captions)
     except (AssemblyError, FFmpegError) as exc:
         print(f"assembly failed: {exc}")
         return 1
@@ -406,6 +407,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("manifest")
     s.add_argument("--allow-placeholders", action="store_true",
                    help="fill missing clips with animatic cards and skip missing audio; output is a DRAFT")
+    s.add_argument("--burn-captions", action="store_true",
+                   help="draw the captions into the picture (for Instagram Reels); writes *-captioned.mp4")
     s.add_argument("--keep-work", action="store_true")
     video_opts(s)
     s.set_defaults(fn=cmd_assemble)

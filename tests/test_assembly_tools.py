@@ -231,6 +231,22 @@ def test_assemble_produces_a_video_that_passes_technical_qc(tmp_path, ep3, bible
 
 
 @needs_ffmpeg
+def test_assemble_can_burn_captions_into_a_separate_file(tmp_path, ep3, bible, locations):
+    m = _media(tmp_path, ep3, bible, locations)
+    res = assemble(m, tmp_path, ep3, bible, SMALL, output=tmp_path / "final.mp4", burn_captions=True)
+    assert res["output"].endswith("final-captioned.mp4") and res["burned_captions"]
+    assert check_video(res["output"], 44.0, thresholds=QCThresholds.for_format(SMALL)).passed
+
+
+def test_filtergraph_burns_captions_only_when_asked(tmp_path):
+    srt = tmp_path / "c.srt"
+    with_caps, _, _ = build_filtergraph([2.0], [], 2.0, SMALL, None, 1, burn_srt=srt)
+    without, _, _ = build_filtergraph([2.0], [], 2.0, SMALL, None, 1)
+    assert "subtitles=filename=" in with_caps and "force_style=" in with_caps
+    assert "subtitles" not in without
+
+
+@needs_ffmpeg
 def test_assemble_refuses_missing_media_unless_drafting(tmp_path, ep3, bible, locations):
     m = _media(tmp_path, ep3, bible, locations)
     m["clips"][1]["file"] = str(tmp_path / "missing.mp4")

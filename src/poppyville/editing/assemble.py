@@ -23,7 +23,7 @@ from typing import Any
 from ..io_utils import load_json, save_json
 from .animatic import iter_shots, render_shot_card
 from .captions import build_captions, to_srt
-from .ffmpeg_tools import FINAL_FORMAT, VideoFormat, concat_list, find_font, run_ffmpeg
+from .ffmpeg_tools import FINAL_FORMAT, VideoFormat, concat_list, filter_path, find_font, run_ffmpeg
 
 TARGET_LUFS = -14.0
 TRUE_PEAK = -1.5
@@ -76,8 +76,18 @@ def _default_thumbnail_time(ep: dict[str, Any]) -> float:
     return round((best["start"] + best["end"]) / 2, 3)
 
 
+def caption_style(fmt: VideoFormat) -> str:
+    """libass style for burned-in captions: large rounded white text with a dark outline, placed in the lower
+    third but above the area Shorts/Reels cover with their own buttons and descriptions."""
+    # libass scales styles from a 384x288 script canvas; FontSize/MarginV are in those units.
+    size = 15 if fmt.height >= fmt.width else 11
+    return (f"FontName=Arial,FontSize={size},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00202020,"
+            f"BackColour=&H64000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=70,MarginL=20,MarginR=20")
+
+
 def build_filtergraph(clip_durations: list[float], audio_items: list[dict[str, Any]], total: float,
-                      fmt: VideoFormat, music: dict[str, Any] | None, first_audio_input: int) -> tuple[str, str, str]:
+                      fmt: VideoFormat, music: dict[str, Any] | None, first_audio_input: int,
+                      burn_srt: Path | None = None) -> tuple[str, str, str]:
     """Return (filter_complex, video_label, audio_label).
 
     Inputs are expected in this order: clips 0..N-1, then one input per audio item, then the music (if any).
@@ -90,8 +100,10 @@ def build_filtergraph(clip_durations: list[float], audio_items: list[dict[str, A
             f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
             f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,fps={F},format=yuv420p,"
             f"tpad=stop_mode=clone:stop_duration={d},trim=duration={d},setpts=PTS-STARTPTS[v{i}]")
-    parts.append("".join(f"[v{i}]" for i in range(len(clip_durations)))
-                 + f"concat=n={len(clip_durations)}:v=1:a=0[vout]")
+    joined = "".join(f"[v{i}]" for i in range(len(clip_durations))) + f"concat=n={len(clip_durations)}:v=1:a=0"
+    if burn_srt is not None:
+        joined += f",subtitles=filename={filter_path(burn_srt)}:force_style='{caption_style(fmt)}'"
+    parts.append(joined + "[vout]")
 
     fmt_a = "aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
     parts.append(f"anullsrc=r=48000:cl=stereo,atrim=duration={total}[base]")
@@ -145,7 +157,7 @@ def _resolve(root: Path, p: str | None) -> Path | None:
 
 def assemble(manifest: dict[str, Any], root: Path, ep: dict[str, Any], bible: dict[str, Any] | None,
              fmt: VideoFormat = FINAL_FORMAT, allow_placeholders: bool = False,
-             keep_work: bool = False, output: Path | None = None) -> dict[str, Any]:
+             keep_work: bool = False, output: Path | None = None, burn_captions: bool = False) -> dict[str, Any]:
     """Assemble the finished video described by the manifest. Returns a summary (also saved as a sidecar JSON)."""
     if manifest.get("episode_id") != ep["episode_id"]:
         raise AssemblyError(f"manifest is for {manifest.get('episode_id')}, script is {ep['episode_id']}")
@@ -185,6 +197,8 @@ def assemble(manifest: dict[str, Any], root: Path, ep: dict[str, Any], bible: di
                             + "\n  - ".join(missing))
 
     draft = bool(missing)
+    if burn_captions:  # a separate file: the clean version keeps soft captions for YouTube
+        out = out.with_name(out.stem + "-captioned.mp4")
     if draft:
         out = out.with_name(out.stem.replace("-final", "") + "-draft.mp4")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -212,7 +226,8 @@ def assemble(manifest: dict[str, Any], root: Path, ep: dict[str, Any], bible: di
 
     durations = [float(c["duration"]) for c in clips]
     graph, vlab, alab = build_filtergraph(durations, audio_items, total, fmt,
-                                          {**music} if music_path else None, first_audio_input=len(clips))
+                                          {**music} if music_path else None, first_audio_input=len(clips),
+                                          burn_srt=srt if burn_captions else None)
     args: list[str] = []
     for f in clip_files:
         args += ["-i", str(f)]
@@ -242,7 +257,7 @@ def assemble(manifest: dict[str, Any], root: Path, ep: dict[str, Any], bible: di
     summary = {
         "episode_id": ep["episode_id"], "output": str(out), "captions": str(srt), "thumbnail": str(thumb),
         "thumbnail_time": thumb_t, "duration": total, "format": fmt.size, "fps": fmt.fps,
-        "draft": draft, "placeholder_clips": placeholders, "skipped_audio": skipped_audio,
+        "draft": draft, "burned_captions": burn_captions, "placeholder_clips": placeholders, "skipped_audio": skipped_audio,
         "voice_lines": sum(1 for a in audio_items if a["kind"] == "voice"),
         "sfx": sum(1 for a in audio_items if a["kind"] == "sfx"), "music": bool(music_path),
         "loudness_target_lufs": TARGET_LUFS if audio_items or music_path else None,
