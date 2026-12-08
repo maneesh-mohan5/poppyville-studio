@@ -1,0 +1,344 @@
+{
+  "description": "Idea seeds. Status 'seed' = unused, 'scripted' = turned into a script. Seeds are from the owner's brief (Part 5 and Part 7); the planner consumes them by category.",
+  "ideas": [
+    {
+      "id": "IDEA-001",
+      "status": "scripted",
+      "episode_id": "PV-001",
+      "category": "family_comedy",
+      "title": "The Breakfast Mix-Up",
+      "premise": "Riya wants pancakes, Kabir wants bananas, Avi says 'Me too!' and mixes bananas into Dad's cereal."
+    },
+    {
+      "id": "IDEA-002",
+      "status": "scripted",
+      "episode_id": "PV-002",
+      "category": "educational",
+      "title": "Momo and the Muddy Garden",
+      "premise": "Tomato seedlings, too much water, a muddy dog, and a bath."
+    },
+    {
+      "id": "IDEA-003",
+      "status": "scripted",
+      "episode_id": "PV-003",
+      "category": "educational",
+      "title": "Where Did the Five Apples Go?",
+      "premise": "Count five apples; Kabir sees four; Avi finds the fifth."
+    },
+    {
+      "id": "IDEA-004",
+      "status": "seed",
+      "category": "family_comedy",
+      "title": "Who Finished the Cookies?",
+      "premise": "The cookie jar is empty and everyone has crumbs somewhere.",
+      "location": "kitchen",
+      "lead": "kabir",
+      "topic": null
+    },
+    {
+      "id": "IDEA-005",
+      "status": "seed",
+      "category": "family_comedy",
+      "title": "The Missing School Bag",
+      "premise": "Riya cannot find her school bag before it is time to leave, and the search tours the house.",
+      "location": "children_bedrooms",
+      "lead": "riya",
+      "topic": null
+    },
+    {
+      "id": "IDEA-006",
+      "status": "seed",
+      "category": "family_comedy",
+      "title": "A Messy Bedroom",
+      "premise": "Kabir's room is so messy that his toy truck gets lost on the floor.",
+      "location": "children_bedrooms",
+      "lead": "kabir",
+      "topic": null
+    },
+    {
+      "id": "IDEA-007",
+      "status": "seed",
+      "category": "family_comedy",
+      "title": "A Surprise for Dad",
+      "premise": "The children secretly prepare a surprise for Kiran.",
+      "location": "living_room",
+      "lead": "riya",
+      "topic": null
+    },
+    {
+      "id": "IDEA-008",
+      "status": "seed",
+      "category": "family_comedy",
+      "title": "The Family Cooking Competition",
+      "premise": "Kiran and Anika race to make the best sandwich with the children as judges.",
+      "location": "kitchen",
+      "lead": "anika",
+      "topic": null
+    },
+    {
+      "id": "IDEA-009",
+      "status": "seed",
+      "category": "family_comedy",
+      "title": "Who Broke the Flowerpot?",
+      "premise": "A flowerpot is cracked and everyone has an alibi except one small tail.",
+      "location": "backyard",
+      "lead": "kabir",
+      "topic": null
+    },
+    {
+      "id": "IDEA-010",
+      "status": "seed",
+      "category": "family_comedy",
+      "title": "The Funny Laundry Day",
+      "premise": "Socks go missing and one turns up in Momo's bed.",
+      "location": "backyard",
+      "lead": "momo",
+      "topic": null
+    },
+    {
+      "id": "IDEA-011",
+      "status": "seed",
+      "category": "educational",
+      "title": "Colour Hunt at Home",
+      "premise": "Riya leads a hunt for red, blue and yellow things around the house.",
+      "location": "living_room",
+      "lead": "riya",
+      "topic": "primary colours"
+    },
+    {
+      "id": "IDEA-012",
+      "status": "seed",
+      "category": "educational",
+      "title": "Shapes at Snack Time",
+      "premise": "Sandwiches cut into circles, squares and triangles.",
+      "location": "kitchen",
+      "lead": "kiran",
+      "topic": "basic shapes"
+    },
+    {
+      "id": "IDEA-013",
+      "status": "seed",
+      "category": "educational",
+      "title": "Wash Those Hands",
+      "premise": "Kabir's sticky hands and a soapy bubble race.",
+      "location": "kitchen",
+      "lead": "kabir",
+      "topic": "washing hands"
+    },
+    {
+      "id": "IDEA-014",
+      "status": "seed",
+      "category": "educational",
+      "title": "Look Both Ways",
+      "premise": "A walk to the shop teaches the pavement and zebra crossing, always holding Mum's hand.",
+      "location": "street",
+      "lead": "anika",
+      "topic": "road safety"
+    },
+    {
+      "id": "IDEA-015",
+      "status": "seed",
+      "category": "educational",
+      "title": "Where Does Milk Come From?",
+      "premise": "Riya finds a picture book about a farm and explains to Kabir how milk gets to the fridge.",
+      "location": "kitchen",
+      "lead": "riya",
+      "topic": "where milk comes from"
+    },
+    {
+      "id": "IDEA-016",
+      "status": "seed",
+      "category": "educational",
+      "title": "Why Does It Rain?",
+      "premise": "Riya and Dad watch raindrops race down the window and learn where rain comes from.",
+      "location": "living_room",
+      "lead": "kiran",
+      "topic": "understanding rain"
+    },
+    {
+      "id": "IDEA-017",
+      "status": "retired",
+      "category": "pets_animals",
+      "title": "Momo's First Bath",
+      "premise": "Momo's bath is already covered by the ending of PV-002; retired to avoid repeating the same joke."
+    },
+    {
+      "id": "IDEA-018",
+      "status": "seed",
+      "category": "pets_animals",
+      "title": "Pepper Hides the Toy",
+      "premise": "A favourite toy vanishes; Pepper knows where.",
+      "location": "living_room",
+      "lead": "pepper",
+      "topic": null
+    },
+    {
+      "id": "IDEA-019",
+      "status": "seed",
+      "category": "pets_animals",
+      "title": "Feeding the Pets",
+      "premise": "Kabir tries to feed Momo and Pepper the right food at the right time.",
+      "location": "kitchen",
+      "lead": "kabir",
+      "topic": "feeding pets"
+    },
+    {
+      "id": "IDEA-020",
+      "status": "seed",
+      "category": "pets_animals",
+      "title": "The Pet-Care Centre",
+      "premise": "A visit to a pet-care centre to see how animals are looked after.",
+      "requires_new_location": "pet-care centre (not in the approved location list; needs owner approval)"
+    },
+    {
+      "id": "IDEA-021",
+      "status": "seed",
+      "category": "songs_rhymes",
+      "title": "The Counting Song",
+      "premise": "An original counting song with the whole family.",
+      "location": "living_room",
+      "lead": "riya",
+      "topic": "counting 1 to 10"
+    },
+    {
+      "id": "IDEA-022",
+      "status": "seed",
+      "category": "songs_rhymes",
+      "title": "Clean-Up Song",
+      "premise": "Toys tidy themselves into the box one by one with the family singing.",
+      "location": "children_bedrooms",
+      "lead": "kabir",
+      "topic": null
+    },
+    {
+      "id": "IDEA-023",
+      "status": "seed",
+      "category": "songs_rhymes",
+      "title": "Brush Your Teeth Song",
+      "premise": "Avi and Kabir brush along to a bouncy tune.",
+      "location": "children_bedrooms",
+      "lead": "avi",
+      "topic": null
+    },
+    {
+      "id": "IDEA-024",
+      "status": "seed",
+      "category": "songs_rhymes",
+      "title": "Good Morning Song",
+      "premise": "A cheerful wake-up song through the house.",
+      "location": "children_bedrooms",
+      "lead": "anika",
+      "topic": null
+    },
+    {
+      "id": "IDEA-025",
+      "status": "seed",
+      "category": "friends_neighbours",
+      "title": "Sharing Crayons",
+      "premise": "Riya shares her crayon box with Zoya at school.",
+      "location": "classroom",
+      "lead": "riya",
+      "topic": "sharing"
+    },
+    {
+      "id": "IDEA-026",
+      "status": "seed",
+      "category": "friends_neighbours",
+      "title": "Auntie Rosa's Flowers",
+      "premise": "The children help a neighbour water her balcony.",
+      "location": "neighbours_house",
+      "lead": "kabir",
+      "topic": null
+    },
+    {
+      "id": "IDEA-027",
+      "status": "seed",
+      "category": "friends_neighbours",
+      "title": "First Day at School",
+      "premise": "Riya's first day of the new school year and a new friend.",
+      "location": "classroom",
+      "lead": "riya",
+      "topic": null
+    },
+    {
+      "id": "IDEA-028",
+      "status": "seed",
+      "category": "emotions_relationships",
+      "title": "Learning to Say Sorry",
+      "premise": "Kabir breaks Riya's drawing and learns to say sorry.",
+      "location": "children_bedrooms",
+      "lead": "kabir",
+      "topic": "saying sorry"
+    },
+    {
+      "id": "IDEA-029",
+      "status": "seed",
+      "category": "emotions_relationships",
+      "title": "Waiting for My Turn",
+      "premise": "Kabir practises patience at the playground slide.",
+      "location": "playground",
+      "lead": "kabir",
+      "topic": "being patient"
+    },
+    {
+      "id": "IDEA-030",
+      "status": "seed",
+      "category": "emotions_relationships",
+      "title": "The Small Dark Corner",
+      "premise": "Avi overcomes a small fear of the stairs with help from Momo.",
+      "location": "children_bedrooms",
+      "lead": "avi",
+      "topic": "overcoming a small fear"
+    },
+    {
+      "id": "IDEA-031",
+      "status": "seed",
+      "category": "outings_discoveries",
+      "title": "A Trip to the Bakery",
+      "premise": "The family picks a loaf and learns where bread begins.",
+      "location": "bakery",
+      "lead": "anika",
+      "topic": null
+    },
+    {
+      "id": "IDEA-032",
+      "status": "seed",
+      "category": "outings_discoveries",
+      "title": "Grocery Shopping with Kabir",
+      "premise": "A shopping list becomes a funny scavenger hunt.",
+      "location": "grocery_shop",
+      "lead": "kabir",
+      "topic": null
+    },
+    {
+      "id": "IDEA-033",
+      "status": "seed",
+      "category": "outings_discoveries",
+      "title": "A Day at the Park",
+      "premise": "A duck, a bridge and a picnic.",
+      "location": "park",
+      "lead": "kabir",
+      "topic": null
+    },
+    {
+      "id": "IDEA-034",
+      "status": "seed",
+      "category": "festivals_occasions",
+      "title": "Avi's Birthday",
+      "premise": "A surprise party for Avi with balloons and a very careful cake.",
+      "location": "celebration_venue",
+      "lead": "avi",
+      "topic": null
+    },
+    {
+      "id": "IDEA-035",
+      "status": "seed",
+      "category": "festivals_occasions",
+      "title": "Lights at Home",
+      "premise": "A family festival evening of lamps, sweets and neighbours.",
+      "location": "house_exterior",
+      "lead": "anika",
+      "topic": null
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "version": "0.1.0",
+  "status": "PROPOSED visual design. Names, roles, ages, occupations and personalities are LOCKED by the owner; all visual, voice and movement details below are proposals awaiting owner approval.",
+  "locked_fields": ["id", "name", "role", "age", "occupation", "personality"],
+  "style_block": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation",
+  "negative_block": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
+  "palette": {
+    "poppy_coral": "#E8503A",
+    "sunshine_yellow": "#FFC83D",
+    "leaf_green": "#5DB85C",
+    "sky_blue": "#5BB8E8",
+    "lavender": "#A98BE0",
+    "cream": "#FFF4E0",
+    "deep_teal": "#1F7A7A",
+    "warm_brown": "#8A5A3C"
+  },
+  "colour_coding": "Each family member owns one signature colour so toddlers can recognise them by silhouette and colour: Kiran teal, Anika poppy-coral, Riya lavender, Kabir sky-blue, Avi sunshine-yellow, Momo golden-tan with red collar, Pepper black with white socks.",
+  "forms_of_address": "Children say 'Dad' and 'Mum'. Parents use first names with each other. (Proposed - owner to confirm.)",
+  "characters": {
+    "kiran": {
+      "id": "kiran",
+      "name": "Kiran",
+      "role": "Father",
+      "species": "human",
+      "age": 36,
+      "occupation": "Product designer",
+      "personality": ["caring", "practical", "patient", "curious", "helpful", "occasionally funny", "enjoys fixing things and gardening"],
+      "family_role_notes": "Active, hands-on parent: cooks, cleans, teaches, plays and helps with homework. Never 'only works while Mum does the housework'.",
+      "relative_height_pct": 100,
+      "proportions": "Tallest character, about 4.5 heads tall in cartoon proportions, broad soft shoulders, slightly long arms, gentle build",
+      "face": "Soft square-oval face, rounded jaw, friendly eyes, thick expressive eyebrows, warm broad smile with small laugh lines",
+      "eyes": "Warm dark brown, large and friendly",
+      "hair": "Short black wavy hair, slightly tousled on top",
+      "skin": "Warm medium brown",
+      "distinguishing": "Short neatly trimmed black beard (his key silhouette/face identifier)",
+      "outfit": {
+        "signature": "Deep-teal henley t-shirt (3 buttons), khaki trousers",
+        "alternates": {
+          "gardening": "Same teal shirt plus a mustard canvas gardening apron with one front pocket",
+          "home_cooking": "Same teal shirt plus a cream-and-teal checked tea towel over one shoulder"
+        }
+      },
+      "footwear": "Brown canvas sneakers (outdoor garden alternate: green rubber garden clogs)",
+      "accessories": "None (keep face and hands clean for consistency)",
+      "voice": {
+        "type": "Warm, calm baritone; unhurried; gently amused",
+        "pace": "Slow to medium",
+        "pitch": "Low-medium",
+        "notes": "Indian-English speaking family, neutral clear accent, easy for children to understand"
+      },
+      "movement_style": "Relaxed and deliberate. Crouches to children's eye level, uses big gentle gestures, takes a beat before reacting to chaos, then a warm chuckle.",
+      "expressions": ["warm smile", "patient calm", "amused raised eyebrow", "mock-serious frown", "proud beam", "surprised wide eyes", "relieved sigh-smile", "delighted laugh"],
+      "dialogue_rules": {"max_words_per_line": 9, "register": "simple, warm, short sentences; explains things in 'three simple things' style"},
+      "prompt_tag": "Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers",
+      "reference_assets": {
+        "front": "assets/character-references/kiran/front.png",
+        "three_quarter": "assets/character-references/kiran/three-quarter.png",
+        "side": "assets/character-references/kiran/side.png",
+        "back": "assets/character-references/kiran/back.png",
+        "expressions": "assets/character-references/kiran/expressions.png"
+      }
+    },
+    "anika": {
+      "id": "anika",
+      "name": "Anika",
+      "role": "Mother",
+      "species": "human",
+      "age": 34,
+      "occupation": "Creative professional",
+      "personality": ["warm", "creative", "organised", "patient", "caring", "intelligent", "playful when appropriate"],
+      "family_role_notes": "Active, independent parent: works, cooks, teaches, plays and handles household tasks as an equal partner. No traditional gender stereotypes.",
+      "relative_height_pct": 91,
+      "proportions": "About 4.3 heads tall, slim graceful build, expressive hands",
+      "face": "Soft heart-shaped face, bright eyes with defined lashes, warm easy smile with dimples",
+      "eyes": "Bright dark brown",
+      "hair": "Long wavy black hair worn in a loose low ponytail tied with a mustard scrunchie",
+      "skin": "Warm light brown",
+      "distinguishing": "Low side-swept ponytail with mustard scrunchie; small gold stud earrings",
+      "outfit": {
+        "signature": "Poppy-coral kurta-style top with a small embroidered cream trim at the neckline, blue jeans",
+        "alternates": {
+          "cooking": "Same coral top plus a cream apron",
+          "outdoors": "Same coral top plus a light denim jacket"
+        }
+      },
+      "footwear": "White canvas sneakers",
+      "accessories": "Small gold stud earrings, mustard scrunchie",
+      "voice": {
+        "type": "Warm mid-range, bright and musical; encouraging",
+        "pace": "Medium, lively",
+        "pitch": "Medium",
+        "notes": "Clear neutral Indian-English accent"
+      },
+      "movement_style": "Fluid and quick; multitasks gracefully; talks with her hands; kneels to children's height; playful head tilt when she spots mischief.",
+      "expressions": ["warm smile", "playful raised brow", "gentle concern", "proud grin", "surprised laugh", "calm patient look", "mock-stern with twinkling eyes"],
+      "dialogue_rules": {"max_words_per_line": 9, "register": "encouraging, clear, short; praises effort"},
+      "prompt_tag": "Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers",
+      "reference_assets": {
+        "front": "assets/character-references/anika/front.png",
+        "three_quarter": "assets/character-references/anika/three-quarter.png",
+        "side": "assets/character-references/anika/side.png",
+        "back": "assets/character-references/anika/back.png",
+        "expressions": "assets/character-references/anika/expressions.png"
+      }
+    },
+    "riya": {
+      "id": "riya",
+      "name": "Riya",
+      "role": "Daughter",
+      "species": "human",
+      "age": 6,
+      "occupation": null,
+      "personality": ["curious", "confident", "artistic", "observant", "intelligent", "friendly", "sometimes competitive"],
+      "family_role_notes": "Interests: drawing, school, reading, puzzles, learning and helping her younger brothers. Sometimes takes the lead in solving problems.",
+      "relative_height_pct": 58,
+      "proportions": "About 3.3 heads tall (large head, small body), upright confident posture",
+      "face": "Round face, big bright eyes with soft lashes, button nose, wide confident smile",
+      "eyes": "Big, dark brown, bright",
+      "hair": "Black hair in two low braided pigtails tied with lavender ribbons, straight fringe",
+      "skin": "Warm light brown",
+      "distinguishing": "Two braided pigtails with lavender ribbons (key silhouette)",
+      "outfit": {
+        "signature": "Lavender t-shirt with a small white star on the chest, navy shorts",
+        "alternates": {
+          "school": "Navy pinafore over a white shirt with a lavender school tie",
+          "painting": "Signature outfit plus a large white smock with colour splashes"
+        }
+      },
+      "footwear": "White sneakers with purple laces",
+      "accessories": "Lavender hair ribbons only",
+      "voice": {
+        "type": "Clear, bright, confident six-year-old voice",
+        "pace": "Medium, articulate",
+        "pitch": "Medium-high",
+        "notes": "Speaks in complete short sentences; likes to explain things"
+      },
+      "movement_style": "Upright and purposeful; points when explaining; quick head tilts when thinking; tiptoes to see; hands on hips when taking charge.",
+      "expressions": ["confident smile", "curious head tilt", "thinking squint", "wide-eyed realisation", "proud grin", "competitive smirk", "caring concern"],
+      "dialogue_rules": {"max_words_per_line": 8, "register": "clear, confident, a little 'teacher-like' when she explains"},
+      "prompt_tag": "Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces",
+      "reference_assets": {
+        "front": "assets/character-references/riya/front.png",
+        "three_quarter": "assets/character-references/riya/three-quarter.png",
+        "side": "assets/character-references/riya/side.png",
+        "back": "assets/character-references/riya/back.png",
+        "expressions": "assets/character-references/riya/expressions.png"
+      }
+    },
+    "kabir": {
+      "id": "kabir",
+      "name": "Kabir",
+      "role": "Son",
+      "species": "human",
+      "age": 4,
+      "occupation": null,
+      "personality": ["energetic", "funny", "playful", "mischievous", "curious", "sometimes impatient"],
+      "family_role_notes": "Interests: running, toys, vehicles, animals, games, outdoor activities. Frequently creates funny situations unintentionally. Childlike, believable behaviour.",
+      "relative_height_pct": 49,
+      "proportions": "About 3 heads tall, sturdy round body, always slightly leaning forward",
+      "face": "Round face with chubby cheeks, big mischievous eyes, wide gap-toothed grin",
+      "eyes": "Big, dark brown, sparkling",
+      "hair": "Short messy black hair with a small cowlick at the front",
+      "skin": "Warm medium brown",
+      "distinguishing": "Cowlick tuft and gap-toothed grin (key face identifiers)",
+      "outfit": {
+        "signature": "Sky-blue t-shirt, grey shorts",
+        "alternates": {
+          "garden": "Signature outfit with a small yellow plastic watering can as a prop",
+          "pyjamas": "Sky-blue pyjamas with small white clouds"
+        }
+      },
+      "footwear": "Red sneakers",
+      "accessories": "None",
+      "voice": {
+        "type": "High, energetic four-year-old voice, a little breathless and rushed",
+        "pace": "Fast when excited",
+        "pitch": "High",
+        "notes": "Short exclamations, repeats words ('Bananas! Bananas!'), simple vocabulary"
+      },
+      "movement_style": "Bouncy and always in motion; runs with arms out; skids on corners; points with the whole arm; flops on the floor when disappointed.",
+      "expressions": ["huge grin", "gasp of surprise", "guilty 'oops' face", "pouting impatience", "giggling", "determined scrunch", "proud puffed chest"],
+      "dialogue_rules": {"max_words_per_line": 6, "register": "short, excited exclamations; no complex sentences"},
+      "prompt_tag": "Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers",
+      "reference_assets": {
+        "front": "assets/character-references/kabir/front.png",
+        "three_quarter": "assets/character-references/kabir/three-quarter.png",
+        "side": "assets/character-references/kabir/side.png",
+        "back": "assets/character-references/kabir/back.png",
+        "expressions": "assets/character-references/kabir/expressions.png"
+      }
+    },
+    "avi": {
+      "id": "avi",
+      "name": "Avi",
+      "role": "Youngest son",
+      "species": "human",
+      "age": 2,
+      "occupation": null,
+      "personality": ["cute", "curious", "affectionate", "playful", "expressive"],
+      "family_role_notes": "Interests: music, colours, simple words, animals, toys and imitation. Speaks only short words and simple phrases; communicates with gestures and expressions. Signature phrase: 'Me too!'",
+      "relative_height_pct": 38,
+      "proportions": "About 2.5 heads tall, very large round head, chubby limbs, toddler waddle",
+      "face": "Very round face, huge round eyes, rosy cheeks, tiny nose, drooly-happy grin",
+      "eyes": "Huge, round, dark brown",
+      "hair": "A single soft curl of black hair on top of an otherwise nearly bald head",
+      "skin": "Warm light brown with rosy cheeks",
+      "distinguishing": "One curl on top of his head; yellow dungarees (key silhouette)",
+      "outfit": {
+        "signature": "Sunshine-yellow dungarees over a white long-sleeve top",
+        "alternates": {
+          "bath": "Bath towel with a duck-ears hood",
+          "pyjamas": "Yellow pyjamas with small white stars"
+        }
+      },
+      "footwear": "Little white soft-sole shoes",
+      "accessories": "None (a small rubber duck can be a recurring prop)",
+      "voice": {
+        "type": "Toddler voice, giggly and babbly, very high pitched; words are simple and slightly imperfect",
+        "pace": "Slow, one or two words at a time",
+        "pitch": "Very high",
+        "notes": "Never complex dialogue. Max 3 words per line. Mostly giggles, 'Me too!', 'Yay!', 'Apple!', 'Bubbles!'"
+      },
+      "movement_style": "Wobbly waddle, bounces on his bottom when excited, claps, reaches with both hands, imitates what older siblings do.",
+      "expressions": ["wide-eyed wonder", "giggling delight", "proud clap", "curious head tilt", "pouting wobbly lip", "sleepy yawn", "mischievous grin"],
+      "dialogue_rules": {"max_words_per_line": 3, "register": "one to three simple words; babble and giggles; no abstract concepts"},
+      "prompt_tag": "Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes",
+      "reference_assets": {
+        "front": "assets/character-references/avi/front.png",
+        "three_quarter": "assets/character-references/avi/three-quarter.png",
+        "side": "assets/character-references/avi/side.png",
+        "back": "assets/character-references/avi/back.png",
+        "expressions": "assets/character-references/avi/expressions.png"
+      }
+    },
+    "momo": {
+      "id": "momo",
+      "name": "Momo",
+      "role": "Dog",
+      "species": "dog",
+      "age": null,
+      "occupation": null,
+      "personality": ["affectionate", "playful", "food-loving", "loyal", "energetic"],
+      "family_role_notes": "Creates funny situations through normal dog behaviour: accidental chaos while playing, eating, running. Never talks; communicates with barks, whines, sniffs, tail and ears.",
+      "relative_height_pct": 27,
+      "proportions": "Medium-sized, friendly, a bit gangly young-adult dog; shoulder height about the same as Kabir's waist",
+      "face": "Broad friendly face, big round brown eyes, black nose, tongue often out",
+      "eyes": "Round, warm brown with expressive eyebrows",
+      "hair": "Short golden-tan coat; white chest patch; floppy ears (left ear slightly darker brown)",
+      "skin": "n/a",
+      "distinguishing": "White chest patch, darker left ear, red collar with a round gold tag",
+      "outfit": {"signature": "Red collar with a round gold tag", "alternates": {"bath": "Bubbly foam beard"}},
+      "footwear": "n/a",
+      "accessories": "Red collar, round gold tag",
+      "voice": {
+        "type": "Animal sounds only: happy woofs, excited yips, sniffing, whines, panting",
+        "pace": "n/a",
+        "pitch": "Medium",
+        "notes": "Use library or recorded foley; no human speech"
+      },
+      "movement_style": "Bounding, tail-led full-body wiggle; sniffs first, thinks later; skids on corners; ears flop when running; shakes water off with the whole body.",
+      "expressions": ["tongue-out happy pant", "puppy-eyes plea", "guilty droop", "perked-ears curiosity", "zoomies grin", "sleepy blink"],
+      "dialogue_rules": {"max_words_per_line": 0, "register": "no speech"},
+      "prompt_tag": "Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag",
+      "reference_assets": {
+        "front": "assets/character-references/momo/front.png",
+        "three_quarter": "assets/character-references/momo/three-quarter.png",
+        "side": "assets/character-references/momo/side.png",
+        "back": "assets/character-references/momo/back.png",
+        "expressions": "assets/character-references/momo/expressions.png"
+      }
+    },
+    "pepper": {
+      "id": "pepper",
+      "name": "Pepper",
+      "role": "Cat",
+      "species": "cat",
+      "age": null,
+      "occupation": null,
+      "personality": ["independent", "observant", "quietly mischievous", "curious", "clever"],
+      "family_role_notes": "Often notices things before everyone else. Creates humour through small, unexpected actions. Never talks; communicates with soft meows, slow blinks, tail flicks, stillness.",
+      "relative_height_pct": 15,
+      "proportions": "Small, sleek, slim cat with a long tail and big ears",
+      "face": "Neat small face, large almond eyes, tiny pink nose, white whisker pads",
+      "eyes": "Bright green",
+      "hair": "Sleek short black fur",
+      "skin": "n/a",
+      "distinguishing": "Bright green eyes and four white 'sock' paws (no collar so she can sneak silently)",
+      "outfit": {"signature": "None (no collar)", "alternates": {}},
+      "footwear": "n/a",
+      "accessories": "None",
+      "voice": {
+        "type": "Animal sounds only: soft mews, purrs, tiny chirps",
+        "pace": "n/a",
+        "pitch": "Medium-high",
+        "notes": "Use library or recorded foley; no human speech"
+      },
+      "movement_style": "Deliberate, stealthy, low-slung; perfect stillness; slow blinks; tail-tip flick; hops silently onto counters; sits like a statue and watches.",
+      "expressions": ["slow blink", "wide-eyed pupils", "innocent head tilt", "smug half-smile", "ears-back alert", "relaxed purr squint"],
+      "dialogue_rules": {"max_words_per_line": 0, "register": "no speech"},
+      "prompt_tag": "Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar",
+      "reference_assets": {
+        "front": "assets/character-references/pepper/front.png",
+        "three_quarter": "assets/character-references/pepper/three-quarter.png",
+        "side": "assets/character-references/pepper/side.png",
+        "back": "assets/character-references/pepper/back.png",
+        "expressions": "assets/character-references/pepper/expressions.png"
+      }
+    }
+  },
+  "supporting_cast_PROPOSED": [
+    {"id": "meera", "name": "Ms. Meera", "role": "Riya's teacher", "note": "Calm, kind, loves stories. Not yet designed."},
+    {"id": "zoya", "name": "Zoya", "role": "Riya's classmate and friend", "note": "Puzzle-lover. Not yet designed."},
+    {"id": "leo", "name": "Leo", "role": "Kabir's friend", "note": "Loud and cheerful, loves trucks. Not yet designed."},
+    {"id": "auntie_rosa", "name": "Auntie Rosa", "role": "Next-door neighbour", "note": "Keen gardener with a flowering balcony. Not yet designed."},
+    {"id": "mr_tan", "name": "Mr. Tan", "role": "Neighbour and morning jogger", "note": "Plays the flute in the park. Not yet designed."},
+    {"id": "mr_dev", "name": "Mr. Dev", "role": "Grocery shopkeeper", "note": "Friendly, knows every child's favourite snack. Not yet designed."},
+    {"id": "mrs_okafor", "name": "Mrs. Okafor", "role": "Baker", "note": "Cheerful, flour on her apron. Not yet designed."}
+  ]
+}

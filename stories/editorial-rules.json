@@ -1,0 +1,282 @@
+{
+  "version": "0.1.0",
+  "category_allocation": {
+    "family_comedy": 25,
+    "educational": 15,
+    "pets_animals": 15,
+    "songs_rhymes": 10,
+    "friends_neighbours": 10,
+    "emotions_relationships": 10,
+    "outings_discoveries": 10,
+    "festivals_occasions": 5
+  },
+  "category_labels": {
+    "family_comedy": "Family comedy and everyday stories",
+    "educational": "Learning and educational stories",
+    "pets_animals": "Pets and animals",
+    "songs_rhymes": "Nursery rhymes and original songs",
+    "friends_neighbours": "Friends and neighbours",
+    "emotions_relationships": "Emotions and relationships",
+    "outings_discoveries": "Outings and discoveries",
+    "festivals_occasions": "Festivals and special occasions"
+  },
+  "category_locations": {
+    "family_comedy": [
+      "kitchen",
+      "living_room",
+      "children_bedrooms",
+      "backyard",
+      "study_area"
+    ],
+    "educational": [
+      "kitchen",
+      "garden",
+      "classroom",
+      "living_room",
+      "fruit_veg_shop"
+    ],
+    "pets_animals": [
+      "backyard",
+      "living_room",
+      "park",
+      "kitchen"
+    ],
+    "songs_rhymes": [
+      "living_room",
+      "backyard",
+      "classroom",
+      "park",
+      "children_bedrooms"
+    ],
+    "friends_neighbours": [
+      "neighbours_house",
+      "playground",
+      "street",
+      "park"
+    ],
+    "emotions_relationships": [
+      "children_bedrooms",
+      "classroom",
+      "playground",
+      "living_room"
+    ],
+    "outings_discoveries": [
+      "bakery",
+      "grocery_shop",
+      "fruit_veg_shop",
+      "stationery_shop",
+      "park",
+      "street"
+    ],
+    "festivals_occasions": [
+      "celebration_venue",
+      "house_exterior",
+      "living_room",
+      "neighbours_house"
+    ]
+  },
+  "cooldowns": {
+    "location": {
+      "window": 5,
+      "max_in_window": 2,
+      "severity": "warning"
+    },
+    "ending_type": {
+      "window": 3,
+      "max_in_window": 1,
+      "severity": "warning"
+    },
+    "educational_topic": {
+      "window": 20,
+      "max_in_window": 1,
+      "severity": "error"
+    },
+    "character_combo": {
+      "window": 8,
+      "max_in_window": 1,
+      "severity": "warning"
+    },
+    "lead_character": {
+      "window": 4,
+      "max_in_window": 2,
+      "severity": "warning"
+    }
+  },
+  "similarity": {
+    "joke_jaccard": 0.6,
+    "conflict_jaccard": 0.5
+  },
+  "duration": {
+    "min_seconds": 30,
+    "max_seconds": 60
+  },
+  "shots": {
+    "min_seconds": 1.2,
+    "max_seconds": 6.0
+  },
+  "hook": {
+    "must_end_by_seconds": 3.5
+  },
+  "resolution_not_before_fraction": 0.55,
+  "dialogue": {
+    "max_words_per_line": 9,
+    "words_per_second_warn": 2.6,
+    "words_per_second_error": 3.2
+  },
+  "required_beats": [
+    "hook",
+    "situation",
+    "incident",
+    "resolution",
+    "payoff"
+  ],
+  "banned_words": [
+    "stupid",
+    "idiot",
+    "shut up",
+    "hate",
+    "kill",
+    "dumb",
+    "ugly",
+    "fat",
+    "die",
+    "dead",
+    "hell",
+    "damn",
+    "crap",
+    "loser",
+    "bad boy",
+    "bad girl"
+  ],
+  "fantasy_words": [
+    "magic",
+    "magical",
+    "wizard",
+    "witch",
+    "fairy",
+    "dragon",
+    "ghost",
+    "monster",
+    "superpower",
+    "spell",
+    "kingdom",
+    "unicorn",
+    "genie"
+  ],
+  "hazard_words": [
+    "knife",
+    "sharp",
+    "stove",
+    "hot pan",
+    "oven",
+    "boiling",
+    "scissors",
+    "fire",
+    "matches",
+    "medicine",
+    "road",
+    "crossing",
+    "traffic",
+    "chemical",
+    "bleach",
+    "electric",
+    "socket",
+    "pond",
+    "swimming",
+    "slice",
+    "slicing",
+    "chop",
+    "bath",
+    "tub",
+    "hose"
+  ],
+  "educational_topic_bank": {
+    "educational": [
+      "counting 1 to 5",
+      "counting 1 to 10",
+      "primary colours",
+      "basic shapes",
+      "alphabet recognition",
+      "fruits and vegetables",
+      "animal sounds",
+      "body parts",
+      "opposites",
+      "washing hands",
+      "road safety",
+      "taking turns",
+      "plants need soil water sunlight",
+      "where milk comes from",
+      "understanding rain"
+    ],
+    "pets_animals": [
+      "feeding pets",
+      "pet bath time",
+      "caring for animals",
+      "what animals eat",
+      "animal homes"
+    ],
+    "emotions_relationships": [
+      "saying sorry",
+      "being patient",
+      "sharing",
+      "helping a friend",
+      "managing frustration",
+      "overcoming a small fear"
+    ]
+  },
+  "category_leads": {
+    "family_comedy": [
+      "kabir",
+      "avi",
+      "kiran",
+      "anika",
+      "momo"
+    ],
+    "educational": [
+      "riya",
+      "kiran",
+      "anika",
+      "kabir"
+    ],
+    "pets_animals": [
+      "momo",
+      "pepper",
+      "kabir",
+      "riya"
+    ],
+    "songs_rhymes": [
+      "avi",
+      "riya",
+      "anika",
+      "kiran",
+      "kabir"
+    ],
+    "friends_neighbours": [
+      "riya",
+      "kabir",
+      "kiran",
+      "anika"
+    ],
+    "emotions_relationships": [
+      "riya",
+      "kabir",
+      "avi",
+      "anika",
+      "kiran"
+    ],
+    "outings_discoveries": [
+      "kabir",
+      "riya",
+      "anika",
+      "kiran",
+      "avi"
+    ],
+    "festivals_occasions": [
+      "anika",
+      "kiran",
+      "riya",
+      "kabir",
+      "avi"
+    ]
+  }
+}
