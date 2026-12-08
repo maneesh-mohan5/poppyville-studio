@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poppyville"
+version = "0.2.0"
+description = "Poppyville Studio: story, validation, planning, storyboard and publishing-gate tools (no spending, no uploads)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+# Live script writing through the Claude API is optional and costs money; not needed with Claude Code on Pro.
+llm = ["anthropic>=0.40"]
+
+[project.scripts]
+poppyville = "poppyville.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

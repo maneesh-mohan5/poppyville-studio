@@ -5,6 +5,8 @@ Everything below is free apart from your existing Claude Pro plan.
 
 ## 1. Folder and files
 
+Easiest: clone from GitHub (step 6) instead of using the zip.
+
 Windows (PowerShell):
 ```
 mkdir $HOME\Projects
@@ -34,11 +36,14 @@ Close and reopen the terminal, then `cd` back into the folder. HyperFrames needs
 
 ## 3. Check the project works
 ```
-pip install pytest
-python -m pytest
+python -m pip install -e ".[test]"
+python scripts/doctor.py
+python -m pytest -q
 python -m poppyville animatic episodes/episode-003-five-apples.json
 ```
-(On Mac use `pip3` / `python3`.) Expect about 136 passing tests and an animatic MP4 in `assets/video/animatics/`.
+(On Mac use `python3`.) The first line installs the project's commands (do it once, inside the project folder).
+`doctor.py` checks every tool and tells you exactly what to fix. Expect all tests to pass and an animatic MP4 in
+`assets/video/animatics/`.
 
 ## 4. Third-party tools (optional, pinned)
 ```
@@ -61,13 +66,14 @@ Claude Code asks before running commands it is not pre-allowed to run (see `.cla
 Recording an approval, registering an episode, committing and pushing always ask you first.
 
 ## 6. GitHub (free, private)
-Create an **empty private** repository on github.com named `poppyville-studio`, then:
+The project already lives in your private repository `maneesh-mohan5/poppyville-studio`. On a new computer,
+get it with (instead of the zip in step 1):
 ```
-git remote add origin https://github.com/YOUR-NAME/poppyville-studio.git
-git push -u origin main
+git clone https://github.com/maneesh-mohan5/poppyville-studio.git
+cd poppyville-studio
 ```
-Sign in through the browser window. Never paste a password or token into Claude Code. After the push, the
-`checks` workflow runs the tests on GitHub automatically.
+Sign in through the browser window if asked. Never paste a password or token into Claude Code. Every push runs the
+`Poppyville tests` workflow on GitHub automatically.
 
 ## 7. Daily use (type these in Claude Code)
 

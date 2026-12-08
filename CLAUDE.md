@@ -108,7 +108,7 @@ The three pilot scripts (PV-001 to PV-003) are drafts, not selected for producti
 - `archive/`, `schemas/`, `publishing/`, `assets/` archive templates, episode schema, distribution and asset docs
 - `docs/` brief, research, pipeline, setup guide, roadmap, status; `reports/` progress reports
 
-### Commands (from repo root)
+### Commands (from repo root; install once with `python -m pip install -e ".[test]"`)
 ```
 python -m poppyville validate --all [--novelty]
 python -m poppyville render-script <script.json> --srt
@@ -120,6 +120,7 @@ python -m poppyville plan --n 7 --write
 python -m poppyville status | check-publish <ID> | init-review <ID> | controls
 python -m poppyville render-bible                 # regenerate bible/*.md from the JSON
 python -m pytest -q
+python scripts/doctor.py                          # check this computer's setup
 ```
 
 ### Skills and subagents (`.claude/`)

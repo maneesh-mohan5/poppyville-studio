@@ -58,6 +58,10 @@ The proposed supporting character formerly called Leo is unnamed pending owner a
 
 ## Start here
 
+Install once, inside the folder: `python -m pip install -e ".[test]"`, then check your computer with
+`python scripts/doctor.py`.
+
+
 | If you want to... | Read or run |
 |---|---|
 | Set it up in Claude Code (free) | `docs/setup-claude-code.md` |
