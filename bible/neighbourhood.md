@@ -22,9 +22,9 @@ trips, birthday parties and children's games. The goal is a world that feels fam
 
 | Resident | Where they live in the world |
 |---|---|
-| Ms. Meera, Riya's teacher | Classroom |
-| Zoya, Riya's classmate | Classroom, playground |
-| Leo, Kabir's friend | Playground, park |
+| Ms. Meera, Sophie's teacher | Classroom |
+| Zoya, Sophie's classmate | Classroom, playground |
+| Leo's friend (name to be decided by the owner) | Playground, park |
 | Auntie Rosa, neighbour and gardener | Neighbours' houses (yellow door, flower balcony) |
 | Mr. Tan, neighbour and flute player | Neighbours' houses, park |
 | Mr. Dev, grocer | Grocery shop |
@@ -65,8 +65,8 @@ there, and notes. Anchors are copied into animation prompts so the place looks t
 
 ### Children's bedrooms (`children_bedrooms`, indoor)
 
-- Riya's room: lavender walls, drawing desk, shelf of books
-- Kabir and Avi's shared room: sky-blue walls, toy-vehicle shelf, bunk bed and toddler cot
+- Sophie's room: lavender walls, drawing desk, shelf of books
+- Leo and Max's shared room: sky-blue walls, toy-vehicle shelf, bunk bed and toddler cot
 - night-light shaped like a moon
 - **Note:** Two rooms, one location tag.
 
@@ -76,7 +76,7 @@ there, and notes. Anchors are copied into animation prompts so the place looks t
 - desk lamp with a yellow shade
 - pencil pots and paper stacks
 - corkboard with school timetable
-- **Note:** Homework and Kiran's/Anika's laptop work.
+- **Note:** Homework and Oliver's/Emma's laptop work.
 
 ### Backyard (`backyard`, outdoor)
 
@@ -153,7 +153,7 @@ there, and notes. Anchors are copied into animation prompts so the place looks t
 - jars of pencils
 - colourful paper rolls
 - small counter bell
-- **Note:** Riya's favourite place.
+- **Note:** Sophie's favourite place.
 
 ### Community park (`park`, outdoor)
 

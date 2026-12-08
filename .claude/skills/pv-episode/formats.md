@@ -5,7 +5,7 @@ Reusable shapes (like per-format reel templates), adapted for ages 2-8. Each is 
 ## Mix-up comedy (family_comedy)
 Hook: an object in the wrong place, an animal caught in the act. Situation: two children want different things.
 Incident: the smallest child copies someone and mixes things up. Resolution: a parent tries the mix-up and likes it.
-Payoff: shared laugh; Avi's catchphrase. Example: PV-001.
+Payoff: shared laugh; Max's catchphrase. Example: PV-001.
 
 ## Count-along mystery (educational: numbers, colours, shapes)
 Hook: the objects appear one by one with numerals. Situation: a child counts confidently. Incident: one is missing;

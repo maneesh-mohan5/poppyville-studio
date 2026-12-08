@@ -16,7 +16,7 @@ def test_pilots_have_no_errors(fx, request, bible, locations, rules):
 
 
 def first_shot(ep):
-    return ep["scenes"][1]["shots"][1]  # a shot with dialogue (Riya in ep1)
+    return ep["scenes"][1]["shots"][1]  # a shot with dialogue (Sophie in ep1)
 
 
 def test_missing_required_field(ep1, bible, locations, rules):
@@ -65,11 +65,11 @@ def test_missing_beat_and_order(ep1, bible, locations, rules):
 
 
 def test_unknown_character_and_cast_mismatch(ep1, bible, locations, rules):
-    ep1["scenes"][1]["shots"][1]["characters"] = ["riya", "ghostly_friend"]
+    ep1["scenes"][1]["shots"][1]["characters"] = ["sophie", "ghostly_friend"]
     codes = run(ep1, bible, locations, rules).codes()
     assert "E_CHARACTER_UNKNOWN" in codes
     ep = copy.deepcopy(ep1)
-    ep["characters"].remove("pepper")
+    ep["characters"].remove("daisy")
     assert "E_CAST_MISMATCH" in run(ep, bible, locations, rules).codes()
 
 
@@ -82,22 +82,22 @@ def test_avi_dialogue_limit(ep1, bible, locations, rules):
     for sc in ep1["scenes"]:
         for sh in sc["shots"]:
             for d in sh["dialogue"]:
-                if d["character"] == "avi":
+                if d["character"] == "max":
                     d["line"] = "I would like some more bananas please"
                     rep = run(ep1, bible, locations, rules)
-                    assert "E_AVI_COMPLEXITY" in rep.codes()
+                    assert "E_TODDLER_COMPLEXITY" in rep.codes()
                     return
-    pytest.fail("no Avi line found")
+    pytest.fail("no Max line found")
 
 
 def test_animals_never_speak(ep1, bible, locations, rules):
-    ep1["scenes"][0]["shots"][0]["dialogue"] = [{"character": "momo", "line": "Woof", "delivery": "bark"}]
+    ep1["scenes"][0]["shots"][0]["dialogue"] = [{"character": "charlie", "line": "Woof", "delivery": "bark"}]
     assert "E_ANIMAL_SPEECH" in run(ep1, bible, locations, rules).codes()
 
 
 def test_dialogue_too_fast(ep1, bible, locations, rules):
     sh = ep1["scenes"][1]["shots"][1]
-    sh["dialogue"] = [{"character": "riya", "line": "one two three four five six seven eight", "delivery": "fast"}] * 2
+    sh["dialogue"] = [{"character": "sophie", "line": "one two three four five six seven eight", "delivery": "fast"}] * 2
     codes = run(ep1, bible, locations, rules).codes()
     assert {"E_DIALOGUE_SPEED"} & codes
 

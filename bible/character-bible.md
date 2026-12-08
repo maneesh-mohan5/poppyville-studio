@@ -10,23 +10,23 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 
 - **Style block (added to every animation prompt):** Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation
 - **Negative block (added to every animation prompt):** no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements
-- **Colour coding:** Each family member owns one signature colour so toddlers can recognise them by silhouette and colour: Kiran teal, Anika poppy-coral, Riya lavender, Kabir sky-blue, Avi sunshine-yellow, Momo golden-tan with red collar, Pepper black with white socks.
+- **Colour coding:** Each family member owns one signature colour so toddlers can recognise them by silhouette and colour: Oliver teal, Emma poppy-coral, Sophie lavender, Leo sky-blue, Max sunshine-yellow, Charlie golden-tan with red collar, Daisy black with white socks.
 - **Forms of address:** Children say 'Dad' and 'Mum'. Parents use first names with each other. (Proposed - owner to confirm.)
 - **Palette:** poppy coral `#E8503A`, sunshine yellow `#FFC83D`, leaf green `#5DB85C`, sky blue `#5BB8E8`, lavender `#A98BE0`, cream `#FFF4E0`, deep teal `#1F7A7A`, warm brown `#8A5A3C`
 
-### Relative heights (Kiran = 100)
+### Relative heights (Oliver = 100)
 
 | Character | Height | Dialogue limit (words per line) |
 |---|---|---|
-| Kiran | 100 | 9 |
-| Anika | 91 | 9 |
-| Riya | 58 | 8 |
-| Kabir | 49 | 6 |
-| Avi | 38 | 3 |
-| Momo | 27 | no speech |
-| Pepper | 15 | no speech |
+| Oliver | 100 | 9 |
+| Emma | 91 | 9 |
+| Sophie | 58 | 8 |
+| Leo | 49 | 6 |
+| Max | 38 | 3 |
+| Charlie | 27 | no speech |
+| Daisy | 15 | no speech |
 
-## Kiran - Father, age 36, Product designer
+## Oliver - Father, age 36, Product designer
 
 **Personality (locked):** caring, practical, patient, curious, helpful, occasionally funny, enjoys fixing things and gardening.
 
@@ -46,10 +46,10 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 - **Movement:** Relaxed and deliberate. Crouches to children's eye level, uses big gentle gestures, takes a beat before reacting to chaos, then a warm chuckle.
 - **Expression set:** warm smile, patient calm, amused raised eyebrow, mock-serious frown, proud beam, surprised wide eyes, relieved sigh-smile, delighted laugh
 - **Dialogue style:** simple, warm, short sentences; explains things in 'three simple things' style
-- **Prompt tag (used for consistency):** `Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers`
-- **Reference sheets (not yet created):** `assets/character-references/kiran/front.png`, `assets/character-references/kiran/three-quarter.png`, `assets/character-references/kiran/side.png`, `assets/character-references/kiran/back.png`, `assets/character-references/kiran/expressions.png`
+- **Prompt tag (used for consistency):** `Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers`
+- **Reference sheets (not yet created):** `assets/character-references/oliver/front.png`, `assets/character-references/oliver/three-quarter.png`, `assets/character-references/oliver/side.png`, `assets/character-references/oliver/back.png`, `assets/character-references/oliver/expressions.png`
 
-## Anika - Mother, age 34, Creative professional
+## Emma - Mother, age 34, Creative professional
 
 **Personality (locked):** warm, creative, organised, patient, caring, intelligent, playful when appropriate.
 
@@ -69,10 +69,10 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 - **Movement:** Fluid and quick; multitasks gracefully; talks with her hands; kneels to children's height; playful head tilt when she spots mischief.
 - **Expression set:** warm smile, playful raised brow, gentle concern, proud grin, surprised laugh, calm patient look, mock-stern with twinkling eyes
 - **Dialogue style:** encouraging, clear, short; praises effort
-- **Prompt tag (used for consistency):** `Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers`
-- **Reference sheets (not yet created):** `assets/character-references/anika/front.png`, `assets/character-references/anika/three-quarter.png`, `assets/character-references/anika/side.png`, `assets/character-references/anika/back.png`, `assets/character-references/anika/expressions.png`
+- **Prompt tag (used for consistency):** `Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers`
+- **Reference sheets (not yet created):** `assets/character-references/emma/front.png`, `assets/character-references/emma/three-quarter.png`, `assets/character-references/emma/side.png`, `assets/character-references/emma/back.png`, `assets/character-references/emma/expressions.png`
 
-## Riya - Daughter, age 6
+## Sophie - Daughter, age 6
 
 **Personality (locked):** curious, confident, artistic, observant, intelligent, friendly, sometimes competitive.
 
@@ -92,10 +92,10 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 - **Movement:** Upright and purposeful; points when explaining; quick head tilts when thinking; tiptoes to see; hands on hips when taking charge.
 - **Expression set:** confident smile, curious head tilt, thinking squint, wide-eyed realisation, proud grin, competitive smirk, caring concern
 - **Dialogue style:** clear, confident, a little 'teacher-like' when she explains
-- **Prompt tag (used for consistency):** `Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces`
-- **Reference sheets (not yet created):** `assets/character-references/riya/front.png`, `assets/character-references/riya/three-quarter.png`, `assets/character-references/riya/side.png`, `assets/character-references/riya/back.png`, `assets/character-references/riya/expressions.png`
+- **Prompt tag (used for consistency):** `Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces`
+- **Reference sheets (not yet created):** `assets/character-references/sophie/front.png`, `assets/character-references/sophie/three-quarter.png`, `assets/character-references/sophie/side.png`, `assets/character-references/sophie/back.png`, `assets/character-references/sophie/expressions.png`
 
-## Kabir - Son, age 4
+## Leo - Son, age 4
 
 **Personality (locked):** energetic, funny, playful, mischievous, curious, sometimes impatient.
 
@@ -115,10 +115,10 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 - **Movement:** Bouncy and always in motion; runs with arms out; skids on corners; points with the whole arm; flops on the floor when disappointed.
 - **Expression set:** huge grin, gasp of surprise, guilty 'oops' face, pouting impatience, giggling, determined scrunch, proud puffed chest
 - **Dialogue style:** short, excited exclamations; no complex sentences
-- **Prompt tag (used for consistency):** `Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers`
-- **Reference sheets (not yet created):** `assets/character-references/kabir/front.png`, `assets/character-references/kabir/three-quarter.png`, `assets/character-references/kabir/side.png`, `assets/character-references/kabir/back.png`, `assets/character-references/kabir/expressions.png`
+- **Prompt tag (used for consistency):** `Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers`
+- **Reference sheets (not yet created):** `assets/character-references/leo/front.png`, `assets/character-references/leo/three-quarter.png`, `assets/character-references/leo/side.png`, `assets/character-references/leo/back.png`, `assets/character-references/leo/expressions.png`
 
-## Avi - Youngest son, age 2
+## Max - Youngest son, age 2
 
 **Personality (locked):** cute, curious, affectionate, playful, expressive.
 
@@ -134,18 +134,18 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 - **Signature outfit:** Sunshine-yellow dungarees over a white long-sleeve top
   - _bath:_ Bath towel with a duck-ears hood
   - _pyjamas:_ Yellow pyjamas with small white stars
-- **Voice:** Toddler voice, giggly and babbly, very high pitched; words are simple and slightly imperfect (pace: Slow, one or two words at a time; pitch: Very high). Never complex dialogue. Max 3 words per line. Mostly giggles, 'Me too!', 'Yay!', 'Apple!', 'Bubbles!'
+- **Voice:** Toddler voice, giggly and babbly, very high pitched; words are simple and slightly imperfect (pace: Slow, one or two words at a time; pitch: Very high). Never complex dialogue. At most 3 words per line. Mostly giggles, 'Me too!', 'Yay!', 'Apple!', 'Bubbles!'
 - **Movement:** Wobbly waddle, bounces on his bottom when excited, claps, reaches with both hands, imitates what older siblings do.
 - **Expression set:** wide-eyed wonder, giggling delight, proud clap, curious head tilt, pouting wobbly lip, sleepy yawn, mischievous grin
 - **Dialogue style:** one to three simple words; babble and giggles; no abstract concepts
-- **Prompt tag (used for consistency):** `Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes`
-- **Reference sheets (not yet created):** `assets/character-references/avi/front.png`, `assets/character-references/avi/three-quarter.png`, `assets/character-references/avi/side.png`, `assets/character-references/avi/back.png`, `assets/character-references/avi/expressions.png`
+- **Prompt tag (used for consistency):** `Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes`
+- **Reference sheets (not yet created):** `assets/character-references/max/front.png`, `assets/character-references/max/three-quarter.png`, `assets/character-references/max/side.png`, `assets/character-references/max/back.png`, `assets/character-references/max/expressions.png`
 
-## Momo - Dog
+## Charlie - Dog
 
 **Personality (locked):** affectionate, playful, food-loving, loyal, energetic.
 
-- **Proportions:** Medium-sized, friendly, a bit gangly young-adult dog; shoulder height about the same as Kabir's waist
+- **Proportions:** Medium-sized, friendly, a bit gangly young-adult dog; shoulder height about the same as Leo's waist
 - **Face:** Broad friendly face, big round brown eyes, black nose, tongue often out
 - **Eyes:** Round, warm brown with expressive eyebrows
 - **Hair / coat:** Short golden-tan coat; white chest patch; floppy ears (left ear slightly darker brown)
@@ -159,10 +159,10 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 - **Movement:** Bounding, tail-led full-body wiggle; sniffs first, thinks later; skids on corners; ears flop when running; shakes water off with the whole body.
 - **Expression set:** tongue-out happy pant, puppy-eyes plea, guilty droop, perked-ears curiosity, zoomies grin, sleepy blink
 - **Dialogue style:** no speech
-- **Prompt tag (used for consistency):** `Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag`
-- **Reference sheets (not yet created):** `assets/character-references/momo/front.png`, `assets/character-references/momo/three-quarter.png`, `assets/character-references/momo/side.png`, `assets/character-references/momo/back.png`, `assets/character-references/momo/expressions.png`
+- **Prompt tag (used for consistency):** `Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag`
+- **Reference sheets (not yet created):** `assets/character-references/charlie/front.png`, `assets/character-references/charlie/three-quarter.png`, `assets/character-references/charlie/side.png`, `assets/character-references/charlie/back.png`, `assets/character-references/charlie/expressions.png`
 
-## Pepper - Cat
+## Daisy - Cat
 
 **Personality (locked):** independent, observant, quietly mischievous, curious, clever.
 
@@ -179,16 +179,16 @@ _Version 0.1.0. Generated from `bible/character-bible.json`; edit the JSON, then
 - **Movement:** Deliberate, stealthy, low-slung; perfect stillness; slow blinks; tail-tip flick; hops silently onto counters; sits like a statue and watches.
 - **Expression set:** slow blink, wide-eyed pupils, innocent head tilt, smug half-smile, ears-back alert, relaxed purr squint
 - **Dialogue style:** no speech
-- **Prompt tag (used for consistency):** `Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar`
-- **Reference sheets (not yet created):** `assets/character-references/pepper/front.png`, `assets/character-references/pepper/three-quarter.png`, `assets/character-references/pepper/side.png`, `assets/character-references/pepper/back.png`, `assets/character-references/pepper/expressions.png`
+- **Prompt tag (used for consistency):** `Daisy, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar`
+- **Reference sheets (not yet created):** `assets/character-references/daisy/front.png`, `assets/character-references/daisy/three-quarter.png`, `assets/character-references/daisy/side.png`, `assets/character-references/daisy/back.png`, `assets/character-references/daisy/expressions.png`
 
 ## Supporting cast (PROPOSED, not yet designed or approved)
 
 | Name | Role | Note |
 |---|---|---|
-| Ms. Meera | Riya's teacher | Calm, kind, loves stories. Not yet designed. |
-| Zoya | Riya's classmate and friend | Puzzle-lover. Not yet designed. |
-| Leo | Kabir's friend | Loud and cheerful, loves trucks. Not yet designed. |
+| Ms. Meera | Sophie's teacher | Calm, kind, loves stories. Not yet designed. |
+| Zoya | Sophie's classmate and friend | Puzzle-lover. Not yet designed. |
+| (unnamed, owner to name) | Leo's friend | Loud and cheerful, loves trucks. Not yet designed. Formerly proposed as Leo; renamed because Leo is now the son's name. |
 | Auntie Rosa | Next-door neighbour | Keen gardener with a flowering balcony. Not yet designed. |
 | Mr. Tan | Neighbour and morning jogger | Plays the flute in the park. Not yet designed. |
 | Mr. Dev | Grocery shopkeeper | Friendly, knows every child's favourite snack. Not yet designed. |

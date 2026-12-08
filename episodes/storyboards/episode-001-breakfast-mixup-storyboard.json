@@ -17,20 +17,20 @@
       "001-15"
     ],
     "missing_reference_images": [
-      "assets/character-references/anika/front.png",
-      "assets/character-references/anika/three-quarter.png",
-      "assets/character-references/avi/front.png",
-      "assets/character-references/avi/three-quarter.png",
-      "assets/character-references/kabir/front.png",
-      "assets/character-references/kabir/three-quarter.png",
-      "assets/character-references/kiran/front.png",
-      "assets/character-references/kiran/three-quarter.png",
-      "assets/character-references/momo/front.png",
-      "assets/character-references/momo/three-quarter.png",
-      "assets/character-references/pepper/front.png",
-      "assets/character-references/pepper/three-quarter.png",
-      "assets/character-references/riya/front.png",
-      "assets/character-references/riya/three-quarter.png"
+      "assets/character-references/charlie/front.png",
+      "assets/character-references/charlie/three-quarter.png",
+      "assets/character-references/daisy/front.png",
+      "assets/character-references/daisy/three-quarter.png",
+      "assets/character-references/emma/front.png",
+      "assets/character-references/emma/three-quarter.png",
+      "assets/character-references/leo/front.png",
+      "assets/character-references/leo/three-quarter.png",
+      "assets/character-references/max/front.png",
+      "assets/character-references/max/three-quarter.png",
+      "assets/character-references/oliver/front.png",
+      "assets/character-references/oliver/three-quarter.png",
+      "assets/character-references/sophie/front.png",
+      "assets/character-references/sophie/three-quarter.png"
     ]
   },
   "shots": [
@@ -42,24 +42,24 @@
       "end": 3.0,
       "duration": 3.0,
       "shot_type": "low-angle close-up",
-      "camera": "Low-angle static shot at tabletop level with a slow push-in; shallow depth of field, pancakes sharp in the foreground, Pepper soft in the background",
+      "camera": "Low-angle static shot at tabletop level with a slow push-in; shallow depth of field, pancakes sharp in the foreground, Daisy soft in the background",
       "location": "kitchen",
       "characters": [
-        "momo",
-        "pepper"
+        "charlie",
+        "daisy"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ],
-        "pepper": [
-          "assets/character-references/pepper/front.png",
-          "assets/character-references/pepper/three-quarter.png"
+        "daisy": [
+          "assets/character-references/daisy/front.png",
+          "assets/character-references/daisy/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: low-angle close-up. Camera: Low-angle static shot at tabletop level with a slow push-in; shallow depth of field, pancakes sharp in the foreground, Pepper soft in the background. Action: Low-angle close-up at table level. A stack of golden pancakes sits in sharp focus at the edge of a wooden breakfast table. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag's wet nose rises into the frame and sniffs toward the pancakes. In the soft-focus background on the kitchen counter, Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar's white-socked paw slides a banana along the counter. Both animals freeze and glance at the camera. Sunny morning kitchen, slow push-in. Expressions: Momo: hopeful sniffing, big round eyes; Pepper: calm, innocent, one slow blink. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: low-angle close-up. Camera: Low-angle static shot at tabletop level with a slow push-in; shallow depth of field, pancakes sharp in the foreground, Daisy soft in the background. Action: Low-angle close-up at table level. A stack of golden pancakes sits in sharp focus at the edge of a wooden breakfast table. Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag's wet nose rises into the frame and sniffs toward the pancakes. In the soft-focus background on the kitchen counter, Daisy, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar's white-socked paw slides a banana along the counter. Both animals freeze and glance at the camera. Sunny morning kitchen, slow push-in. Expressions: Charlie: hopeful sniffing, big round eyes; Daisy: calm, innocent, one slow blink. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [],
       "sfx": [
@@ -82,36 +82,36 @@
       "camera": "Wide shot, slight crane-down from the window to the table",
       "location": "kitchen",
       "characters": [
-        "anika",
-        "kiran",
-        "riya",
-        "kabir",
-        "avi"
+        "emma",
+        "oliver",
+        "sophie",
+        "leo",
+        "max"
       ],
       "reference_slots_needed": 5,
       "reference_images": {
-        "anika": [
-          "assets/character-references/anika/front.png",
-          "assets/character-references/anika/three-quarter.png"
+        "emma": [
+          "assets/character-references/emma/front.png",
+          "assets/character-references/emma/three-quarter.png"
         ],
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ],
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide establishing. Camera: Wide shot, slight crane-down from the window to the table. Action: Wide shot of a sunny cream-and-sky-blue kitchen with a wooden breakfast table. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers flips a pancake in a pan at the far stove and catches it perfectly. Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers places a bowl of cereal at his seat. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers and Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes (in a toddler booster seat) sit at the table. Warm morning light through the window, camera cranes gently down. Expressions: Anika: cheerful concentration; Kiran: relaxed morning smile; Riya: eager; Kabir: bouncing impatience; Avi: happy wide eyes. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide establishing. Camera: Wide shot, slight crane-down from the window to the table. Action: Wide shot of a sunny cream-and-sky-blue kitchen with a wooden breakfast table. Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers flips a pancake in a pan at the far stove and catches it perfectly. Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers places a bowl of cereal at his seat. Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers and Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes (in a toddler booster seat) sit at the table. Warm morning light through the window, camera cranes gently down. Expressions: Emma: cheerful concentration; Oliver: relaxed morning smile; Sophie: eager; Leo: bouncing impatience; Max: happy wide eyes. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [],
       "sfx": [
@@ -136,20 +136,20 @@
       "camera": "Static medium close-up at eye level",
       "location": "kitchen",
       "characters": [
-        "riya"
+        "sophie"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium close-up. Camera: Static medium close-up at eye level. Action: Medium close-up of Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces at the breakfast table holding up an empty plate with both hands, smiling confidently and saying 'Pancakes, please!'. Sunny kitchen background, soft focus. Expressions: Riya: confident, politely demanding. Duration 2.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium close-up. Camera: Static medium close-up at eye level. Action: Medium close-up of Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces at the breakfast table holding up an empty plate with both hands, smiling confidently and saying 'Pancakes, please!'. Sunny kitchen background, soft focus. Expressions: Sophie: confident, politely demanding. Duration 2.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "riya",
+          "character": "sophie",
           "line": "Pancakes, please!",
           "delivery": "bright and polite"
         }
@@ -172,30 +172,30 @@
       "camera": "Medium two-shot, slight dolly-in",
       "location": "kitchen",
       "characters": [
-        "kabir",
-        "avi"
+        "leo",
+        "max"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ],
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: two-shot. Camera: Medium two-shot, slight dolly-in. Action: Medium two-shot. Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers bounces in his chair with both arms in the air, shouting 'Bananas! Bananas!'. Beside him in a booster seat, Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes copies him, bouncing and squealing 'Me too!'. Warm sunny kitchen, gentle dolly-in. Expressions: Kabir: wide excited grin; Avi: giggling imitation. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: two-shot. Camera: Medium two-shot, slight dolly-in. Action: Medium two-shot. Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers bounces in his chair with both arms in the air, shouting 'Bananas! Bananas!'. Beside him in a booster seat, Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes copies him, bouncing and squealing 'Me too!'. Warm sunny kitchen, gentle dolly-in. Expressions: Leo: wide excited grin; Max: giggling imitation. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kabir",
+          "character": "leo",
           "line": "Bananas! Bananas!",
           "delivery": "excited, fast"
         },
         {
-          "character": "avi",
+          "character": "max",
           "line": "Me too!",
           "delivery": "toddler squeal, joyful"
         }
@@ -219,20 +219,20 @@
       "camera": "Medium shot, handheld-style slight sway",
       "location": "kitchen",
       "characters": [
-        "kiran"
+        "oliver"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot, handheld-style slight sway. Action: Medium shot of Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers at the kitchen counter peeling a banana and breaking it into pieces by hand, dropping them into two small bowls. He smiles warmly and says 'Banana pieces coming up!'. Sunny kitchen, slight handheld sway. Expressions: Kiran: cheerful, helpful, a little teasing. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot, handheld-style slight sway. Action: Medium shot of Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers at the kitchen counter peeling a banana and breaking it into pieces by hand, dropping them into two small bowls. He smiles warmly and says 'Banana pieces coming up!'. Sunny kitchen, slight handheld sway. Expressions: Oliver: cheerful, helpful, a little teasing. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
+          "character": "oliver",
           "line": "Banana pieces coming up!",
           "delivery": "warm and playful"
         }
@@ -253,24 +253,24 @@
       "end": 16.0,
       "duration": 3.0,
       "shot_type": "close-up over-the-shoulder",
-      "camera": "Close-up on the cereal bowl in the foreground, Avi's chubby hand enters from the side; Kiran's turned back is soft in the background",
+      "camera": "Close-up on the cereal bowl in the foreground, Max's chubby hand enters from the side; Oliver's turned back is soft in the background",
       "location": "kitchen",
       "characters": [
-        "avi",
-        "kiran"
+        "max",
+        "oliver"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ],
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up over-the-shoulder. Camera: Close-up on the cereal bowl in the foreground, Avi's chubby hand enters from the side; Kiran's turned back is soft in the background. Action: Close-up of a bowl of cereal in the foreground. Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes's small chubby hand enters from the side and drops three pieces of banana into the cereal, plop, plop, plop, then pulls away. In the soft-focus background Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers has his back turned, putting a milk carton in the fridge. Sunny kitchen. Expressions: Avi: secret mischievous grin; Kiran: unaware, humming (back turned). Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up over-the-shoulder. Camera: Close-up on the cereal bowl in the foreground, Max's chubby hand enters from the side; Oliver's turned back is soft in the background. Action: Close-up of a bowl of cereal in the foreground. Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes's small chubby hand enters from the side and drops three pieces of banana into the cereal, plop, plop, plop, then pulls away. In the soft-focus background Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers has his back turned, putting a milk carton in the fridge. Sunny kitchen. Expressions: Max: secret mischievous grin; Oliver: unaware, humming (back turned). Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [],
       "sfx": [
@@ -291,23 +291,23 @@
       "end": 18.5,
       "duration": 2.5,
       "shot_type": "close-up",
-      "camera": "Close-up on Avi, static",
+      "camera": "Close-up on Max, static",
       "location": "kitchen",
       "characters": [
-        "avi"
+        "max"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up. Camera: Close-up on Avi, static. Action: Close-up of Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes in his booster seat with a smear of banana on his chin, grinning proudly, rocking side to side and clapping once while saying 'Mix, mix!'. Sunny kitchen, soft focus background. Expressions: Avi: proud, delighted, mischievous. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up. Camera: Close-up on Max, static. Action: Close-up of Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes in his booster seat with a smear of banana on his chin, grinning proudly, rocking side to side and clapping once while saying 'Mix, mix!'. Sunny kitchen, soft focus background. Expressions: Max: proud, delighted, mischievous. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "avi",
+          "character": "max",
           "line": "Mix, mix!",
           "delivery": "singsong toddler"
         }
@@ -328,29 +328,29 @@
       "end": 21.5,
       "duration": 3.0,
       "shot_type": "low-angle medium",
-      "camera": "Low-angle medium shot with a slow tilt up following Momo's reach",
+      "camera": "Low-angle medium shot with a slow tilt up following Charlie's reach",
       "location": "kitchen",
       "characters": [
-        "momo",
-        "riya"
+        "charlie",
+        "sophie"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ],
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: low-angle medium. Camera: Low-angle medium shot with a slow tilt up following Momo's reach. Action: Low-angle medium shot. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag rests his front paws on a wooden kitchen chair and stretches his nose toward a pancake on a plate, nudging the plate slowly toward the table edge. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, partly visible at the table, says 'Momo, no!' with a laugh. Slow tilt up, sunny kitchen. Expressions: Momo: hopeful, tongue out, tail wagging; Riya: alarmed, then amused. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: low-angle medium. Camera: Low-angle medium shot with a slow tilt up following Charlie's reach. Action: Low-angle medium shot. Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag rests his front paws on a wooden kitchen chair and stretches his nose toward a pancake on a plate, nudging the plate slowly toward the table edge. Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, partly visible at the table, says 'Charlie, no!' with a laugh. Slow tilt up, sunny kitchen. Expressions: Charlie: hopeful, tongue out, tail wagging; Sophie: alarmed, then amused. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "riya",
-          "line": "Momo, no!",
+          "character": "sophie",
+          "line": "Charlie, no!",
           "delivery": "off-screen, laughing"
         }
       ],
@@ -371,29 +371,29 @@
       "end": 24.0,
       "duration": 2.5,
       "shot_type": "medium",
-      "camera": "Medium shot, quick pan from Anika to Momo",
+      "camera": "Medium shot, quick pan from Emma to Charlie",
       "location": "kitchen",
       "characters": [
-        "anika",
-        "momo"
+        "emma",
+        "charlie"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "anika": [
-          "assets/character-references/anika/front.png",
-          "assets/character-references/anika/three-quarter.png"
+        "emma": [
+          "assets/character-references/emma/front.png",
+          "assets/character-references/emma/three-quarter.png"
         ],
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot, quick pan from Anika to Momo. Action: Medium shot. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers lifts a plate of pancakes high out of reach with a playful mock-stern smile. At her feet Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag sits with huge pleading puppy eyes, head tilted, tail sweeping the floor. Anika says 'Not for you, Momo!'. Quick pan, sunny kitchen. Expressions: Anika: playful mock-stern with twinkling eyes; Momo: puppy-eyes plea. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot, quick pan from Emma to Charlie. Action: Medium shot. Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers lifts a plate of pancakes high out of reach with a playful mock-stern smile. At her feet Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag sits with huge pleading puppy eyes, head tilted, tail sweeping the floor. Emma says 'Not for you, Charlie!'. Quick pan, sunny kitchen. Expressions: Emma: playful mock-stern with twinkling eyes; Charlie: puppy-eyes plea. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "anika",
-          "line": "Not for you, Momo!",
+          "character": "emma",
+          "line": "Not for you, Charlie!",
           "delivery": "laughing, gentle"
         }
       ],
@@ -416,16 +416,16 @@
       "camera": "Close-up on the counter edge, static, then a short tilt down",
       "location": "kitchen",
       "characters": [
-        "pepper"
+        "daisy"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "pepper": [
-          "assets/character-references/pepper/front.png",
-          "assets/character-references/pepper/three-quarter.png"
+        "daisy": [
+          "assets/character-references/daisy/front.png",
+          "assets/character-references/daisy/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up. Camera: Close-up on the counter edge, static, then a short tilt down. Action: Close-up at the edge of a kitchen counter. Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar's white-socked paw nudges a banana; it rolls over the edge and thumps onto the floor. Pepper hops down silently and sits proudly with the banana between her front paws, giving a slow smug blink. Sunny kitchen, static camera then short tilt down. Expressions: Pepper: calm, smug, slow blink. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: close-up. Camera: Close-up on the counter edge, static, then a short tilt down. Action: Close-up at the edge of a kitchen counter. Daisy, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar's white-socked paw nudges a banana; it rolls over the edge and thumps onto the floor. Daisy hops down silently and sits proudly with the banana between her front paws, giving a slow smug blink. Sunny kitchen, static camera then short tilt down. Expressions: Daisy: calm, smug, slow blink. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [],
       "sfx": [
@@ -445,24 +445,24 @@
       "end": 28.5,
       "duration": 2.0,
       "shot_type": "medium",
-      "camera": "Medium shot of Kabir pointing, slight whip-pan toward the floor",
+      "camera": "Medium shot of Leo pointing, slight whip-pan toward the floor",
       "location": "kitchen",
       "characters": [
-        "kabir"
+        "leo"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot of Kabir pointing, slight whip-pan toward the floor. Action: Medium shot of Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers at the breakfast table pointing with his whole arm toward the floor with his mouth wide open in a gasp, saying 'Pepper took a banana!', then giggling. Sunny kitchen, slight whip-pan toward the floor. Expressions: Kabir: gasp of surprise then giggle. Duration 2.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot of Leo pointing, slight whip-pan toward the floor. Action: Medium shot of Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers at the breakfast table pointing with his whole arm toward the floor with his mouth wide open in a gasp, saying 'Daisy took a banana!', then giggling. Sunny kitchen, slight whip-pan toward the floor. Expressions: Leo: gasp of surprise then giggle. Duration 2.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kabir",
-          "line": "Pepper took a banana!",
+          "character": "leo",
+          "line": "Daisy took a banana!",
           "delivery": "outraged but giggling"
         }
       ],
@@ -481,43 +481,43 @@
       "end": 32.0,
       "duration": 3.5,
       "shot_type": "wide to close-up push",
-      "camera": "Wide shot of the table that pushes into a close-up on Kiran's face",
+      "camera": "Wide shot of the table that pushes into a close-up on Oliver's face",
       "location": "kitchen",
       "characters": [
-        "kiran",
-        "anika",
-        "riya",
-        "kabir",
-        "avi"
+        "oliver",
+        "emma",
+        "sophie",
+        "leo",
+        "max"
       ],
       "reference_slots_needed": 5,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "anika": [
-          "assets/character-references/anika/front.png",
-          "assets/character-references/anika/three-quarter.png"
+        "emma": [
+          "assets/character-references/emma/front.png",
+          "assets/character-references/emma/three-quarter.png"
         ],
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ],
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide to close-up push. Camera: Wide shot of the table that pushes into a close-up on Kiran's face. Action: Wide shot of the breakfast table pushing in to a close-up of Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers lifting a spoonful of cereal with banana pieces. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers, Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers and Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes freeze and watch him. Kiran chews slowly, his eyes widen and he says 'Bananas... in my cereal?'. Sunny kitchen, slow push-in. Expressions: Kiran: suspicious chewing then surprised wide eyes; Anika: trying not to laugh; Riya: giggling behind her hand; Kabir: waiting with huge eyes; Avi: innocent grin. Duration 3.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide to close-up push. Camera: Wide shot of the table that pushes into a close-up on Oliver's face. Action: Wide shot of the breakfast table pushing in to a close-up of Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers lifting a spoonful of cereal with banana pieces. Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers, Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers and Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes freeze and watch him. Oliver chews slowly, his eyes widen and he says 'Bananas... in my cereal?'. Sunny kitchen, slow push-in. Expressions: Oliver: suspicious chewing then surprised wide eyes; Emma: trying not to laugh; Sophie: giggling behind her hand; Leo: waiting with huge eyes; Max: innocent grin. Duration 3.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
+          "character": "oliver",
           "line": "Bananas... in my cereal?",
           "delivery": "puzzled, mid-chew"
         }
@@ -544,40 +544,40 @@
       "camera": "Medium shot of the table, static, with a tiny bounce on the laugh",
       "location": "kitchen",
       "characters": [
-        "kiran",
-        "kabir",
-        "avi"
+        "oliver",
+        "leo",
+        "max"
       ],
       "reference_slots_needed": 3,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ],
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot of the table, static, with a tiny bounce on the laugh. Action: Medium shot at the breakfast table. Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers slowly smiles, nods and gives a thumbs-up after another spoonful, saying 'Hmm... it's actually yummy!'. Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers grabs a spoon and cheers 'Banana cereal!'. Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes claps happily and says 'Yay!'. Sunny kitchen, warm light. Expressions: Kiran: slow delighted smile; Kabir: big grin; Avi: clapping joy. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium shot of the table, static, with a tiny bounce on the laugh. Action: Medium shot at the breakfast table. Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers slowly smiles, nods and gives a thumbs-up after another spoonful, saying 'Hmm... it's actually yummy!'. Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers grabs a spoon and cheers 'Banana cereal!'. Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes claps happily and says 'Yay!'. Sunny kitchen, warm light. Expressions: Oliver: slow delighted smile; Leo: big grin; Max: clapping joy. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
+          "character": "oliver",
           "line": "Hmm... it's actually yummy!",
           "delivery": "pleasantly surprised"
         },
         {
-          "character": "kabir",
+          "character": "leo",
           "line": "Banana cereal!",
           "delivery": "excited"
         },
         {
-          "character": "avi",
+          "character": "max",
           "line": "Yay!",
           "delivery": "toddler cheer"
         }
@@ -598,34 +598,34 @@
       "end": 37.5,
       "duration": 2.5,
       "shot_type": "medium",
-      "camera": "Medium low-angle on Anika and Momo, slight dolly-in",
+      "camera": "Medium low-angle on Emma and Charlie, slight dolly-in",
       "location": "kitchen",
       "characters": [
-        "anika",
-        "momo",
-        "pepper"
+        "emma",
+        "charlie",
+        "daisy"
       ],
       "reference_slots_needed": 3,
       "reference_images": {
-        "anika": [
-          "assets/character-references/anika/front.png",
-          "assets/character-references/anika/three-quarter.png"
+        "emma": [
+          "assets/character-references/emma/front.png",
+          "assets/character-references/emma/three-quarter.png"
         ],
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ],
-        "pepper": [
-          "assets/character-references/pepper/front.png",
-          "assets/character-references/pepper/three-quarter.png"
+        "daisy": [
+          "assets/character-references/daisy/front.png",
+          "assets/character-references/daisy/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium low-angle on Anika and Momo, slight dolly-in. Action: Medium low-angle shot. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers crouches and sets a dog bowl of dog food in front of Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag, who wags his whole body and starts eating happily. In the soft-focus background Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar sits proudly beside a banana, tail flicking. Anika says 'And Momo gets his own breakfast!'. Sunny kitchen. Expressions: Anika: warm grin; Momo: ecstatic; Pepper: smug and unbothered. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: medium. Camera: Medium low-angle on Emma and Charlie, slight dolly-in. Action: Medium low-angle shot. Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers crouches and sets a dog bowl of dog food in front of Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag, who wags his whole body and starts eating happily. In the soft-focus background Daisy, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar sits proudly beside a banana, tail flicking. Emma says 'And Charlie gets his own breakfast!'. Sunny kitchen. Expressions: Emma: warm grin; Charlie: ecstatic; Daisy: smug and unbothered. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "anika",
-          "line": "And Momo gets his own breakfast!",
+          "character": "emma",
+          "line": "And Charlie gets his own breakfast!",
           "delivery": "warm, amused"
         }
       ],
@@ -648,50 +648,50 @@
       "camera": "Wide shot of the full table and family, static, then a hold on the laugh",
       "location": "kitchen",
       "characters": [
-        "kiran",
-        "anika",
-        "riya",
-        "kabir",
-        "avi",
-        "momo",
-        "pepper"
+        "oliver",
+        "emma",
+        "sophie",
+        "leo",
+        "max",
+        "charlie",
+        "daisy"
       ],
       "reference_slots_needed": 7,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "anika": [
-          "assets/character-references/anika/front.png",
-          "assets/character-references/anika/three-quarter.png"
+        "emma": [
+          "assets/character-references/emma/front.png",
+          "assets/character-references/emma/three-quarter.png"
         ],
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ],
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ],
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ],
-        "pepper": [
-          "assets/character-references/pepper/front.png",
-          "assets/character-references/pepper/three-quarter.png"
+        "daisy": [
+          "assets/character-references/daisy/front.png",
+          "assets/character-references/daisy/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide. Camera: Wide shot of the full table and family, static, then a hold on the laugh. Action: Wide shot of the full breakfast table. Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers raises a spoon of banana cereal like a toast, Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers, Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces and Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers laugh, and Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes lifts his spoon shouting 'Me too!'. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag licks his nose beside the table and Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar sits by a banana. Sunny kitchen, everyone holds in a happy freeze. Expressions: Kiran: delighted laugh; Anika: shoulders shaking with laughter; Riya: giggling; Kabir: cackling; Avi: triumphant grin; Momo: satisfied lick; Pepper: slow blink. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Kitchen (open-plan kitchen with sunny window above the sink; wooden breakfast table with four chairs and a toddler booster seat; cream cabinets with sky-blue handles; fruit basket on the counter). Shot: wide. Camera: Wide shot of the full table and family, static, then a hold on the laugh. Action: Wide shot of the full breakfast table. Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers raises a spoon of banana cereal like a toast, Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers, Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces and Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers laugh, and Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes lifts his spoon shouting 'Me too!'. Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag licks his nose beside the table and Daisy, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar sits by a banana. Sunny kitchen, everyone holds in a happy freeze. Expressions: Oliver: delighted laugh; Emma: shoulders shaking with laughter; Sophie: giggling; Leo: cackling; Max: triumphant grin; Charlie: satisfied lick; Daisy: slow blink. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "avi",
+          "character": "max",
           "line": "Me too!",
           "delivery": "proud toddler cheer"
         }
@@ -717,8 +717,8 @@
       "end": 3.0,
       "duration": 3.0,
       "characters": [
-        "momo",
-        "pepper"
+        "charlie",
+        "daisy"
       ],
       "clip_id": "C01",
       "reference_slots_needed": 2
@@ -734,11 +734,11 @@
       "end": 10.0,
       "duration": 7.0,
       "characters": [
-        "anika",
-        "kiran",
-        "riya",
-        "kabir",
-        "avi"
+        "emma",
+        "oliver",
+        "sophie",
+        "leo",
+        "max"
       ],
       "clip_id": "C02",
       "reference_slots_needed": 5
@@ -753,8 +753,8 @@
       "end": 16.0,
       "duration": 6.0,
       "characters": [
-        "kiran",
-        "avi"
+        "oliver",
+        "max"
       ],
       "clip_id": "C03",
       "reference_slots_needed": 2
@@ -770,10 +770,10 @@
       "end": 24.0,
       "duration": 8.0,
       "characters": [
-        "avi",
-        "momo",
-        "riya",
-        "anika"
+        "max",
+        "charlie",
+        "sophie",
+        "emma"
       ],
       "clip_id": "C04",
       "reference_slots_needed": 4
@@ -788,8 +788,8 @@
       "end": 28.5,
       "duration": 4.5,
       "characters": [
-        "pepper",
-        "kabir"
+        "daisy",
+        "leo"
       ],
       "clip_id": "C05",
       "reference_slots_needed": 2
@@ -804,11 +804,11 @@
       "end": 35.0,
       "duration": 6.5,
       "characters": [
-        "kiran",
-        "anika",
-        "riya",
-        "kabir",
-        "avi"
+        "oliver",
+        "emma",
+        "sophie",
+        "leo",
+        "max"
       ],
       "clip_id": "C06",
       "reference_slots_needed": 5
@@ -823,13 +823,13 @@
       "end": 40.0,
       "duration": 5.0,
       "characters": [
-        "anika",
-        "momo",
-        "pepper",
-        "kiran",
-        "riya",
-        "kabir",
-        "avi"
+        "emma",
+        "charlie",
+        "daisy",
+        "oliver",
+        "sophie",
+        "leo",
+        "max"
       ],
       "clip_id": "C07",
       "reference_slots_needed": 7

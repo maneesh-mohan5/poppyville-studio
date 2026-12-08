@@ -29,11 +29,11 @@ scenes: [{scene_no, beat (hook|situation|incident|resolution|payoff, in that ord
   start, end, location, transition_out, description,
   shots: [{shot_id "NNN-NN", start, end (seconds, contiguous), shot_type, camera, characters [ids], action,
     expressions {character_id: expression}, dialogue [{character, line, delivery}], sfx [strings], music,
-    on_screen_text (optional list), animation_prompt (self-contained; refer to characters as @id, e.g. @riya)}]}]
+    on_screen_text (optional list), animation_prompt (self-contained; refer to characters as @id, e.g. @sophie)}]}]
 Timing rules: scenes and shots are contiguous from 0.0 to duration_seconds; each shot 1.2-6.0 s; hook ends by 3.5 s;
 resolution starts after 55% of the runtime; last scene is the payoff.
 Dialogue rules: short natural lines (max 9 words, fewer for young children); at most ~2.6 words per second of shot;
-Avi max 3 words; Momo and Pepper never speak (use sounds). Grounded everyday life only: no magic or fantasy,
+Max: at most 3 words; Charlie and Daisy never speak (use sounds). Grounded everyday life only: no magic or fantasy,
 no villains, no mean humour, no unsafe behaviour for children to imitate.
 """
 

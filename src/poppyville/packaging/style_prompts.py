@@ -31,7 +31,7 @@ STYLES: list[tuple[str, str, str, str, str]] = [
 ]
 
 
-def build_style_sheet(bible: dict[str, Any], character_id: str = "riya") -> str:
+def build_style_sheet(bible: dict[str, Any], character_id: str = "sophie") -> str:
     c = bible["characters"][character_id]
     neg = bible.get("negative_block", "")
     lines = [

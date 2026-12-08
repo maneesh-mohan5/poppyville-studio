@@ -5,7 +5,7 @@ description: Help the owner choose Poppyville's art style by generating one char
 
 # pv-style-test
 
-1. `python -m poppyville style-prompts --character riya` (any character id).
+1. `python -m poppyville style-prompts --character sophie` (any character id).
 2. Give the owner the sheet path `docs/style-exploration/<id>-styles.md`. They paste the prompts into a free image
    tool whose terms allow commercial use (check the terms first and write them down).
 3. When the owner sends the images back, compare them on: same face and outfit as the bible, readable silhouette at

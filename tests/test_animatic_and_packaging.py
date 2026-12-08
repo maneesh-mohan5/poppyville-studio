@@ -6,7 +6,7 @@ from poppyville.editing.animatic import probe_duration, render_animatic, shot_ca
 from poppyville.packaging import STYLES, build_style_sheet, check_title
 from poppyville.tracker import EpisodeStore, TrackerError
 
-NAMES = ["Kiran", "Anika", "Riya", "Kabir", "Avi", "Momo", "Pepper"]
+NAMES = ["Oliver", "Emma", "Sophie", "Leo", "Max", "Charlie", "Daisy"]
 
 
 # ---- animatic --------------------------------------------------------------------------------
@@ -23,8 +23,8 @@ def test_production_notes_are_stripped_from_on_screen_text(ep3, bible):
 
 
 def test_card_colour_follows_the_speaker(ep1, bible):
-    card = next(c for c in shot_cards(ep1, bible) if 'Kiran: "' in c["dialogue"])
-    assert card["lead_colour"] == "#1F7A7A"  # Kiran's teal
+    card = next(c for c in shot_cards(ep1, bible) if 'Oliver: "' in c["dialogue"])
+    assert card["lead_colour"] == "#1F7A7A"  # Oliver's teal
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
@@ -50,17 +50,17 @@ def test_tracker_refuses_an_animatic_as_the_episode_video(tmp_path, ep1):
 
 # ---- title check -----------------------------------------------------------------------------
 def test_good_kids_title_passes():
-    rep = check_title("Riya Counts Five Apples", "Where's number 5?", NAMES)
+    rep = check_title("Sophie Counts Five Apples", "Where's number 5?", NAMES)
     assert rep.ok and not rep.warnings
 
 
 @pytest.mark.parametrize("title,code", [
-    ("You won't believe what Momo did", "E_CLICKBAIT"),
-    ("Momo prank gone wrong", "E_CLICKBAIT"),
-    ("Subscribe for more Momo", "E_CLICKBAIT"),
-    ("MOMO is HERE", "E_SHOUTING"),
-    ("Where is Momo??", "E_PUNCTUATION"),
-    ("Momo 🐶🐾", "E_EMOJI"),
+    ("You won't believe what Charlie did", "E_CLICKBAIT"),
+    ("Charlie prank gone wrong", "E_CLICKBAIT"),
+    ("Subscribe for more Charlie", "E_CLICKBAIT"),
+    ("CHARLIE is HERE", "E_SHOUTING"),
+    ("Where is Charlie??", "E_PUNCTUATION"),
+    ("Charlie 🐶🐾", "E_EMOJI"),
     ("x" * 61, "E_TITLE_LONG"),
     ("", "E_TITLE_EMPTY"),
 ])
@@ -69,12 +69,12 @@ def test_clickbait_and_hype_are_errors(title, code):
 
 
 def test_clickbait_words_match_whole_words_only():
-    assert "E_CLICKBAIT" not in check_title("Riya's Freedom Kite", "", NAMES).codes()  # 'free' inside 'freedom'
+    assert "E_CLICKBAIT" not in check_title("Sophie's Freedom Kite", "", NAMES).codes()  # 'free' inside 'freedom'
 
 
 def test_thumbnail_rules():
-    assert "E_THUMB_WORDS" in check_title("Momo's Muddy Day", "one two three four", NAMES).codes()
-    assert "W_THUMB_REPEATS" in check_title("Momo's Muddy Day", "Muddy Momo", NAMES).codes()
+    assert "E_THUMB_WORDS" in check_title("Charlie's Muddy Day", "one two three four", NAMES).codes()
+    assert "W_THUMB_REPEATS" in check_title("Charlie's Muddy Day", "Muddy Charlie", NAMES).codes()
 
 
 def test_mobile_length_and_character_warnings():
@@ -84,8 +84,8 @@ def test_mobile_length_and_character_warnings():
 
 # ---- style sheet -----------------------------------------------------------------------------
 def test_style_sheet_keeps_character_fixed_and_flags_owner_decision(bible):
-    md = build_style_sheet(bible, "riya")
-    tag = bible["characters"]["riya"]["prompt_tag"]
+    md = build_style_sheet(bible, "sophie")
+    tag = bible["characters"]["sophie"]["prompt_tag"]
     usable = [s for s in STYLES if s[3] != "avoid"]
     assert md.count(tag) == len(usable)
     assert "Owner decision needed" in md and "Toy bricks" in md

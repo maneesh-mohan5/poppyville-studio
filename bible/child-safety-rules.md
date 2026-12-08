@@ -20,7 +20,7 @@ Tick every line; any "no" blocks release.
   by adults or shown safely (and the script carries a `safety_notes` entry)
 - [ ] No bullying presented as acceptable; teasing is gentle and resolved kindly
 - [ ] No misleading educational claims; each claim was fact-checked
-- [ ] No manipulative engagement tactics (no "subscribe or Momo will be sad", no guilt, no cliffhanger bait, no fake countdowns)
+- [ ] No manipulative engagement tactics (no "subscribe or Charlie will be sad", no guilt, no cliffhanger bait, no fake countdowns)
 - [ ] No request for personal information from viewers (names, ages, school, address, photos, "tell us in the comments")
 - [ ] No inappropriate advertising or product placement; no real brands, products or logos appear
 - [ ] No exploitation of children; no real children's faces, voices or images used without documented permission

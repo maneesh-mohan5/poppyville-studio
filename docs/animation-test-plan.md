@@ -38,7 +38,7 @@ of the cut, because group shots are the main structural risk.
 | 4 | **Track A run 2 (comparison):** Veo 3.1 Lite on the 6 most important shots (3 reference images each) | Studio | cap $15 |
 | 5 | **Stress shots:** 3 group shots from PV-001 on Kling (element references) | Studio | cap $10 (about 6 attempts each) |
 | 6 | **Voices:** record the 16 dialogue lines with a licensed synthetic voice set; try lip-sync on 4 shots | Studio | cap $10 (one month of a paid plan with commercial rights) |
-| 7 | **Track B spike:** one character (Riya) from reference sheet -> image-to-3D -> auto-rig -> a 5 s walk-and-wave rendered in Blender | Studio | cap $5 |
+| 7 | **Track B spike:** one character (Sophie) from reference sheet -> image-to-3D -> auto-rig -> a 5 s walk-and-wave rendered in Blender | Studio | cap $5 |
 | 8 | Assemble with ffmpeg (free): picture, voices, music placeholder from a licensed source, captions, loudness | Studio | none |
 | 9 | QC every shot with the rubric; log attempts, cost and review time | Studio + owner | none |
 | 10 | Test report and recommendation | Studio | none |
@@ -60,7 +60,7 @@ built yet; it is about a day of work **after** the owner approves a provider.
 |---|---|
 | **Attempts per kept second** (the key unknown in the cost model) | Count generations paid for / seconds that pass QC |
 | Shot pass rate by shot type | Rubric in `bible/visual-style-guide.md`, section 8 (0-2 on 9 checks; pass needs no 0s and at least 14/18) |
-| Consistency across repeats | Same character generated in 5 separate shots: can a reviewer name the character from the key identifiers alone (Kiran's beard, Riya's pigtails, Kabir's cowlick, Avi's curl, Momo's collar, Pepper's socks)? |
+| Consistency across repeats | Same character generated in 5 separate shots: can a reviewer name the character from the key identifiers alone (Oliver's beard, Sophie's pigtails, Leo's cowlick, Max's curl, Charlie's collar, Daisy's socks)? |
 | Object-count accuracy | PV-003: are there exactly 5/4/5 apples where the script says so? |
 | Lip-sync | Owner blind review: acceptable / distracting |
 | Cost per finished second and per episode | From provider invoices; compare to the estimator |

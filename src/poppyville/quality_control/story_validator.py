@@ -192,7 +192,7 @@ def validate_episode(ep: dict[str, Any], bible: dict[str, Any], locations: dict[
             if limit == 0:
                 rep.error("E_ANIMAL_SPEECH", f"{who} is an animal and must not speak (use sounds)", sid)
             elif n > limit:
-                code = "E_AVI_COMPLEXITY" if who == "avi" else "E_DIALOGUE_LONG"
+                code = "E_TODDLER_COMPLEXITY" if who == "max" else "E_DIALOGUE_LONG"
                 rep.error(code, f"{who}'s line has {n} words (limit {limit}): '{text}'", sid)
         if d > 0 and words_in_shot:
             wps = words_in_shot / d

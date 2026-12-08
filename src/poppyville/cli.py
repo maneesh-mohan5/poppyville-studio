@@ -320,7 +320,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(fn=cmd_title_check)
 
     s = sub.add_parser("style-prompts", help="write an art-style exploration prompt sheet for one character")
-    s.add_argument("--character", default="riya")
+    s.add_argument("--character", default="sophie")
     s.set_defaults(fn=cmd_style_prompts)
 
     sub.add_parser("render-bible", help="render bible/character-bible.md from the JSON").set_defaults(fn=cmd_render_bible)

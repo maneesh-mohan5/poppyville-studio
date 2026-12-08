@@ -38,15 +38,15 @@ Full detail lives in `bible/character-bible.md` (generated from `bible/character
 
 | Character | Role | Comic engine | Signature colour |
 |---|---|---|---|
-| **Kiran** (36) | Father, product designer | Calm fixer; a beat of patience before chaos, then a warm chuckle | Teal |
-| **Anika** (34) | Mother, creative professional | Quick, organised, spots mischief with a playful head tilt | Poppy-coral |
-| **Riya** (6) | Daughter | Confident explainer, little "teacher", sometimes competitive | Lavender |
-| **Kabir** (4) | Son | Bouncy, impatient, accidental troublemaker | Sky-blue |
-| **Avi** (2) | Youngest son | Imitates his siblings, one to three words, steals scenes with a giggle | Sunshine-yellow |
-| **Momo** | Dog | Food-loving, sniff-first-think-later, loyal | Golden-tan, red collar |
-| **Pepper** | Cat | Quiet observer who is secretly behind the mischief | Black, white socks |
+| **Oliver** (36) | Father, product designer | Calm fixer; a beat of patience before chaos, then a warm chuckle | Teal |
+| **Emma** (34) | Mother, creative professional | Quick, organised, spots mischief with a playful head tilt | Poppy-coral |
+| **Sophie** (6) | Daughter | Confident explainer, little "teacher", sometimes competitive | Lavender |
+| **Leo** (4) | Son | Bouncy, impatient, accidental troublemaker | Sky-blue |
+| **Max** (2) | Youngest son | Imitates his siblings, one to three words, steals scenes with a giggle | Sunshine-yellow |
+| **Charlie** | Dog | Food-loving, sniff-first-think-later, loyal | Golden-tan, red collar |
+| **Daisy** | Cat | Quiet observer who is secretly behind the mischief | Black, white socks |
 
-Animals never speak. Avi never says more than three words at a time.
+Animals never speak. Max never says more than three words at a time.
 
 ## 5. Story engine
 
@@ -83,9 +83,9 @@ Recurring comedy "shapes" the writers may use, always varied so no two feel alik
 
 | ID | Title | Category | Length | Idea |
 |---|---|---|---|---|
-| PV-001 | The Breakfast Mix-Up | Family comedy | ~40 s | Riya wants pancakes, Kabir wants bananas, Avi secretly mixes bananas into Dad's cereal, and Dad loves it |
-| PV-002 | Momo and the Muddy Garden | Educational (plants need soil, water, sunlight) | ~42 s | Kabir over-waters the tomato seedlings, Momo gets muddy, the family rescues the plants and gives Momo a bubbly bath |
-| PV-003 | Where Did the Five Apples Go? | Educational (counting to 5) | ~44 s | Kabir counts four apples; Avi finds the fifth; Pepper knows where it went and keeps her secret |
+| PV-001 | The Breakfast Mix-Up | Family comedy | ~40 s | Sophie wants pancakes, Leo wants bananas, Max secretly mixes bananas into Dad's cereal, and Dad loves it |
+| PV-002 | Charlie and the Muddy Garden | Educational (plants need soil, water, sunlight) | ~42 s | Leo over-waters the tomato seedlings, Charlie gets muddy, the family rescues the plants and gives Charlie a bubbly bath |
+| PV-003 | Where Did the Five Apples Go? | Educational (counting to 5) | ~44 s | Leo counts four apples; Max finds the fifth; Daisy knows where it went and keeps her secret |
 
 Scripts: `episodes/episode-00X-*.md` (readable) and `.json` (source of truth).
 

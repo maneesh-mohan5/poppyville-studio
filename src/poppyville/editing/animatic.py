@@ -20,8 +20,8 @@ from typing import Any
 W, H, FPS = 1080, 1920, 24
 
 # Character signature colours (character bible: colour coding).
-CHAR_COLOURS = {"kiran": "#1F7A7A", "anika": "#E8503A", "riya": "#A98BE0", "kabir": "#5BB8E8",
-                "avi": "#FFC83D", "momo": "#C8963E", "pepper": "#222222"}
+CHAR_COLOURS = {"oliver": "#1F7A7A", "emma": "#E8503A", "sophie": "#A98BE0", "leo": "#5BB8E8",
+                "max": "#FFC83D", "charlie": "#C8963E", "daisy": "#222222"}
 BEAT_COLOURS = {"hook": "#E8503A", "situation": "#5BB8E8", "incident": "#FFC83D", "resolution": "#5DB85C", "payoff": "#A98BE0"}
 
 FONT_CANDIDATES = [

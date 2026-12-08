@@ -26,6 +26,6 @@ Nothing here generates paid video or uploads anything.
 ## Hard rules
 
 - The seven characters, their names, ages and personalities never change. No magic or fantasy.
-- Avi: three words at most. Momo and Pepper never speak.
+- Max: three words at most. Charlie and Daisy never speak.
 - Educational facts go in `educational_claims` and must be true.
 - Never write "subscribe", "comment" or any call to action into a kids episode.

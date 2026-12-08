@@ -7,14 +7,14 @@
       "episode_id": "PV-001",
       "category": "family_comedy",
       "title": "The Breakfast Mix-Up",
-      "premise": "Riya wants pancakes, Kabir wants bananas, Avi says 'Me too!' and mixes bananas into Dad's cereal."
+      "premise": "Sophie wants pancakes, Leo wants bananas, Max says 'Me too!' and mixes bananas into Dad's cereal."
     },
     {
       "id": "IDEA-002",
       "status": "scripted",
       "episode_id": "PV-002",
       "category": "educational",
-      "title": "Momo and the Muddy Garden",
+      "title": "Charlie and the Muddy Garden",
       "premise": "Tomato seedlings, too much water, a muddy dog, and a bath."
     },
     {
@@ -23,7 +23,7 @@
       "episode_id": "PV-003",
       "category": "educational",
       "title": "Where Did the Five Apples Go?",
-      "premise": "Count five apples; Kabir sees four; Avi finds the fifth."
+      "premise": "Count five apples; Leo sees four; Max finds the fifth."
     },
     {
       "id": "IDEA-004",
@@ -32,7 +32,7 @@
       "title": "Who Finished the Cookies?",
       "premise": "The cookie jar is empty and everyone has crumbs somewhere.",
       "location": "kitchen",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": null
     },
     {
@@ -40,9 +40,9 @@
       "status": "seed",
       "category": "family_comedy",
       "title": "The Missing School Bag",
-      "premise": "Riya cannot find her school bag before it is time to leave, and the search tours the house.",
+      "premise": "Sophie cannot find her school bag before it is time to leave, and the search tours the house.",
       "location": "children_bedrooms",
-      "lead": "riya",
+      "lead": "sophie",
       "topic": null
     },
     {
@@ -50,9 +50,9 @@
       "status": "seed",
       "category": "family_comedy",
       "title": "A Messy Bedroom",
-      "premise": "Kabir's room is so messy that his toy truck gets lost on the floor.",
+      "premise": "Leo's room is so messy that his toy truck gets lost on the floor.",
       "location": "children_bedrooms",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": null
     },
     {
@@ -60,9 +60,9 @@
       "status": "seed",
       "category": "family_comedy",
       "title": "A Surprise for Dad",
-      "premise": "The children secretly prepare a surprise for Kiran.",
+      "premise": "The children secretly prepare a surprise for Oliver.",
       "location": "living_room",
-      "lead": "riya",
+      "lead": "sophie",
       "topic": null
     },
     {
@@ -70,9 +70,9 @@
       "status": "seed",
       "category": "family_comedy",
       "title": "The Family Cooking Competition",
-      "premise": "Kiran and Anika race to make the best sandwich with the children as judges.",
+      "premise": "Oliver and Emma race to make the best sandwich with the children as judges.",
       "location": "kitchen",
-      "lead": "anika",
+      "lead": "emma",
       "topic": null
     },
     {
@@ -82,7 +82,7 @@
       "title": "Who Broke the Flowerpot?",
       "premise": "A flowerpot is cracked and everyone has an alibi except one small tail.",
       "location": "backyard",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": null
     },
     {
@@ -90,9 +90,9 @@
       "status": "seed",
       "category": "family_comedy",
       "title": "The Funny Laundry Day",
-      "premise": "Socks go missing and one turns up in Momo's bed.",
+      "premise": "Socks go missing and one turns up in Charlie's bed.",
       "location": "backyard",
-      "lead": "momo",
+      "lead": "charlie",
       "topic": null
     },
     {
@@ -100,9 +100,9 @@
       "status": "seed",
       "category": "educational",
       "title": "Colour Hunt at Home",
-      "premise": "Riya leads a hunt for red, blue and yellow things around the house.",
+      "premise": "Sophie leads a hunt for red, blue and yellow things around the house.",
       "location": "living_room",
-      "lead": "riya",
+      "lead": "sophie",
       "topic": "primary colours"
     },
     {
@@ -112,7 +112,7 @@
       "title": "Shapes at Snack Time",
       "premise": "Sandwiches cut into circles, squares and triangles.",
       "location": "kitchen",
-      "lead": "kiran",
+      "lead": "oliver",
       "topic": "basic shapes"
     },
     {
@@ -120,9 +120,9 @@
       "status": "seed",
       "category": "educational",
       "title": "Wash Those Hands",
-      "premise": "Kabir's sticky hands and a soapy bubble race.",
+      "premise": "Leo's sticky hands and a soapy bubble race.",
       "location": "kitchen",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": "washing hands"
     },
     {
@@ -132,7 +132,7 @@
       "title": "Look Both Ways",
       "premise": "A walk to the shop teaches the pavement and zebra crossing, always holding Mum's hand.",
       "location": "street",
-      "lead": "anika",
+      "lead": "emma",
       "topic": "road safety"
     },
     {
@@ -140,9 +140,9 @@
       "status": "seed",
       "category": "educational",
       "title": "Where Does Milk Come From?",
-      "premise": "Riya finds a picture book about a farm and explains to Kabir how milk gets to the fridge.",
+      "premise": "Sophie finds a picture book about a farm and explains to Leo how milk gets to the fridge.",
       "location": "kitchen",
-      "lead": "riya",
+      "lead": "sophie",
       "topic": "where milk comes from"
     },
     {
@@ -150,26 +150,26 @@
       "status": "seed",
       "category": "educational",
       "title": "Why Does It Rain?",
-      "premise": "Riya and Dad watch raindrops race down the window and learn where rain comes from.",
+      "premise": "Sophie and Dad watch raindrops race down the window and learn where rain comes from.",
       "location": "living_room",
-      "lead": "kiran",
+      "lead": "oliver",
       "topic": "understanding rain"
     },
     {
       "id": "IDEA-017",
       "status": "retired",
       "category": "pets_animals",
-      "title": "Momo's First Bath",
-      "premise": "Momo's bath is already covered by the ending of PV-002; retired to avoid repeating the same joke."
+      "title": "Charlie's First Bath",
+      "premise": "Charlie's bath is already covered by the ending of PV-002; retired to avoid repeating the same joke."
     },
     {
       "id": "IDEA-018",
       "status": "seed",
       "category": "pets_animals",
-      "title": "Pepper Hides the Toy",
-      "premise": "A favourite toy vanishes; Pepper knows where.",
+      "title": "Daisy Hides the Toy",
+      "premise": "A favourite toy vanishes; Daisy knows where.",
       "location": "living_room",
-      "lead": "pepper",
+      "lead": "daisy",
       "topic": null
     },
     {
@@ -177,9 +177,9 @@
       "status": "seed",
       "category": "pets_animals",
       "title": "Feeding the Pets",
-      "premise": "Kabir tries to feed Momo and Pepper the right food at the right time.",
+      "premise": "Leo tries to feed Charlie and Daisy the right food at the right time.",
       "location": "kitchen",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": "feeding pets"
     },
     {
@@ -197,7 +197,7 @@
       "title": "The Counting Song",
       "premise": "An original counting song with the whole family.",
       "location": "living_room",
-      "lead": "riya",
+      "lead": "sophie",
       "topic": "counting 1 to 10"
     },
     {
@@ -207,7 +207,7 @@
       "title": "Clean-Up Song",
       "premise": "Toys tidy themselves into the box one by one with the family singing.",
       "location": "children_bedrooms",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": null
     },
     {
@@ -215,9 +215,9 @@
       "status": "seed",
       "category": "songs_rhymes",
       "title": "Brush Your Teeth Song",
-      "premise": "Avi and Kabir brush along to a bouncy tune.",
+      "premise": "Max and Leo brush along to a bouncy tune.",
       "location": "children_bedrooms",
-      "lead": "avi",
+      "lead": "max",
       "topic": null
     },
     {
@@ -227,7 +227,7 @@
       "title": "Good Morning Song",
       "premise": "A cheerful wake-up song through the house.",
       "location": "children_bedrooms",
-      "lead": "anika",
+      "lead": "emma",
       "topic": null
     },
     {
@@ -235,9 +235,9 @@
       "status": "seed",
       "category": "friends_neighbours",
       "title": "Sharing Crayons",
-      "premise": "Riya shares her crayon box with Zoya at school.",
+      "premise": "Sophie shares her crayon box with Zoya at school.",
       "location": "classroom",
-      "lead": "riya",
+      "lead": "sophie",
       "topic": "sharing"
     },
     {
@@ -247,7 +247,7 @@
       "title": "Auntie Rosa's Flowers",
       "premise": "The children help a neighbour water her balcony.",
       "location": "neighbours_house",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": null
     },
     {
@@ -255,9 +255,9 @@
       "status": "seed",
       "category": "friends_neighbours",
       "title": "First Day at School",
-      "premise": "Riya's first day of the new school year and a new friend.",
+      "premise": "Sophie's first day of the new school year and a new friend.",
       "location": "classroom",
-      "lead": "riya",
+      "lead": "sophie",
       "topic": null
     },
     {
@@ -265,9 +265,9 @@
       "status": "seed",
       "category": "emotions_relationships",
       "title": "Learning to Say Sorry",
-      "premise": "Kabir breaks Riya's drawing and learns to say sorry.",
+      "premise": "Leo breaks Sophie's drawing and learns to say sorry.",
       "location": "children_bedrooms",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": "saying sorry"
     },
     {
@@ -275,9 +275,9 @@
       "status": "seed",
       "category": "emotions_relationships",
       "title": "Waiting for My Turn",
-      "premise": "Kabir practises patience at the playground slide.",
+      "premise": "Leo practises patience at the playground slide.",
       "location": "playground",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": "being patient"
     },
     {
@@ -285,9 +285,9 @@
       "status": "seed",
       "category": "emotions_relationships",
       "title": "The Small Dark Corner",
-      "premise": "Avi overcomes a small fear of the stairs with help from Momo.",
+      "premise": "Max overcomes a small fear of the stairs with help from Charlie.",
       "location": "children_bedrooms",
-      "lead": "avi",
+      "lead": "max",
       "topic": "overcoming a small fear"
     },
     {
@@ -297,17 +297,17 @@
       "title": "A Trip to the Bakery",
       "premise": "The family picks a loaf and learns where bread begins.",
       "location": "bakery",
-      "lead": "anika",
+      "lead": "emma",
       "topic": null
     },
     {
       "id": "IDEA-032",
       "status": "seed",
       "category": "outings_discoveries",
-      "title": "Grocery Shopping with Kabir",
+      "title": "Grocery Shopping with Leo",
       "premise": "A shopping list becomes a funny scavenger hunt.",
       "location": "grocery_shop",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": null
     },
     {
@@ -317,17 +317,17 @@
       "title": "A Day at the Park",
       "premise": "A duck, a bridge and a picnic.",
       "location": "park",
-      "lead": "kabir",
+      "lead": "leo",
       "topic": null
     },
     {
       "id": "IDEA-034",
       "status": "seed",
       "category": "festivals_occasions",
-      "title": "Avi's Birthday",
-      "premise": "A surprise party for Avi with balloons and a very careful cake.",
+      "title": "Max's Birthday",
+      "premise": "A surprise party for Max with balloons and a very careful cake.",
       "location": "celebration_venue",
-      "lead": "avi",
+      "lead": "max",
       "topic": null
     },
     {
@@ -337,7 +337,7 @@
       "title": "Lights at Home",
       "premise": "A family festival evening of lamps, sweets and neighbours.",
       "location": "house_exterior",
-      "lead": "anika",
+      "lead": "emma",
       "topic": null
     }
   ]

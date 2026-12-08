@@ -18,7 +18,7 @@ owner decision on style. Nothing here costs money beyond your existing Claude Pr
 
 - Paid AI video costs about $14-22 per episode (see `docs/research/animation-services-2026-12.md`). Free AI video
   tiers are a few watermarked seconds, often without commercial rights.
-- Code-drawn animation (HyperFrames renders HTML and GSAP to MP4 locally) is free and **perfectly consistent**: Riya
+- Code-drawn animation (HyperFrames renders HTML and GSAP to MP4 locally) is free and **perfectly consistent**: Sophie
   is the same drawing in every shot because she is the same file.
 - The trade-off is the look. A full 3D cartoon is hard for free. A 2.5D look (flat vector, paper cut-out,
   storybook or soft 2.5D characters made of layered parts that move) is realistic. **Your decision** (`/pv-style-test`).
@@ -39,7 +39,7 @@ voices are paid; do not use them.
 
 ## The free quality test (replaces the $80 paid test)
 
-1. Pick a style and make Riya, Kabir, Avi, Anika and Pepper as layered PNG or SVG parts (head, body, arms, eyes,
+1. Pick a style and make Sophie, Leo, Max, Emma and Daisy as layered PNG or SVG parts (head, body, arms, eyes,
    mouth shapes).
 2. Build the kitchen as 3-4 layers (back wall, counter, table, foreground).
 3. Animate PV-003's 14 shots in HyperFrames from the storyboard; numerals added as text.

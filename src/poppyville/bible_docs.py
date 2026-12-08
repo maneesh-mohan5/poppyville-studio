@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-ORDER = ["kiran", "anika", "riya", "kabir", "avi", "momo", "pepper"]
+ORDER = ["oliver", "emma", "sophie", "leo", "max", "charlie", "daisy"]
 
 
 def _list(items: list[str]) -> str:
@@ -30,7 +30,7 @@ def render_character_bible_md(bible: dict[str, Any]) -> str:
         f"- **Forms of address:** {bible['forms_of_address']}",
         "- **Palette:** " + ", ".join(f"{k.replace('_', ' ')} `{v}`" for k, v in bible["palette"].items()),
         "",
-        "### Relative heights (Kiran = 100)",
+        "### Relative heights (Oliver = 100)",
         "",
         "| Character | Height | Dialogue limit (words per line) |",
         "|---|---|---|",
@@ -102,9 +102,9 @@ trips, birthday parties and children's games. The goal is a world that feels fam
 
 | Resident | Where they live in the world |
 |---|---|
-| Ms. Meera, Riya's teacher | Classroom |
-| Zoya, Riya's classmate | Classroom, playground |
-| Leo, Kabir's friend | Playground, park |
+| Ms. Meera, Sophie's teacher | Classroom |
+| Zoya, Sophie's classmate | Classroom, playground |
+| Leo's friend (name to be decided by the owner) | Playground, park |
 | Auntie Rosa, neighbour and gardener | Neighbours' houses (yellow door, flower balcony) |
 | Mr. Tan, neighbour and flute player | Neighbours' houses, park |
 | Mr. Dev, grocer | Grocery shop |

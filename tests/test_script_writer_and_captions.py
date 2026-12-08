@@ -24,17 +24,17 @@ def test_render_marks_educational_claims_for_human_check(ep2, bible, locations, 
 
 def test_prompt_contains_only_the_cast_in_the_brief(bible, locations, rules):
     brief = {"episode_id": "PV-004", "number": 4, "category": "pets_animals", "location": "backyard",
-             "characters": ["momo", "kabir"]}
+             "characters": ["charlie", "leo"]}
     system, user = build_script_prompt(brief, bible, locations, rules, [])
     cast_block = user.split("Cast (locked")[1].split("Location '")[0]
-    assert '"momo": {' in cast_block and '"kabir": {' in cast_block
-    for absent in ("pepper", "anika", "kiran", "riya", "avi"):  # only the brief's cast is described (keeps prompts small)
+    assert '"charlie": {' in cast_block and '"leo": {' in cast_block
+    for absent in ("daisy", "emma", "oliver", "sophie", "max"):  # only the brief's cast is described (keeps prompts small)
         assert f'"{absent}": {{' not in cast_block
     assert "no magic or fantasy" in user and "JSON" in user
 
 
 BRIEF = {"episode_id": "PV-099", "number": 99, "category": "family_comedy", "location": "kitchen",
-         "characters": ["kiran", "anika", "riya", "kabir", "avi", "momo", "pepper"]}
+         "characters": ["oliver", "emma", "sophie", "leo", "max", "charlie", "daisy"]}
 
 
 def novel(ep):

@@ -14,12 +14,12 @@
     "deep_teal": "#1F7A7A",
     "warm_brown": "#8A5A3C"
   },
-  "colour_coding": "Each family member owns one signature colour so toddlers can recognise them by silhouette and colour: Kiran teal, Anika poppy-coral, Riya lavender, Kabir sky-blue, Avi sunshine-yellow, Momo golden-tan with red collar, Pepper black with white socks.",
+  "colour_coding": "Each family member owns one signature colour so toddlers can recognise them by silhouette and colour: Oliver teal, Emma poppy-coral, Sophie lavender, Leo sky-blue, Max sunshine-yellow, Charlie golden-tan with red collar, Daisy black with white socks.",
   "forms_of_address": "Children say 'Dad' and 'Mum'. Parents use first names with each other. (Proposed - owner to confirm.)",
   "characters": {
-    "kiran": {
-      "id": "kiran",
-      "name": "Kiran",
+    "oliver": {
+      "id": "oliver",
+      "name": "Oliver",
       "role": "Father",
       "species": "human",
       "age": 36,
@@ -51,18 +51,18 @@
       "movement_style": "Relaxed and deliberate. Crouches to children's eye level, uses big gentle gestures, takes a beat before reacting to chaos, then a warm chuckle.",
       "expressions": ["warm smile", "patient calm", "amused raised eyebrow", "mock-serious frown", "proud beam", "surprised wide eyes", "relieved sigh-smile", "delighted laugh"],
       "dialogue_rules": {"max_words_per_line": 9, "register": "simple, warm, short sentences; explains things in 'three simple things' style"},
-      "prompt_tag": "Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers",
+      "prompt_tag": "Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers",
       "reference_assets": {
-        "front": "assets/character-references/kiran/front.png",
-        "three_quarter": "assets/character-references/kiran/three-quarter.png",
-        "side": "assets/character-references/kiran/side.png",
-        "back": "assets/character-references/kiran/back.png",
-        "expressions": "assets/character-references/kiran/expressions.png"
+        "front": "assets/character-references/oliver/front.png",
+        "three_quarter": "assets/character-references/oliver/three-quarter.png",
+        "side": "assets/character-references/oliver/side.png",
+        "back": "assets/character-references/oliver/back.png",
+        "expressions": "assets/character-references/oliver/expressions.png"
       }
     },
-    "anika": {
-      "id": "anika",
-      "name": "Anika",
+    "emma": {
+      "id": "emma",
+      "name": "Emma",
       "role": "Mother",
       "species": "human",
       "age": 34,
@@ -94,18 +94,18 @@
       "movement_style": "Fluid and quick; multitasks gracefully; talks with her hands; kneels to children's height; playful head tilt when she spots mischief.",
       "expressions": ["warm smile", "playful raised brow", "gentle concern", "proud grin", "surprised laugh", "calm patient look", "mock-stern with twinkling eyes"],
       "dialogue_rules": {"max_words_per_line": 9, "register": "encouraging, clear, short; praises effort"},
-      "prompt_tag": "Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers",
+      "prompt_tag": "Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers",
       "reference_assets": {
-        "front": "assets/character-references/anika/front.png",
-        "three_quarter": "assets/character-references/anika/three-quarter.png",
-        "side": "assets/character-references/anika/side.png",
-        "back": "assets/character-references/anika/back.png",
-        "expressions": "assets/character-references/anika/expressions.png"
+        "front": "assets/character-references/emma/front.png",
+        "three_quarter": "assets/character-references/emma/three-quarter.png",
+        "side": "assets/character-references/emma/side.png",
+        "back": "assets/character-references/emma/back.png",
+        "expressions": "assets/character-references/emma/expressions.png"
       }
     },
-    "riya": {
-      "id": "riya",
-      "name": "Riya",
+    "sophie": {
+      "id": "sophie",
+      "name": "Sophie",
       "role": "Daughter",
       "species": "human",
       "age": 6,
@@ -137,18 +137,18 @@
       "movement_style": "Upright and purposeful; points when explaining; quick head tilts when thinking; tiptoes to see; hands on hips when taking charge.",
       "expressions": ["confident smile", "curious head tilt", "thinking squint", "wide-eyed realisation", "proud grin", "competitive smirk", "caring concern"],
       "dialogue_rules": {"max_words_per_line": 8, "register": "clear, confident, a little 'teacher-like' when she explains"},
-      "prompt_tag": "Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces",
+      "prompt_tag": "Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces",
       "reference_assets": {
-        "front": "assets/character-references/riya/front.png",
-        "three_quarter": "assets/character-references/riya/three-quarter.png",
-        "side": "assets/character-references/riya/side.png",
-        "back": "assets/character-references/riya/back.png",
-        "expressions": "assets/character-references/riya/expressions.png"
+        "front": "assets/character-references/sophie/front.png",
+        "three_quarter": "assets/character-references/sophie/three-quarter.png",
+        "side": "assets/character-references/sophie/side.png",
+        "back": "assets/character-references/sophie/back.png",
+        "expressions": "assets/character-references/sophie/expressions.png"
       }
     },
-    "kabir": {
-      "id": "kabir",
-      "name": "Kabir",
+    "leo": {
+      "id": "leo",
+      "name": "Leo",
       "role": "Son",
       "species": "human",
       "age": 4,
@@ -180,18 +180,18 @@
       "movement_style": "Bouncy and always in motion; runs with arms out; skids on corners; points with the whole arm; flops on the floor when disappointed.",
       "expressions": ["huge grin", "gasp of surprise", "guilty 'oops' face", "pouting impatience", "giggling", "determined scrunch", "proud puffed chest"],
       "dialogue_rules": {"max_words_per_line": 6, "register": "short, excited exclamations; no complex sentences"},
-      "prompt_tag": "Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers",
+      "prompt_tag": "Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers",
       "reference_assets": {
-        "front": "assets/character-references/kabir/front.png",
-        "three_quarter": "assets/character-references/kabir/three-quarter.png",
-        "side": "assets/character-references/kabir/side.png",
-        "back": "assets/character-references/kabir/back.png",
-        "expressions": "assets/character-references/kabir/expressions.png"
+        "front": "assets/character-references/leo/front.png",
+        "three_quarter": "assets/character-references/leo/three-quarter.png",
+        "side": "assets/character-references/leo/side.png",
+        "back": "assets/character-references/leo/back.png",
+        "expressions": "assets/character-references/leo/expressions.png"
       }
     },
-    "avi": {
-      "id": "avi",
-      "name": "Avi",
+    "max": {
+      "id": "max",
+      "name": "Max",
       "role": "Youngest son",
       "species": "human",
       "age": 2,
@@ -218,23 +218,23 @@
         "type": "Toddler voice, giggly and babbly, very high pitched; words are simple and slightly imperfect",
         "pace": "Slow, one or two words at a time",
         "pitch": "Very high",
-        "notes": "Never complex dialogue. Max 3 words per line. Mostly giggles, 'Me too!', 'Yay!', 'Apple!', 'Bubbles!'"
+        "notes": "Never complex dialogue. At most 3 words per line. Mostly giggles, 'Me too!', 'Yay!', 'Apple!', 'Bubbles!'"
       },
       "movement_style": "Wobbly waddle, bounces on his bottom when excited, claps, reaches with both hands, imitates what older siblings do.",
       "expressions": ["wide-eyed wonder", "giggling delight", "proud clap", "curious head tilt", "pouting wobbly lip", "sleepy yawn", "mischievous grin"],
       "dialogue_rules": {"max_words_per_line": 3, "register": "one to three simple words; babble and giggles; no abstract concepts"},
-      "prompt_tag": "Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes",
+      "prompt_tag": "Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes",
       "reference_assets": {
-        "front": "assets/character-references/avi/front.png",
-        "three_quarter": "assets/character-references/avi/three-quarter.png",
-        "side": "assets/character-references/avi/side.png",
-        "back": "assets/character-references/avi/back.png",
-        "expressions": "assets/character-references/avi/expressions.png"
+        "front": "assets/character-references/max/front.png",
+        "three_quarter": "assets/character-references/max/three-quarter.png",
+        "side": "assets/character-references/max/side.png",
+        "back": "assets/character-references/max/back.png",
+        "expressions": "assets/character-references/max/expressions.png"
       }
     },
-    "momo": {
-      "id": "momo",
-      "name": "Momo",
+    "charlie": {
+      "id": "charlie",
+      "name": "Charlie",
       "role": "Dog",
       "species": "dog",
       "age": null,
@@ -242,7 +242,7 @@
       "personality": ["affectionate", "playful", "food-loving", "loyal", "energetic"],
       "family_role_notes": "Creates funny situations through normal dog behaviour: accidental chaos while playing, eating, running. Never talks; communicates with barks, whines, sniffs, tail and ears.",
       "relative_height_pct": 27,
-      "proportions": "Medium-sized, friendly, a bit gangly young-adult dog; shoulder height about the same as Kabir's waist",
+      "proportions": "Medium-sized, friendly, a bit gangly young-adult dog; shoulder height about the same as Leo's waist",
       "face": "Broad friendly face, big round brown eyes, black nose, tongue often out",
       "eyes": "Round, warm brown with expressive eyebrows",
       "hair": "Short golden-tan coat; white chest patch; floppy ears (left ear slightly darker brown)",
@@ -260,18 +260,18 @@
       "movement_style": "Bounding, tail-led full-body wiggle; sniffs first, thinks later; skids on corners; ears flop when running; shakes water off with the whole body.",
       "expressions": ["tongue-out happy pant", "puppy-eyes plea", "guilty droop", "perked-ears curiosity", "zoomies grin", "sleepy blink"],
       "dialogue_rules": {"max_words_per_line": 0, "register": "no speech"},
-      "prompt_tag": "Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag",
+      "prompt_tag": "Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag",
       "reference_assets": {
-        "front": "assets/character-references/momo/front.png",
-        "three_quarter": "assets/character-references/momo/three-quarter.png",
-        "side": "assets/character-references/momo/side.png",
-        "back": "assets/character-references/momo/back.png",
-        "expressions": "assets/character-references/momo/expressions.png"
+        "front": "assets/character-references/charlie/front.png",
+        "three_quarter": "assets/character-references/charlie/three-quarter.png",
+        "side": "assets/character-references/charlie/side.png",
+        "back": "assets/character-references/charlie/back.png",
+        "expressions": "assets/character-references/charlie/expressions.png"
       }
     },
-    "pepper": {
-      "id": "pepper",
-      "name": "Pepper",
+    "daisy": {
+      "id": "daisy",
+      "name": "Daisy",
       "role": "Cat",
       "species": "cat",
       "age": null,
@@ -297,20 +297,20 @@
       "movement_style": "Deliberate, stealthy, low-slung; perfect stillness; slow blinks; tail-tip flick; hops silently onto counters; sits like a statue and watches.",
       "expressions": ["slow blink", "wide-eyed pupils", "innocent head tilt", "smug half-smile", "ears-back alert", "relaxed purr squint"],
       "dialogue_rules": {"max_words_per_line": 0, "register": "no speech"},
-      "prompt_tag": "Pepper, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar",
+      "prompt_tag": "Daisy, a sleek small black cat with bright green eyes, four white sock-like paws, a long slim tail and no collar",
       "reference_assets": {
-        "front": "assets/character-references/pepper/front.png",
-        "three_quarter": "assets/character-references/pepper/three-quarter.png",
-        "side": "assets/character-references/pepper/side.png",
-        "back": "assets/character-references/pepper/back.png",
-        "expressions": "assets/character-references/pepper/expressions.png"
+        "front": "assets/character-references/daisy/front.png",
+        "three_quarter": "assets/character-references/daisy/three-quarter.png",
+        "side": "assets/character-references/daisy/side.png",
+        "back": "assets/character-references/daisy/back.png",
+        "expressions": "assets/character-references/daisy/expressions.png"
       }
     }
   },
   "supporting_cast_PROPOSED": [
-    {"id": "meera", "name": "Ms. Meera", "role": "Riya's teacher", "note": "Calm, kind, loves stories. Not yet designed."},
-    {"id": "zoya", "name": "Zoya", "role": "Riya's classmate and friend", "note": "Puzzle-lover. Not yet designed."},
-    {"id": "leo", "name": "Leo", "role": "Kabir's friend", "note": "Loud and cheerful, loves trucks. Not yet designed."},
+    {"id": "meera", "name": "Ms. Meera", "role": "Sophie's teacher", "note": "Calm, kind, loves stories. Not yet designed."},
+    {"id": "zoya", "name": "Zoya", "role": "Sophie's classmate and friend", "note": "Puzzle-lover. Not yet designed."},
+    {"id": "leos_friend", "name": "(unnamed, owner to name)", "role": "Leo's friend", "note": "Loud and cheerful, loves trucks. Not yet designed. Formerly proposed as Leo; renamed because Leo is now the son's name."},
     {"id": "auntie_rosa", "name": "Auntie Rosa", "role": "Next-door neighbour", "note": "Keen gardener with a flowering balcony. Not yet designed."},
     {"id": "mr_tan", "name": "Mr. Tan", "role": "Neighbour and morning jogger", "note": "Plays the flute in the park. Not yet designed."},
     {"id": "mr_dev", "name": "Mr. Dev", "role": "Grocery shopkeeper", "note": "Friendly, knows every child's favourite snack. Not yet designed."},

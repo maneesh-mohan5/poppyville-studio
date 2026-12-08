@@ -57,7 +57,7 @@ Notes:
 - Kling's native audio produces its own voices; for Poppyville we want **our own controlled voices**, so the
   no-audio tier is the planning default.
 - "Elements" in Kling (and multi-reference in Seedance) are the likeliest way to put several family members in one
-  shot consistently. Whether they truly hold Riya's braids and Kabir's cowlick across shots is exactly what the test
+  shot consistently. Whether they truly hold Sophie's braids and Leo's cowlick across shots is exactly what the test
   must show.
 
 ### What Track A will probably do well and badly (hypotheses to test)
