@@ -91,8 +91,8 @@ def test_plan_continues_numbering_and_balances_against_history(ep1, ep2, ep3, ru
 
 def test_plan_uses_seed_metadata_and_skips_seeds_needing_new_locations(rules):
     seeds = [
-        {"id": "S1", "status": "seed", "category": "pets_animals", "location": "kitchen", "lead": "pepper", "topic": None, "requires_new_location": "farm"},
-        {"id": "S2", "status": "seed", "category": "pets_animals", "location": "living_room", "lead": "momo", "topic": None},
+        {"id": "S1", "status": "seed", "category": "pets_animals", "location": "kitchen", "lead": "daisy", "topic": None, "requires_new_location": "farm"},
+        {"id": "S2", "status": "seed", "category": "pets_animals", "location": "living_room", "lead": "charlie", "topic": None},
     ]
     slots = plan_next_slots([], rules, 6, seeds)
     pets = [s for s in slots if s["category"] == "pets_animals"]
@@ -103,11 +103,11 @@ def test_plan_uses_seed_metadata_and_skips_seeds_needing_new_locations(rules):
 def test_generate_ideas_screens_with_novelty(ep1, bible, rules):
     hist = history_of(ep1)
     llm = FakeClient([json.dumps([
-        {"title": "Fresh idea", "category": "pets_animals", "location": "backyard", "characters": ["momo", "kabir"],
-         "lead_character": "momo", "educational_topic": "feeding pets",
-         "main_conflict": "Momo digs a hole to bury a sock", "jokes": ["Momo buries Dad's slipper"], "ending_type": "found_slipper"},
-        {"title": "Copycat", "category": "family_comedy", "location": "kitchen", "characters": ["kiran"],
-         "lead_character": "kiran", "educational_topic": None, "main_conflict": ep1["main_conflict"],
+        {"title": "Fresh idea", "category": "pets_animals", "location": "backyard", "characters": ["charlie", "leo"],
+         "lead_character": "charlie", "educational_topic": "feeding pets",
+         "main_conflict": "Charlie digs a hole to bury a sock", "jokes": ["Charlie buries Dad's slipper"], "ending_type": "found_slipper"},
+        {"title": "Copycat", "category": "family_comedy", "location": "kitchen", "characters": ["oliver"],
+         "lead_character": "oliver", "educational_topic": None, "main_conflict": ep1["main_conflict"],
          "jokes": list(ep1["jokes"]), "ending_type": "x"},
     ])])
     slot = plan_next_slots(hist, rules, 1)[0]

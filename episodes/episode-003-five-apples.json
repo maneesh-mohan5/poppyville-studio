@@ -8,14 +8,14 @@
   "duration_seconds": 44,
   "aspect_ratio": "9:16",
   "story_objective": "Entertain with a small kitchen mystery while practising counting 1 to 5 and noticing 'one fewer'. The audience knows where the apple went; the children have to find it, and a toddler solves the mystery from floor level.",
-  "summary": "Anika asks Riya to count five apples for a fruit salad, then steps out. Pepper quietly taps one apple off the counter into Avi's little bowl. Kabir counts only four. The children search the kitchen, Momo returns with a toy, and Pepper sits suspiciously calm until Avi finds the fifth apple. They count again, make fruit salad and Pepper keeps her secret.",
-  "characters": ["anika", "riya", "kabir", "avi", "pepper", "momo"],
+  "summary": "Emma asks Sophie to count five apples for a fruit salad, then steps out. Daisy quietly taps one apple off the counter into Max's little bowl. Leo counts only four. The children search the kitchen, Charlie returns with a toy, and Daisy sits suspiciously calm until Max finds the fifth apple. They count again, make fruit salad and Daisy keeps her secret.",
+  "characters": ["emma", "sophie", "leo", "max", "daisy", "charlie"],
   "location": "kitchen",
   "main_conflict": "A counted apple goes missing and the children cannot find it.",
   "jokes": [
-    "The audience sees Pepper's silent apple heist that the children miss",
-    "Momo proudly returns with a squeaky toy duck instead of an apple",
-    "Avi finds the apple at floor level in his own little bowl while the older children search high and low"
+    "The audience sees Daisy's silent apple heist that the children miss",
+    "Charlie proudly returns with a squeaky toy duck instead of an apple",
+    "Max finds the apple at floor level in his own little bowl while the older children search high and low"
   ],
   "ending_type": "cat_keeps_the_secret",
   "educational_topic": "counting 1 to 5",
@@ -26,13 +26,13 @@
   "takeaway": "Count carefully, count again together, and look at every level, even down low where the smallest family member can see.",
   "opening_hook": "Five red apples drop one by one into a basket with a bouncy pop each, big numerals 1 to 5 popping above them; at 'five' a pair of bright green eyes glints from the top of the fridge.",
   "safety_notes": [
-    "Anika alone handles the knife; it is used on the high counter, and the children stay at the sink and table, away from it; no child touches it.",
+    "Emma alone handles the knife; it is used on the high counter, and the children stay at the sink and table, away from it; no child touches it.",
     "The children wash the apples and stir the fruit salad with a large spoon.",
-    "Pepper is never shown eating apple; cats are carnivores, so she only sits near the fruit.",
-    "Momo's returned item is a squeaky dog toy, not food."
+    "Daisy is never shown eating apple; cats are carnivores, so she only sits near the fruit.",
+    "Charlie's returned item is a squeaky dog toy, not food."
   ],
   "music": {
-    "overall": "Playful, curious tip-toe pizzicato with soft glockenspiel counting pops (about 98 BPM). The mystery section uses a light 'detective' pizzicato walk. A bright major theme returns at the discovery, and a gentle comedic sting closes on Pepper.",
+    "overall": "Playful, curious tip-toe pizzicato with soft glockenspiel counting pops (about 98 BPM). The mystery section uses a light 'detective' pizzicato walk. A bright major theme returns at the discovery, and a gentle comedic sting closes on Daisy.",
     "cues": [
       {"at": 0.0, "cue": "Bouncy counting pops, glockenspiel on each number"},
       {"at": 3.0, "cue": "Warm kitchen theme, ukulele"},
@@ -40,211 +40,211 @@
       {"at": 14.5, "cue": "Light 'detective' pizzicato walk"},
       {"at": 30.5, "cue": "Bright major discovery fanfare (tiny, glockenspiel)"},
       {"at": 34.0, "cue": "Counting pops return, happy and fuller"},
-      {"at": 41.5, "cue": "Soft comedic sting on Pepper's slow blink"}
+      {"at": 41.5, "cue": "Soft comedic sting on Daisy's slow blink"}
     ]
   },
-  "ending": "Anika praises the counting while the fruit salad comes together; the camera settles on Pepper beside the basket, who gives a slow blink and a tail flick: she knows, and she isn't telling.",
+  "ending": "Emma praises the counting while the fruit salad comes together; the camera settles on Daisy beside the basket, who gives a slow blink and a tail flick: she knows, and she isn't telling.",
   "scenes": [
     {
       "scene_no": 1, "beat": "hook", "start": 0.0, "end": 3.0, "location": "kitchen", "transition_out": "cut",
-      "description": "Counting pops: five apples drop into the basket; Pepper's eyes glint in the background.",
+      "description": "Counting pops: five apples drop into the basket; Daisy's eyes glint in the background.",
       "shots": [
         {
           "shot_id": "003-01", "start": 0.0, "end": 3.0, "shot_type": "top-down close-up",
           "camera": "Top-down close-up on a wicker basket, static with a slight push-in",
-          "characters": ["anika", "pepper"],
-          "action": "Anika's hand drops five shiny red apples, one by one, into a wicker basket on a sunny counter; each lands with a bouncy pop and a big numeral 1 to 5 pops above it. After the fifth, a pair of bright green cat eyes glints, out of focus, from the top of the fridge in the background.",
-          "expressions": {"anika": "cheerful (hands only)", "pepper": "wide-eyed pupils, watching"},
+          "characters": ["emma", "daisy"],
+          "action": "Emma's hand drops five shiny red apples, one by one, into a wicker basket on a sunny counter; each lands with a bouncy pop and a big numeral 1 to 5 pops above it. After the fifth, a pair of bright green cat eyes glints, out of focus, from the top of the fridge in the background.",
+          "expressions": {"emma": "cheerful (hands only)", "daisy": "wide-eyed pupils, watching"},
           "dialogue": [],
           "sfx": ["pop 1", "pop 2", "pop 3", "pop 4", "pop 5", "tiny curious sting"],
           "music": "Bouncy counting pops, glockenspiel on each number",
           "on_screen_text": ["1", "2", "3", "4", "5 (large rounded numerals, one per apple, matching the palette)"],
-          "animation_prompt": "Top-down close-up of a wicker basket on a sunny kitchen counter. @anika's hand drops five shiny red apples one by one into the basket, each landing with a bouncy pop and a large rounded numeral from 1 to 5 popping above it. After the fifth apple, a pair of bright green cat eyes glints out of focus from the top of the fridge in the background, where @pepper is watching. Slight push-in."
+          "animation_prompt": "Top-down close-up of a wicker basket on a sunny kitchen counter. @emma's hand drops five shiny red apples one by one into the basket, each landing with a bouncy pop and a large rounded numeral from 1 to 5 popping above it. After the fifth apple, a pair of bright green cat eyes glints out of focus from the top of the fridge in the background, where @daisy is watching. Slight push-in."
         }
       ]
     },
     {
       "scene_no": 2, "beat": "situation", "start": 3.0, "end": 11.5, "location": "kitchen", "transition_out": "cut",
-      "description": "Anika asks Riya to count the apples, Riya counts five, and both step away.",
+      "description": "Emma asks Sophie to count the apples, Sophie counts five, and both step away.",
       "shots": [
         {
           "shot_id": "003-02", "start": 3.0, "end": 6.5, "shot_type": "medium two-shot",
           "camera": "Medium two-shot at the counter, gentle dolly-in",
-          "characters": ["anika", "riya"],
-          "action": "Anika leans on the counter beside Riya, who stands on a small step stool. Anika gestures to the apple basket.",
-          "expressions": {"anika": "warm, encouraging", "riya": "keen, ready to prove herself"},
-          "dialogue": [{"character": "anika", "line": "We need five apples. Please count them!", "delivery": "warm and encouraging"}],
+          "characters": ["emma", "sophie"],
+          "action": "Emma leans on the counter beside Sophie, who stands on a small step stool. Emma gestures to the apple basket.",
+          "expressions": {"emma": "warm, encouraging", "sophie": "keen, ready to prove herself"},
+          "dialogue": [{"character": "emma", "line": "We need five apples. Please count them!", "delivery": "warm and encouraging"}],
           "sfx": ["kitchen ambience", "step stool creak"],
           "music": "Warm kitchen theme, ukulele",
-          "animation_prompt": "Medium two-shot at a sunny kitchen counter. @anika leans on the counter and gestures toward a basket of red apples. @riya stands on a small step stool beside her, eager. Anika says 'We need five apples. Please count them!' Gentle dolly-in."
+          "animation_prompt": "Medium two-shot at a sunny kitchen counter. @emma leans on the counter and gestures toward a basket of red apples. @sophie stands on a small step stool beside her, eager. Emma says 'We need five apples. Please count them!' Gentle dolly-in."
         },
         {
           "shot_id": "003-03", "start": 6.5, "end": 9.5, "shot_type": "close-up",
-          "camera": "Close-up on Riya and her pointing finger, with the basket in soft focus",
-          "characters": ["riya", "anika"],
-          "action": "Riya touches each apple in turn and counts aloud; a numeral pops over each apple as she touches it. After five, she raises her arms in triumph; Anika (off-screen) praises her.",
-          "expressions": {"riya": "focused, then proud grin", "anika": "off-screen, proud"},
+          "camera": "Close-up on Sophie and her pointing finger, with the basket in soft focus",
+          "characters": ["sophie", "emma"],
+          "action": "Sophie touches each apple in turn and counts aloud; a numeral pops over each apple as she touches it. After five, she raises her arms in triumph; Emma (off-screen) praises her.",
+          "expressions": {"sophie": "focused, then proud grin", "emma": "off-screen, proud"},
           "dialogue": [
-            {"character": "riya", "line": "One, two, three, four, five!", "delivery": "clear, rhythmic counting"},
-            {"character": "anika", "line": "Perfect!", "delivery": "off-screen, warm"}
+            {"character": "sophie", "line": "One, two, three, four, five!", "delivery": "clear, rhythmic counting"},
+            {"character": "emma", "line": "Perfect!", "delivery": "off-screen, warm"}
           ],
           "sfx": ["pop 1", "pop 2", "pop 3", "pop 4", "pop 5", "tiny cheer sparkle"],
           "music": "Counting pops, glockenspiel",
-          "on_screen_text": ["1", "2", "3", "4", "5 (numerals pop over each apple as Riya touches it)"],
-          "animation_prompt": "Close-up of @riya touching each of five red apples in a wicker basket with her index finger and counting 'One, two, three, four, five!', a large rounded numeral popping above each apple as she touches it. After five she raises both arms in triumph. @anika, off-screen, says 'Perfect!'. Sunny kitchen, soft focus."
+          "on_screen_text": ["1", "2", "3", "4", "5 (numerals pop over each apple as Sophie touches it)"],
+          "animation_prompt": "Close-up of @sophie touching each of five red apples in a wicker basket with her index finger and counting 'One, two, three, four, five!', a large rounded numeral popping above each apple as she touches it. After five she raises both arms in triumph. @emma, off-screen, says 'Perfect!'. Sunny kitchen, soft focus."
         },
         {
           "shot_id": "003-04", "start": 9.5, "end": 11.5, "shot_type": "wide",
           "camera": "Wide shot of the kitchen, static",
-          "characters": ["anika", "riya"],
-          "action": "Anika and Riya walk out of the kitchen toward the pantry, leaving the apple basket alone on the counter. Anika calls back over her shoulder.",
-          "expressions": {"anika": "relaxed, friendly", "riya": "skipping with pride"},
-          "dialogue": [{"character": "anika", "line": "Back in a minute!", "delivery": "casual"}],
+          "characters": ["emma", "sophie"],
+          "action": "Emma and Sophie walk out of the kitchen toward the pantry, leaving the apple basket alone on the counter. Emma calls back over her shoulder.",
+          "expressions": {"emma": "relaxed, friendly", "sophie": "skipping with pride"},
+          "dialogue": [{"character": "emma", "line": "Back in a minute!", "delivery": "casual"}],
           "sfx": ["footsteps leaving", "door creak"],
           "music": "Warm kitchen theme fading to quiet",
-          "animation_prompt": "Wide shot of a sunny kitchen. @anika and @riya walk out of frame toward a pantry door, leaving a wicker basket of five apples alone on the counter. Anika calls 'Back in a minute!' over her shoulder. Static camera."
+          "animation_prompt": "Wide shot of a sunny kitchen. @emma and @sophie walk out of frame toward a pantry door, leaving a wicker basket of five apples alone on the counter. Emma calls 'Back in a minute!' over her shoulder. Static camera."
         }
       ]
     },
     {
       "scene_no": 3, "beat": "incident", "start": 11.5, "end": 30.5, "location": "kitchen", "transition_out": "cut",
-      "description": "Pepper's silent heist, Kabir counts four, the children search, Momo helps in his own way, and Pepper sits very still.",
+      "description": "Daisy's silent heist, Leo counts four, the children search, Charlie helps in his own way, and Daisy sits very still.",
       "shots": [
         {
           "shot_id": "003-05", "start": 11.5, "end": 14.5, "shot_type": "close-up tracking",
           "camera": "Close-up on the counter, tracking with the rolling apple, then a tilt down to the floor",
-          "characters": ["pepper"],
-          "action": "Pepper silently hops onto the counter and taps one apple with her white-socked paw. It rolls to the counter edge, drops and lands plop in a small yellow bowl on the floor, which wobbles. Pepper hops down, sits by the basket and starts washing a paw as if nothing happened.",
-          "expressions": {"pepper": "innocent, sly, a quick half-smile"},
+          "characters": ["daisy"],
+          "action": "Daisy silently hops onto the counter and taps one apple with her white-socked paw. It rolls to the counter edge, drops and lands plop in a small yellow bowl on the floor, which wobbles. Daisy hops down, sits by the basket and starts washing a paw as if nothing happened.",
+          "expressions": {"daisy": "innocent, sly, a quick half-smile"},
           "dialogue": [],
           "sfx": ["soft cat hop", "paw tap", "apple roll", "plop", "bowl wobble"],
           "music": "Sneaky tip-toe pizzicato",
-          "animation_prompt": "Close-up on a sunny kitchen counter. @pepper silently hops up and taps a red apple in a wicker basket with her white-socked paw. The apple rolls off the counter edge and drops, plop, into a small yellow bowl on the floor, which wobbles. @pepper hops down, sits beside the basket and calmly washes her paw. Tracking shot following the apple, then a tilt down."
+          "animation_prompt": "Close-up on a sunny kitchen counter. @daisy silently hops up and taps a red apple in a wicker basket with her white-socked paw. The apple rolls off the counter edge and drops, plop, into a small yellow bowl on the floor, which wobbles. @daisy hops down, sits beside the basket and calmly washes her paw. Tracking shot following the apple, then a tilt down."
         },
         {
           "shot_id": "003-06", "start": 14.5, "end": 18.0, "shot_type": "medium",
-          "camera": "Medium shot over Kabir's shoulder toward the basket",
-          "characters": ["kabir", "riya"],
-          "action": "Kabir runs in, drags the stool to the basket and counts on his fingers, touching each apple. Riya returns carrying a big mixing bowl and stops behind him. Kabir holds up four fingers.",
-          "expressions": {"kabir": "confident counting turning to puzzled", "riya": "puzzled"},
+          "camera": "Medium shot over Leo's shoulder toward the basket",
+          "characters": ["leo", "sophie"],
+          "action": "Leo runs in, drags the stool to the basket and counts on his fingers, touching each apple. Sophie returns carrying a big mixing bowl and stops behind him. Leo holds up four fingers.",
+          "expressions": {"leo": "confident counting turning to puzzled", "sophie": "puzzled"},
           "dialogue": [
-            {"character": "kabir", "line": "One, two, three, four!", "delivery": "bouncy"},
-            {"character": "kabir", "line": "Only four apples!", "delivery": "puzzled, loud"}
+            {"character": "leo", "line": "One, two, three, four!", "delivery": "bouncy"},
+            {"character": "leo", "line": "Only four apples!", "delivery": "puzzled, loud"}
           ],
           "sfx": ["stool scrape", "bowl clunk on the counter"],
           "music": "Light 'detective' pizzicato walk",
-          "animation_prompt": "Medium shot over @kabir's shoulder toward the apple basket. Kabir stands on a stool, touches four apples in turn counting 'One, two, three, four!' then holds up four fingers and says 'Only four apples!' with a puzzled face. @riya comes in behind him carrying a big mixing bowl. Sunny kitchen."
+          "animation_prompt": "Medium shot over @leo's shoulder toward the apple basket. Leo stands on a stool, touches four apples in turn counting 'One, two, three, four!' then holds up four fingers and says 'Only four apples!' with a puzzled face. @sophie comes in behind him carrying a big mixing bowl. Sunny kitchen."
         },
         {
           "shot_id": "003-07", "start": 18.0, "end": 21.0, "shot_type": "medium close-up",
-          "camera": "Medium close-up on Riya, push-in to her eyes",
-          "characters": ["riya"],
-          "action": "Riya puts down the bowl and counts again under her breath, touching each apple. Her finger stops at four. She gasps and turns to Kabir.",
-          "expressions": {"riya": "confident, shock, determined"},
-          "dialogue": [{"character": "riya", "line": "Four? Where did the fifth apple go?", "delivery": "astonished"}],
+          "camera": "Medium close-up on Sophie, push-in to her eyes",
+          "characters": ["sophie"],
+          "action": "Sophie puts down the bowl and counts again under her breath, touching each apple. Her finger stops at four. She gasps and turns to Leo.",
+          "expressions": {"sophie": "confident, shock, determined"},
+          "dialogue": [{"character": "sophie", "line": "Four? Where did the fifth apple go?", "delivery": "astonished"}],
           "sfx": ["gasp", "tiny question-mark sting"],
           "music": "Light 'detective' pizzicato walk",
           "on_screen_text": ["4 (numeral popping over the last apple, then a question mark)"],
-          "animation_prompt": "Medium close-up of @riya at the counter touching apples in a wicker basket, counting silently, her finger stopping at four. She gasps and says 'Four? Where did the fifth apple go?' with wide eyes. Sunny kitchen, slow push-in."
+          "animation_prompt": "Medium close-up of @sophie at the counter touching apples in a wicker basket, counting silently, her finger stopping at four. She gasps and says 'Four? Where did the fifth apple go?' with wide eyes. Sunny kitchen, slow push-in."
         },
         {
           "shot_id": "003-08", "start": 21.0, "end": 24.5, "shot_type": "split montage",
-          "camera": "Quick cut between low shots: Kabir under the table, Riya at the cupboard",
-          "characters": ["kabir", "riya"],
-          "action": "Kabir crawls under the table and peers around the chair legs. Riya opens a low cupboard; pots and pans clatter out. Both shake their heads at the camera.",
-          "expressions": {"kabir": "detective squint", "riya": "searching, determined"},
+          "camera": "Quick cut between low shots: Leo under the table, Sophie at the cupboard",
+          "characters": ["leo", "sophie"],
+          "action": "Leo crawls under the table and peers around the chair legs. Sophie opens a low cupboard; pots and pans clatter out. Both shake their heads at the camera.",
+          "expressions": {"leo": "detective squint", "sophie": "searching, determined"},
           "dialogue": [
-            {"character": "kabir", "line": "Not here!", "delivery": "muffled, under the table"},
-            {"character": "riya", "line": "Not here!", "delivery": "echoing from the cupboard"}
+            {"character": "leo", "line": "Not here!", "delivery": "muffled, under the table"},
+            {"character": "sophie", "line": "Not here!", "delivery": "echoing from the cupboard"}
           ],
           "sfx": ["pots clatter", "chair squeak", "comedic whistle"],
           "music": "Light 'detective' pizzicato walk",
-          "animation_prompt": "Two quick low shots in a sunny kitchen. First: @kabir crawls under the breakfast table, peering around the chair legs and saying 'Not here!'. Second: @riya opens a low cupboard, pots and pans clatter out, and she says 'Not here!'. Playful quick cuts."
+          "animation_prompt": "Two quick low shots in a sunny kitchen. First: @leo crawls under the breakfast table, peering around the chair legs and saying 'Not here!'. Second: @sophie opens a low cupboard, pots and pans clatter out, and she says 'Not here!'. Playful quick cuts."
         },
         {
           "shot_id": "003-09", "start": 24.5, "end": 27.5, "shot_type": "medium",
-          "camera": "Medium shot, tracking Momo as he trots in, then a push to the toy",
-          "characters": ["momo", "riya"],
-          "action": "Momo trots in proudly carrying a squeaky toy duck in his mouth and drops it at Riya's feet with a squeak and a big wag.",
-          "expressions": {"momo": "proud, expecting praise", "riya": "amused patience"},
-          "dialogue": [{"character": "riya", "line": "That's not an apple, Momo!", "delivery": "laughing"}],
+          "camera": "Medium shot, tracking Charlie as he trots in, then a push to the toy",
+          "characters": ["charlie", "sophie"],
+          "action": "Charlie trots in proudly carrying a squeaky toy duck in his mouth and drops it at Sophie's feet with a squeak and a big wag.",
+          "expressions": {"charlie": "proud, expecting praise", "sophie": "amused patience"},
+          "dialogue": [{"character": "sophie", "line": "That's not an apple, Charlie!", "delivery": "laughing"}],
           "sfx": ["paws trotting", "squeaky toy squeak", "tail thumps"],
           "music": "Light 'detective' pizzicato walk",
-          "animation_prompt": "Medium shot. @momo trots into a sunny kitchen proudly carrying a squeaky yellow toy duck in his mouth and drops it at @riya's feet, tail wagging. Riya laughs and says 'That's not an apple, Momo!'. Tracking shot."
+          "animation_prompt": "Medium shot. @charlie trots into a sunny kitchen proudly carrying a squeaky yellow toy duck in his mouth and drops it at @sophie's feet, tail wagging. Sophie laughs and says 'That's not an apple, Charlie!'. Tracking shot."
         },
         {
           "shot_id": "003-10", "start": 27.5, "end": 30.5, "shot_type": "close-up",
-          "camera": "Slow push-in on Pepper beside the basket, Kabir's face enters soft in the foreground",
-          "characters": ["pepper", "kabir"],
-          "action": "Pepper sits perfectly still beside the basket, tail curled around her paws. Kabir's face leans into frame, squinting at her. Pepper gives one slow blink.",
-          "expressions": {"pepper": "perfectly innocent slow blink", "kabir": "suspicious squint"},
-          "dialogue": [{"character": "kabir", "line": "Pepper, did you see it?", "delivery": "whispered detective voice"}],
+          "camera": "Slow push-in on Daisy beside the basket, Leo's face enters soft in the foreground",
+          "characters": ["daisy", "leo"],
+          "action": "Daisy sits perfectly still beside the basket, tail curled around her paws. Leo's face leans into frame, squinting at her. Daisy gives one slow blink.",
+          "expressions": {"daisy": "perfectly innocent slow blink", "leo": "suspicious squint"},
+          "dialogue": [{"character": "leo", "line": "Daisy, did you see it?", "delivery": "whispered detective voice"}],
           "sfx": ["soft purr", "tiny mew"],
           "music": "Light 'detective' pizzicato walk",
-          "animation_prompt": "Close-up of @pepper sitting perfectly still beside a wicker apple basket with her tail curled around her white-socked paws. @kabir's face leans into the foreground in soft focus, squinting suspiciously, whispering 'Pepper, did you see it?'. Pepper gives one slow innocent blink. Slow push-in."
+          "animation_prompt": "Close-up of @daisy sitting perfectly still beside a wicker apple basket with her tail curled around her white-socked paws. @leo's face leans into the foreground in soft focus, squinting suspiciously, whispering 'Daisy, did you see it?'. Daisy gives one slow innocent blink. Slow push-in."
         }
       ]
     },
     {
       "scene_no": 4, "beat": "resolution", "start": 30.5, "end": 38.0, "location": "kitchen", "transition_out": "cut",
-      "description": "Avi finds the fifth apple at floor level and the three children count again.",
+      "description": "Max finds the fifth apple at floor level and the three children count again.",
       "shots": [
         {
           "shot_id": "003-11", "start": 30.5, "end": 34.0, "shot_type": "floor-level medium",
-          "camera": "Floor-level shot at toddler height, tracking Avi as he waddles into frame",
-          "characters": ["avi", "riya", "kabir"],
-          "action": "Avi waddles into frame carrying his small yellow bowl with a shiny red apple inside. He lifts it up proudly with both hands. Riya and Kabir spin around.",
-          "expressions": {"avi": "delighted, proud", "riya": "wide-eyed relief", "kabir": "wide-eyed amazement"},
+          "camera": "Floor-level shot at toddler height, tracking Max as he waddles into frame",
+          "characters": ["max", "sophie", "leo"],
+          "action": "Max waddles into frame carrying his small yellow bowl with a shiny red apple inside. He lifts it up proudly with both hands. Sophie and Leo spin around.",
+          "expressions": {"max": "delighted, proud", "sophie": "wide-eyed relief", "leo": "wide-eyed amazement"},
           "dialogue": [
-            {"character": "avi", "line": "Apple!", "delivery": "toddler triumph"},
-            {"character": "riya", "line": "Found it!", "delivery": "delighted"}
+            {"character": "max", "line": "Apple!", "delivery": "toddler triumph"},
+            {"character": "sophie", "line": "Found it!", "delivery": "delighted"}
           ],
           "sfx": ["toddler waddle", "bowl lifting", "discovery fanfare"],
           "music": "Bright major discovery fanfare",
-          "animation_prompt": "Floor-level tracking shot at toddler height. @avi waddles into a sunny kitchen holding a small yellow bowl with a shiny red apple inside, lifting it proudly with both hands and saying 'Apple!'. @riya and @kabir spin around with wide eyes; Riya says 'Found it!'."
+          "animation_prompt": "Floor-level tracking shot at toddler height. @max waddles into a sunny kitchen holding a small yellow bowl with a shiny red apple inside, lifting it proudly with both hands and saying 'Apple!'. @sophie and @leo spin around with wide eyes; Sophie says 'Found it!'."
         },
         {
           "shot_id": "003-12", "start": 34.0, "end": 38.0, "shot_type": "top-down close-up",
           "camera": "Top-down on the basket, static with a slight pull-out as hands enter",
-          "characters": ["riya", "kabir", "avi"],
-          "action": "Riya places the apple back in the basket. Three pairs of hands, Riya's, Kabir's and Avi's small chubby hand, touch the apples in turn as they count aloud together. Numerals pop over each apple. Avi shouts the last number alone.",
-          "expressions": {"riya": "proud leading", "kabir": "excited", "avi": "excited toddler joy"},
+          "characters": ["sophie", "leo", "max"],
+          "action": "Sophie places the apple back in the basket. Three pairs of hands, Sophie's, Leo's and Max's small chubby hand, touch the apples in turn as they count aloud together. Numerals pop over each apple. Max shouts the last number alone.",
+          "expressions": {"sophie": "proud leading", "leo": "excited", "max": "excited toddler joy"},
           "dialogue": [
-            {"character": "riya", "line": "One, two, three, four, five!", "delivery": "all three counting together, rhythmic"},
-            {"character": "avi", "line": "Five!", "delivery": "proud toddler shout"}
+            {"character": "sophie", "line": "One, two, three, four, five!", "delivery": "all three counting together, rhythmic"},
+            {"character": "max", "line": "Five!", "delivery": "proud toddler shout"}
           ],
           "sfx": ["pop 1", "pop 2", "pop 3", "pop 4", "pop 5", "cheer sparkle"],
           "music": "Counting pops return, happy and fuller",
           "on_screen_text": ["1", "2", "3", "4", "5 (numerals pop over each apple)"],
-          "animation_prompt": "Top-down close-up of a wicker basket of five red apples. @riya's, @kabir's and @avi's hands touch the apples one by one as the three children count 'One, two, three, four, five!' together, a large rounded numeral popping over each apple. On five, @avi's small chubby hand lands on the last apple and he shouts 'Five!'. Slight pull-out."
+          "animation_prompt": "Top-down close-up of a wicker basket of five red apples. @sophie's, @leo's and @max's hands touch the apples one by one as the three children count 'One, two, three, four, five!' together, a large rounded numeral popping over each apple. On five, @max's small chubby hand lands on the last apple and he shouts 'Five!'. Slight pull-out."
         }
       ]
     },
     {
       "scene_no": 5, "beat": "payoff", "start": 38.0, "end": 44.0, "location": "kitchen", "transition_out": "end",
-      "description": "Fruit salad prep and Pepper's secret.",
+      "description": "Fruit salad prep and Daisy's secret.",
       "shots": [
         {
           "shot_id": "003-13", "start": 38.0, "end": 41.5, "shot_type": "wide",
           "camera": "Wide shot of the counter, slight dolly-in",
-          "characters": ["anika", "riya", "kabir", "avi"],
-          "action": "Anika returns with a cutting board and starts slicing apples on the high counter. Riya washes apples at the sink standing on the step stool, while Kabir stirs a big bowl at the breakfast table with an oversized spoon and Avi sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board.",
-          "expressions": {"anika": "proud, warm", "riya": "proud helper", "kabir": "determined stirring", "avi": "clapping delight"},
-          "dialogue": [{"character": "anika", "line": "Five apples! Great counting, everyone!", "delivery": "warm and proud"}],
+          "characters": ["emma", "sophie", "leo", "max"],
+          "action": "Emma returns with a cutting board and starts slicing apples on the high counter. Sophie washes apples at the sink standing on the step stool, while Leo stirs a big bowl at the breakfast table with an oversized spoon and Max sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board.",
+          "expressions": {"emma": "proud, warm", "sophie": "proud helper", "leo": "determined stirring", "max": "clapping delight"},
+          "dialogue": [{"character": "emma", "line": "Five apples! Great counting, everyone!", "delivery": "warm and proud"}],
           "sfx": ["chop-chop on the board", "water splash", "spoon clinks", "clapping"],
           "music": "Counting pops return, happy and fuller",
-          "animation_prompt": "Wide shot of a sunny kitchen counter. @anika returns with a cutting board and slices apples on the high counter. @riya washes apples at the sink standing on a step stool, while @kabir stirs a big bowl at the breakfast table with an oversized spoon and @avi sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board. Anika says 'Five apples! Great counting, everyone!'. Slight dolly-in."
+          "animation_prompt": "Wide shot of a sunny kitchen counter. @emma returns with a cutting board and slices apples on the high counter. @sophie washes apples at the sink standing on a step stool, while @leo stirs a big bowl at the breakfast table with an oversized spoon and @max sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board. Emma says 'Five apples! Great counting, everyone!'. Slight dolly-in."
         },
         {
           "shot_id": "003-14", "start": 41.5, "end": 44.0, "shot_type": "close-up",
-          "camera": "Close-up on Pepper, static, held",
-          "characters": ["pepper", "momo"],
-          "action": "Pepper sits beside the basket with her tail curled; the happy kitchen blurs behind her. She slow-blinks at the camera with a tiny smug smile and her tail tip flicks. Momo's tail wags past in the background.",
-          "expressions": {"pepper": "smug, slow blink", "momo": "happy tail wag (background)"},
+          "camera": "Close-up on Daisy, static, held",
+          "characters": ["daisy", "charlie"],
+          "action": "Daisy sits beside the basket with her tail curled; the happy kitchen blurs behind her. She slow-blinks at the camera with a tiny smug smile and her tail tip flicks. Charlie's tail wags past in the background.",
+          "expressions": {"daisy": "smug, slow blink", "charlie": "happy tail wag (background)"},
           "dialogue": [],
           "sfx": ["soft comedic sting", "tiny mew", "kitchen ambience"],
-          "music": "Soft comedic sting on Pepper's slow blink",
-          "animation_prompt": "Close-up on @pepper sitting beside a wicker basket of apples in a sunny kitchen, the happy family blurred behind her. She gives a slow smug blink at the camera, a tiny smile, and her tail tip flicks. @momo's wagging tail passes in the background. Static held shot."
+          "music": "Soft comedic sting on Daisy's slow blink",
+          "animation_prompt": "Close-up on @daisy sitting beside a wicker basket of apples in a sunny kitchen, the happy family blurred behind her. She gives a slow smug blink at the camera, a tiny smile, and her tail tip flicks. @charlie's wagging tail passes in the background. Static held shot."
         }
       ]
     }

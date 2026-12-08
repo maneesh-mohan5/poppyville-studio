@@ -24,14 +24,14 @@ picture, random costume or hairstyle changes.
 
 | Colour | Hex | Use |
 |---|---|---|
-| Poppy coral | `#E8503A` | Anika, front door, brand accent |
-| Sunshine yellow | `#FFC83D` | Avi, warm highlights |
+| Poppy coral | `#E8503A` | Emma, front door, brand accent |
+| Sunshine yellow | `#FFC83D` | Max, warm highlights |
 | Leaf green | `#5DB85C` | Garden, gate, growth |
-| Sky blue | `#5BB8E8` | Kabir, kitchen handles, skies |
-| Lavender | `#A98BE0` | Riya, her room |
+| Sky blue | `#5BB8E8` | Leo, kitchen handles, skies |
+| Lavender | `#A98BE0` | Sophie, her room |
 | Cream | `#FFF4E0` | House walls, soft backgrounds |
-| Deep teal | `#1F7A7A` | Kiran, sofa |
-| Warm brown | `#8A5A3C` | Wood, soil, Momo's shading |
+| Deep teal | `#1F7A7A` | Oliver, sofa |
+| Warm brown | `#8A5A3C` | Wood, soil, Charlie's shading |
 
 **Colour coding:** each family member owns one signature colour, so a toddler can recognise them by silhouette and colour
 alone (see character bible). Keep backgrounds slightly less saturated than characters so characters pop.
@@ -69,8 +69,8 @@ alone (see character bible). Keep backgrounds slightly less saturated than chara
 - **Frame rate:** 24 fps target (accept the provider's native rate if it is 24 or 30, and keep the whole episode at one
   rate).
 - **Movement must be alive:** characters walk, run, gesture and look around; eyes move; no "talking statue" shots.
-- **Body language by character** is in the character bible (Kiran relaxed, Anika fluid, Riya purposeful, Kabir bouncy,
-  Avi waddling, Momo bounding, Pepper stealthy).
+- **Body language by character** is in the character bible (Oliver relaxed, Emma fluid, Sophie purposeful, Leo bouncy,
+  Max waddling, Charlie bounding, Daisy stealthy).
 - **Lip-sync:** dialogue must match the mouth. If the chosen technology cannot lip-sync a shot well, restructure the shot
   (over-the-shoulder, a reaction cut, or a character looking away) instead of shipping poor sync.
 
@@ -102,7 +102,7 @@ least 14 of 18.
 | # | Check |
 |---|---|
 | 1 | Face and eyes match the reference (shape, colour, features) |
-| 2 | Hair and key identifier correct (Kiran's beard, Riya's pigtails, Kabir's cowlick, Avi's curl, Momo's collar, Pepper's socks) |
+| 2 | Hair and key identifier correct (Oliver's beard, Sophie's pigtails, Leo's cowlick, Max's curl, Charlie's collar, Daisy's socks) |
 | 3 | Outfit correct for this episode |
 | 4 | Body proportions and relative heights correct |
 | 5 | Hands and fingers clean, no extra limbs |

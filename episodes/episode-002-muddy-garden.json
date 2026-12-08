@@ -1,21 +1,21 @@
 {
   "episode_id": "PV-002",
   "number": 2,
-  "title": "Momo and the Muddy Garden",
+  "title": "Charlie and the Muddy Garden",
   "slug": "muddy-garden",
   "category": "educational",
   "age_group": "2-8",
   "duration_seconds": 42,
   "aspect_ratio": "9:16",
-  "story_objective": "Entertain with garden slapstick while teaching that plants need soil, water and sunshine, and that the right amount of water matters. Riya takes the lead; Kabir learns to say 'oops, sorry'.",
-  "summary": "Kiran and Riya plant tomato seedlings and explain what plants need. Kabir enthusiastically gives them far too much water. Momo splashes through the mud and sprays Kiran. Riya spots the soggy seedlings and explains the right amount of water. The family rescues the plants, protects them with a little stick fence, and gives Momo a bubbly bath.",
-  "characters": ["kiran", "riya", "kabir", "momo", "anika", "avi"],
+  "story_objective": "Entertain with garden slapstick while teaching that plants need soil, water and sunshine, and that the right amount of water matters. Sophie takes the lead; Leo learns to say 'oops, sorry'.",
+  "summary": "Oliver and Sophie plant tomato seedlings and explain what plants need. Leo enthusiastically gives them far too much water. Charlie splashes through the mud and sprays Oliver. Sophie spots the soggy seedlings and explains the right amount of water. The family rescues the plants, protects them with a little stick fence, and gives Charlie a bubbly bath.",
+  "characters": ["oliver", "sophie", "leo", "charlie", "emma", "max"],
   "location": "garden",
-  "main_conflict": "Kabir's over-watering turns the seedling bed to mud, and Momo's zoomies make it worse.",
+  "main_conflict": "Leo's over-watering turns the seedling bed to mud, and Charlie's zoomies make it worse.",
   "jokes": [
-    "Kabir wobbles under a watering can that is nearly too big for him",
-    "Momo's slow-motion muddy dash ends in a mud splat on Dad",
-    "Momo shakes suds over the whole family at bath time"
+    "Leo wobbles under a watering can that is nearly too big for him",
+    "Charlie's slow-motion muddy dash ends in a mud splat on Dad",
+    "Charlie shakes suds over the whole family at bath time"
   ],
   "ending_type": "just_right_echo_and_splash",
   "educational_topic": "plants need soil water sunlight",
@@ -25,206 +25,206 @@
     "A muddy dog is washed with warm water and dog shampoo, with an adult helping."
   ],
   "takeaway": "Plants need soil, water and sunshine, and just the right amount of water. Saying 'oops, sorry' and helping fix a mistake is the grown-up thing to do.",
-  "opening_hook": "Kabir waddles across the sunny garden with a yellow watering can nearly as big as his chest, sloshing as he goes: 'I'm helping!'",
+  "opening_hook": "Leo waddles across the sunny garden with a yellow watering can nearly as big as his chest, sloshing as he goes: 'I'm helping!'",
   "safety_notes": [
-    "Only Kiran handles the trowel; the children use their hands, a child-size watering can and a small plastic spade.",
-    "The dog bath uses a shallow tub, warm water and dog shampoo, with Anika supervising; Avi sits on a blanket within her arm's reach, holding a rubber duck, and is never near the water alone.",
+    "Only Oliver handles the trowel; the children use their hands, a child-size watering can and a small plastic spade.",
+    "The dog bath uses a shallow tub, warm water and dog shampoo, with Emma supervising; Max sits on a blanket within her arm's reach, holding a rubber duck, and is never near the water alone.",
     "No hose is pointed at anyone's face; no deep water or pond appears.",
     "Mud is washed off afterwards (hygiene)."
   ],
   "music": {
-    "overall": "Sunny acoustic guitar and marimba with soft garden bird chirps, about 105 BPM. A rising comedic string slide as Kabir pours, bouncy hand-percussion for Momo's dash, a warm resolve for the fix, and a playful splashy button at the end.",
+    "overall": "Sunny acoustic guitar and marimba with soft garden bird chirps, about 105 BPM. A rising comedic string slide as Leo pours, bouncy hand-percussion for Charlie's dash, a warm resolve for the fix, and a playful splashy button at the end.",
     "cues": [
-      {"at": 0.0, "cue": "Sunny acoustic guitar and marimba, wobbly rhythm for Kabir's walk"},
-      {"at": 3.0, "cue": "Calm, curious garden theme under Kiran's explanation"},
+      {"at": 0.0, "cue": "Sunny acoustic guitar and marimba, wobbly rhythm for Leo's walk"},
+      {"at": 3.0, "cue": "Calm, curious garden theme under Oliver's explanation"},
       {"at": 11.5, "cue": "Rising comedic string slide as the water floods the bed"},
-      {"at": 15.0, "cue": "Bouncy hand-percussion zoomies for Momo"},
-      {"at": 24.0, "cue": "Gentle thoughtful marimba as Riya explains"},
+      {"at": 15.0, "cue": "Bouncy hand-percussion zoomies for Charlie"},
+      {"at": 24.0, "cue": "Gentle thoughtful marimba as Sophie explains"},
       {"at": 30.0, "cue": "Warm major-key teamwork cue"},
       {"at": 37.5, "cue": "Splashy playful button ending"}
     ]
   },
-  "ending": "Momo shakes sudsy water over everyone; the family laughs, then the camera finds the safe little seedlings in the sunshine while Kiran and Riya say 'Just right!'.",
+  "ending": "Charlie shakes sudsy water over everyone; the family laughs, then the camera finds the safe little seedlings in the sunshine while Oliver and Sophie say 'Just right!'.",
   "scenes": [
     {
       "scene_no": 1, "beat": "hook", "start": 0.0, "end": 3.0, "location": "garden", "transition_out": "cut",
-      "description": "Kabir waddles toward the raised beds with an oversized watering can.",
+      "description": "Leo waddles toward the raised beds with an oversized watering can.",
       "shots": [
         {
           "shot_id": "002-01", "start": 0.0, "end": 3.0, "shot_type": "low wide tracking",
-          "camera": "Low tracking shot at Kabir's eye level, moving alongside him across the lawn",
-          "characters": ["kabir"],
-          "action": "Kabir marches across the sunny garden holding a yellow watering can that is nearly as big as his chest, water sloshing from the spout with each wobbly step.",
-          "expressions": {"kabir": "determined proud scrunch, tongue out in concentration"},
-          "dialogue": [{"character": "kabir", "line": "I'm helping!", "delivery": "proud, breathless"}],
+          "camera": "Low tracking shot at Leo's eye level, moving alongside him across the lawn",
+          "characters": ["leo"],
+          "action": "Leo marches across the sunny garden holding a yellow watering can that is nearly as big as his chest, water sloshing from the spout with each wobbly step.",
+          "expressions": {"leo": "determined proud scrunch, tongue out in concentration"},
+          "dialogue": [{"character": "leo", "line": "I'm helping!", "delivery": "proud, breathless"}],
           "sfx": ["water slosh", "tiny footsteps on grass", "birds"],
           "music": "Sunny acoustic guitar and marimba, wobbly rhythm",
-          "animation_prompt": "Low tracking shot at a child's eye level in a sunny backyard vegetable garden with raised wooden beds. @kabir marches determinedly with a yellow watering can nearly as big as his chest, water sloshing from the spout with each wobbly step, saying 'I'm helping!'. Bright morning light, green plants in the background."
+          "animation_prompt": "Low tracking shot at a child's eye level in a sunny backyard vegetable garden with raised wooden beds. @leo marches determinedly with a yellow watering can nearly as big as his chest, water sloshing from the spout with each wobbly step, saying 'I'm helping!'. Bright morning light, green plants in the background."
         }
       ]
     },
     {
       "scene_no": 2, "beat": "situation", "start": 3.0, "end": 11.5, "location": "garden", "transition_out": "cut",
-      "description": "Kiran and Riya plant seedlings and explain what plants need; Kiran asks Kabir to water gently.",
+      "description": "Oliver and Sophie plant seedlings and explain what plants need; Oliver asks Leo to water gently.",
       "shots": [
         {
           "shot_id": "002-02", "start": 3.0, "end": 6.0, "shot_type": "medium two-shot",
           "camera": "Medium two-shot at the raised bed, gentle push-in",
-          "characters": ["kiran", "riya"],
-          "action": "Kiran and Riya kneel at a raised bed. Kiran holds up a tiny tomato seedling in a small pot and counts three fingers on his other hand.",
-          "expressions": {"kiran": "warm, teacherly smile", "riya": "attentive, curious"},
-          "dialogue": [{"character": "kiran", "line": "Plants need soil, water and sunshine.", "delivery": "calm, clear, friendly"}],
+          "characters": ["oliver", "sophie"],
+          "action": "Oliver and Sophie kneel at a raised bed. Oliver holds up a tiny tomato seedling in a small pot and counts three fingers on his other hand.",
+          "expressions": {"oliver": "warm, teacherly smile", "sophie": "attentive, curious"},
+          "dialogue": [{"character": "oliver", "line": "Plants need soil, water and sunshine.", "delivery": "calm, clear, friendly"}],
           "sfx": ["soft birds", "pot rustle"],
           "music": "Calm, curious garden theme",
-          "animation_prompt": "Medium two-shot beside a raised wooden garden bed. @kiran, wearing a mustard gardening apron over his teal henley, kneels and holds up a tiny tomato seedling in a small pot, counting three fingers on his other hand. @riya kneels beside him, listening closely. Kiran says 'Plants need soil, water and sunshine.' Sunny garden, gentle push-in."
+          "animation_prompt": "Medium two-shot beside a raised wooden garden bed. @oliver, wearing a mustard gardening apron over his teal henley, kneels and holds up a tiny tomato seedling in a small pot, counting three fingers on his other hand. @sophie kneels beside him, listening closely. Oliver says 'Plants need soil, water and sunshine.' Sunny garden, gentle push-in."
         },
         {
           "shot_id": "002-03", "start": 6.0, "end": 8.5, "shot_type": "insert close-ups",
-          "camera": "Quick cut-in inserts: hands in soil, a water droplet, sun flare; ends on Riya's face",
-          "characters": ["riya"],
-          "action": "Three quick inserts: Riya's small hands pressing a seedling into brown soil; a drop of water falling from a can; sunshine glinting through leaves. The last frame is Riya repeating the three words with three fingers up.",
-          "expressions": {"riya": "proud, confident smile"},
-          "dialogue": [{"character": "riya", "line": "Soil, water, sunshine!", "delivery": "singsong, confident"}],
+          "camera": "Quick cut-in inserts: hands in soil, a water droplet, sun flare; ends on Sophie's face",
+          "characters": ["sophie"],
+          "action": "Three quick inserts: Sophie's small hands pressing a seedling into brown soil; a drop of water falling from a can; sunshine glinting through leaves. The last frame is Sophie repeating the three words with three fingers up.",
+          "expressions": {"sophie": "proud, confident smile"},
+          "dialogue": [{"character": "sophie", "line": "Soil, water, sunshine!", "delivery": "singsong, confident"}],
           "sfx": ["soft soil pat", "water drop plink", "sparkle tick"],
           "music": "Calm, curious garden theme",
-          "animation_prompt": "Three quick close-up inserts in a sunny garden: @riya's small hands pressing a tomato seedling into brown soil; a single water droplet falling and splashing; sunshine glinting through green leaves. The last frame shows @riya's smiling face as she holds up three fingers and says 'Soil, water, sunshine!'."
+          "animation_prompt": "Three quick close-up inserts in a sunny garden: @sophie's small hands pressing a tomato seedling into brown soil; a single water droplet falling and splashing; sunshine glinting through green leaves. The last frame shows @sophie's smiling face as she holds up three fingers and says 'Soil, water, sunshine!'."
         },
         {
           "shot_id": "002-04", "start": 8.5, "end": 11.5, "shot_type": "medium",
-          "camera": "Medium shot, static, then follow Kiran as he turns away",
-          "characters": ["kiran", "kabir"],
-          "action": "Kiran stands, points toward the toolshed and tells Kabir to give the seedlings only a little water. Kabir nods eagerly. Kiran walks to the shed to fetch a trowel.",
-          "expressions": {"kiran": "gentle, trusting", "kabir": "overly eager nodding"},
+          "camera": "Medium shot, static, then follow Oliver as he turns away",
+          "characters": ["oliver", "leo"],
+          "action": "Oliver stands, points toward the toolshed and tells Leo to give the seedlings only a little water. Leo nods eagerly. Oliver walks to the shed to fetch a trowel.",
+          "expressions": {"oliver": "gentle, trusting", "leo": "overly eager nodding"},
           "dialogue": [
-            {"character": "kiran", "line": "Just a little water, Kabir.", "delivery": "kind, patient"},
-            {"character": "kabir", "line": "Okay!", "delivery": "eager"}
+            {"character": "oliver", "line": "Just a little water, Leo.", "delivery": "kind, patient"},
+            {"character": "leo", "line": "Okay!", "delivery": "eager"}
           ],
           "sfx": ["footsteps on grass", "bird chirp"],
           "music": "Calm, curious garden theme",
-          "animation_prompt": "Medium shot in a sunny vegetable garden. @kiran stands and points toward a green toolshed, kindly telling @kabir 'Just a little water, Kabir.' @kabir nods very eagerly with his yellow watering can and says 'Okay!'. Kiran then walks toward the shed. Bright morning light."
+          "animation_prompt": "Medium shot in a sunny vegetable garden. @oliver stands and points toward a green toolshed, kindly telling @leo 'Just a little water, Leo.' @leo nods very eagerly with his yellow watering can and says 'Okay!'. Oliver then walks toward the shed. Bright morning light."
         }
       ]
     },
     {
       "scene_no": 3, "beat": "incident", "start": 11.5, "end": 24.0, "location": "garden", "transition_out": "cut",
-      "description": "Kabir over-waters, Momo gallops through the mud and splashes Dad, and Riya spots the problem.",
+      "description": "Leo over-waters, Charlie gallops through the mud and splashes Dad, and Sophie spots the problem.",
       "shots": [
         {
           "shot_id": "002-05", "start": 11.5, "end": 15.0, "shot_type": "close-up to wide",
           "camera": "Close-up on the watering can spout, pulling back to a wide of the flooding bed",
-          "characters": ["kabir"],
-          "action": "Kabir tips the whole can over the seedling bed. Water pours and pours; brown puddles spread across the soil and the little seedlings lean in the mud.",
-          "expressions": {"kabir": "gleeful, thinks more is better"},
-          "dialogue": [{"character": "kabir", "line": "More! More!", "delivery": "happy, helpful"}],
+          "characters": ["leo"],
+          "action": "Leo tips the whole can over the seedling bed. Water pours and pours; brown puddles spread across the soil and the little seedlings lean in the mud.",
+          "expressions": {"leo": "gleeful, thinks more is better"},
+          "dialogue": [{"character": "leo", "line": "More! More!", "delivery": "happy, helpful"}],
           "sfx": ["glug-glug-glug", "water gushing", "comic string slide up"],
           "music": "Rising comedic string slide",
-          "animation_prompt": "Close-up on the spout of a yellow watering can pouring a heavy stream of water, then pulling back to a wide shot of a raised garden bed where @kabir is happily emptying the whole can. Brown muddy puddles spread across the soil and tiny tomato seedlings droop in the mud. Kabir says 'More! More!'. Sunny garden."
+          "animation_prompt": "Close-up on the spout of a yellow watering can pouring a heavy stream of water, then pulling back to a wide shot of a raised garden bed where @leo is happily emptying the whole can. Brown muddy puddles spread across the soil and tiny tomato seedlings droop in the mud. Leo says 'More! More!'. Sunny garden."
         },
         {
           "shot_id": "002-06", "start": 15.0, "end": 18.0, "shot_type": "wide slow-motion tracking",
-          "camera": "Wide tracking shot, quick cut to a slow-motion beat as Momo leaps",
-          "characters": ["momo"],
-          "action": "Momo, digging near the fence, perks his ears at the splash, then bounds across the garden through the puddles in a joyful slow-motion leap, mud flying from his paws and ears flapping.",
-          "expressions": {"momo": "zoomies grin, tongue flapping"},
+          "camera": "Wide tracking shot, quick cut to a slow-motion beat as Charlie leaps",
+          "characters": ["charlie"],
+          "action": "Charlie, digging near the fence, perks his ears at the splash, then bounds across the garden through the puddles in a joyful slow-motion leap, mud flying from his paws and ears flapping.",
+          "expressions": {"charlie": "zoomies grin, tongue flapping"},
           "dialogue": [],
           "sfx": ["excited woof", "boing-boing-splash", "mud squelches"],
           "music": "Bouncy hand-percussion zoomies",
-          "animation_prompt": "Wide tracking shot in a sunny garden. @momo, who was digging near the wooden fence, perks his ears and bounds joyfully across the garden through brown puddles in a slow-motion leap, mud flying from his paws and his ears flapping, tongue out. Bright light, vegetable beds in the background."
+          "animation_prompt": "Wide tracking shot in a sunny garden. @charlie, who was digging near the wooden fence, perks his ears and bounds joyfully across the garden through brown puddles in a slow-motion leap, mud flying from his paws and his ears flapping, tongue out. Bright light, vegetable beds in the background."
         },
         {
           "shot_id": "002-07", "start": 18.0, "end": 21.0, "shot_type": "medium",
-          "camera": "Medium shot of Kiran returning, then a quick whip to Momo and a freeze on Kiran",
-          "characters": ["kiran", "momo"],
-          "action": "Kiran walks back holding a small trowel. Momo leaps in front of him and shakes: mud spatters across Kiran's shirt and face. Kiran freezes, eyes wide, with mud dots on his beard.",
-          "expressions": {"kiran": "stunned freeze, then a helpless half-smile", "momo": "delighted, tail wagging"},
-          "dialogue": [{"character": "kiran", "line": "Momo!", "delivery": "surprised, laughing"}],
+          "camera": "Medium shot of Oliver returning, then a quick whip to Charlie and a freeze on Oliver",
+          "characters": ["oliver", "charlie"],
+          "action": "Oliver walks back holding a small trowel. Charlie leaps in front of him and shakes: mud spatters across Oliver's shirt and face. Oliver freezes, eyes wide, with mud dots on his beard.",
+          "expressions": {"oliver": "stunned freeze, then a helpless half-smile", "charlie": "delighted, tail wagging"},
+          "dialogue": [{"character": "oliver", "line": "Charlie!", "delivery": "surprised, laughing"}],
           "sfx": ["splat", "wet shake", "tiny comedic sting"],
           "music": "Bouncy hand-percussion zoomies",
-          "animation_prompt": "Medium shot. @kiran walks back across the garden holding a small trowel. @momo leaps in front of him and shakes his body; muddy water splatters across Kiran's teal shirt and face. Kiran freezes with wide eyes and mud dots on his beard and says 'Momo!'. Sunny garden, quick whip then freeze."
+          "animation_prompt": "Medium shot. @oliver walks back across the garden holding a small trowel. @charlie leaps in front of him and shakes his body; muddy water splatters across Oliver's teal shirt and face. Oliver freezes with wide eyes and mud dots on his beard and says 'Charlie!'. Sunny garden, quick whip then freeze."
         },
         {
           "shot_id": "002-08", "start": 21.0, "end": 24.0, "shot_type": "close-up",
-          "camera": "Close-up on Riya's face, then a quick glance cut to the soggy seedlings",
-          "characters": ["riya"],
-          "action": "Riya, giggling at the mud splash, looks down at the bed and her eyes widen. She points at the drooping seedlings.",
-          "expressions": {"riya": "giggle turning into wide-eyed realisation"},
-          "dialogue": [{"character": "riya", "line": "Wait! Too much water!", "delivery": "urgent but clear"}],
+          "camera": "Close-up on Sophie's face, then a quick glance cut to the soggy seedlings",
+          "characters": ["sophie"],
+          "action": "Sophie, giggling at the mud splash, looks down at the bed and her eyes widen. She points at the drooping seedlings.",
+          "expressions": {"sophie": "giggle turning into wide-eyed realisation"},
+          "dialogue": [{"character": "sophie", "line": "Wait! Too much water!", "delivery": "urgent but clear"}],
           "sfx": ["gasp", "water drip"],
           "music": "Gentle thoughtful marimba",
-          "animation_prompt": "Close-up of @riya giggling, then her eyes widening as she looks toward a muddy garden bed and points at drooping tomato seedlings, saying 'Wait! Too much water!'. Sunny garden background."
+          "animation_prompt": "Close-up of @sophie giggling, then her eyes widening as she looks toward a muddy garden bed and points at drooping tomato seedlings, saying 'Wait! Too much water!'. Sunny garden background."
         }
       ]
     },
     {
       "scene_no": 4, "beat": "resolution", "start": 24.0, "end": 37.5, "location": "garden", "transition_out": "cut",
-      "description": "Riya explains the right amount of water, Kabir apologises, the family rescues the seedlings, then Momo gets a bubble bath.",
+      "description": "Sophie explains the right amount of water, Leo apologises, the family rescues the seedlings, then Charlie gets a bubble bath.",
       "shots": [
         {
           "shot_id": "002-09", "start": 24.0, "end": 27.0, "shot_type": "medium",
-          "camera": "Medium shot at Riya's level, static; Kiran and Kabir soft in the background",
-          "characters": ["riya", "kiran", "kabir"],
-          "action": "Riya crouches by the bed, holding up one palm like a teacher. Behind her Kiran wipes mud from his beard and Kabir looks down at the puddles.",
-          "expressions": {"riya": "confident, explaining", "kiran": "amused, listening", "kabir": "realising"},
-          "dialogue": [{"character": "riya", "line": "Plants need just the right amount.", "delivery": "clear, confident"}],
+          "camera": "Medium shot at Sophie's level, static; Oliver and Leo soft in the background",
+          "characters": ["sophie", "oliver", "leo"],
+          "action": "Sophie crouches by the bed, holding up one palm like a teacher. Behind her Oliver wipes mud from his beard and Leo looks down at the puddles.",
+          "expressions": {"sophie": "confident, explaining", "oliver": "amused, listening", "leo": "realising"},
+          "dialogue": [{"character": "sophie", "line": "Plants need just the right amount.", "delivery": "clear, confident"}],
           "sfx": ["drip drip"],
           "music": "Gentle thoughtful marimba",
-          "animation_prompt": "Medium shot of @riya crouching beside a muddy garden bed, holding up one palm like a teacher and saying 'Plants need just the right amount.' Behind her, soft focus: @kiran wipes mud from his beard and @kabir looks down at the puddles. Sunny garden."
+          "animation_prompt": "Medium shot of @sophie crouching beside a muddy garden bed, holding up one palm like a teacher and saying 'Plants need just the right amount.' Behind her, soft focus: @oliver wipes mud from his beard and @leo looks down at the puddles. Sunny garden."
         },
         {
           "shot_id": "002-10", "start": 27.0, "end": 30.0, "shot_type": "close-up",
-          "camera": "Close-up on Kabir, slight push-in",
-          "characters": ["kabir"],
-          "action": "Kabir looks at the seedlings, scrunches his face guiltily, then speaks softly to the plants with his hands clasped.",
-          "expressions": {"kabir": "guilty 'oops' face turning to sincere sorry"},
-          "dialogue": [{"character": "kabir", "line": "Oops. Sorry, plants!", "delivery": "small and sincere"}],
+          "camera": "Close-up on Leo, slight push-in",
+          "characters": ["leo"],
+          "action": "Leo looks at the seedlings, scrunches his face guiltily, then speaks softly to the plants with his hands clasped.",
+          "expressions": {"leo": "guilty 'oops' face turning to sincere sorry"},
+          "dialogue": [{"character": "leo", "line": "Oops. Sorry, plants!", "delivery": "small and sincere"}],
           "sfx": ["tiny sniffle", "soft birds"],
           "music": "Warm major-key teamwork cue",
-          "animation_prompt": "Close-up of @kabir looking down at drooping tomato seedlings with a guilty scrunched face, then clasping his hands and saying 'Oops. Sorry, plants!' in a small sincere voice. Sunny garden, slight push-in."
+          "animation_prompt": "Close-up of @leo looking down at drooping tomato seedlings with a guilty scrunched face, then clasping his hands and saying 'Oops. Sorry, plants!' in a small sincere voice. Sunny garden, slight push-in."
         },
         {
           "shot_id": "002-11", "start": 30.0, "end": 34.0, "shot_type": "wide",
           "camera": "Wide shot of the garden bed, static, with a little push-in at the end",
-          "characters": ["kiran", "riya", "kabir", "momo"],
-          "action": "Teamwork: Kiran lifts each seedling into a pot of fresh dry soil while Riya pats the soil gently and Kabir carries a small spade and sets a ring of little sticks around the pots as a fence. Momo sits on the lawn with a muddy grin, told to stay.",
-          "expressions": {"kiran": "warm, proud", "riya": "focused", "kabir": "proud puffed chest", "momo": "obedient muddy grin"},
-          "dialogue": [{"character": "kiran", "line": "Good team!", "delivery": "warm, proud"}],
+          "characters": ["oliver", "sophie", "leo", "charlie"],
+          "action": "Teamwork: Oliver lifts each seedling into a pot of fresh dry soil while Sophie pats the soil gently and Leo carries a small spade and sets a ring of little sticks around the pots as a fence. Charlie sits on the lawn with a muddy grin, told to stay.",
+          "expressions": {"oliver": "warm, proud", "sophie": "focused", "leo": "proud puffed chest", "charlie": "obedient muddy grin"},
+          "dialogue": [{"character": "oliver", "line": "Good team!", "delivery": "warm, proud"}],
           "sfx": ["soil pats", "sticks planted", "happy dog pant"],
           "music": "Warm major-key teamwork cue",
-          "animation_prompt": "Wide shot at a sunny raised garden bed. @kiran lifts tomato seedlings into pots of fresh dry soil while @riya pats the soil gently and @kabir sets a small ring of sticks around the pots as a fence. @momo sits on the lawn with a muddy happy grin. Kiran says 'Good team!'. Slight push-in."
+          "animation_prompt": "Wide shot at a sunny raised garden bed. @oliver lifts tomato seedlings into pots of fresh dry soil while @sophie pats the soil gently and @leo sets a small ring of sticks around the pots as a fence. @charlie sits on the lawn with a muddy happy grin. Oliver says 'Good team!'. Slight push-in."
         },
         {
           "shot_id": "002-12", "start": 34.0, "end": 37.5, "shot_type": "medium",
-          "camera": "Medium shot, static, with a slight dolly-in on Momo",
-          "characters": ["anika", "avi", "momo"],
-          "action": "Anika sets a shallow tub of warm water on the lawn; Momo hops in and sits. Anika lathers him with dog shampoo into a bubble beard. Avi sits on a picnic blanket beside the tub, within Anika's arm's reach, holding a rubber duck and watching wide-eyed.",
-          "expressions": {"anika": "cheerful, in charge", "avi": "wide-eyed wonder", "momo": "blissful"},
+          "camera": "Medium shot, static, with a slight dolly-in on Charlie",
+          "characters": ["emma", "max", "charlie"],
+          "action": "Emma sets a shallow tub of warm water on the lawn; Charlie hops in and sits. Emma lathers him with dog shampoo into a bubble beard. Max sits on a picnic blanket beside the tub, within Emma's arm's reach, holding a rubber duck and watching wide-eyed.",
+          "expressions": {"emma": "cheerful, in charge", "max": "wide-eyed wonder", "charlie": "blissful"},
           "dialogue": [
-            {"character": "anika", "line": "Bath time, Momo!", "delivery": "cheerful"},
-            {"character": "avi", "line": "Bubbles!", "delivery": "toddler delight"}
+            {"character": "emma", "line": "Bath time, Charlie!", "delivery": "cheerful"},
+            {"character": "max", "line": "Bubbles!", "delivery": "toddler delight"}
           ],
           "sfx": ["water pour", "suds squish", "toddler giggle"],
           "music": "Warm major-key teamwork cue",
-          "animation_prompt": "Medium shot on a sunny lawn. @anika sets a shallow tub of warm water down and lathers @momo with dog shampoo into a big bubble beard while he sits happily in the tub. @avi sits on a picnic blanket next to the tub, within @anika's arm's reach, holding a small rubber duck, wide-eyed, saying 'Bubbles!'. Anika says 'Bath time, Momo!'. Slight dolly-in."
+          "animation_prompt": "Medium shot on a sunny lawn. @emma sets a shallow tub of warm water down and lathers @charlie with dog shampoo into a big bubble beard while he sits happily in the tub. @max sits on a picnic blanket next to the tub, within @emma's arm's reach, holding a small rubber duck, wide-eyed, saying 'Bubbles!'. Emma says 'Bath time, Charlie!'. Slight dolly-in."
         }
       ]
     },
     {
       "scene_no": 5, "beat": "payoff", "start": 37.5, "end": 42.0, "location": "garden", "transition_out": "end",
-      "description": "Momo shakes, everyone laughs, and the seedlings glow in the sun.",
+      "description": "Charlie shakes, everyone laughs, and the seedlings glow in the sun.",
       "shots": [
         {
           "shot_id": "002-13", "start": 37.5, "end": 42.0, "shot_type": "wide to close-up",
           "camera": "Wide shot of the lawn for the shake, then a smooth cut-in to the seedlings in a sunbeam",
-          "characters": ["kiran", "riya", "kabir", "momo", "anika", "avi"],
-          "action": "Momo shakes his whole body; suds fly over Kiran, Riya, Kabir, Anika and Avi, who all squeal with laughter. Cut to a close-up of the little tomato seedlings standing tall and green behind their stick fence in warm sunlight, with sparkling water drops. Kiran and Riya's voices say the closing words.",
-          "expressions": {"kiran": "laughing, suds on his nose", "riya": "giggling, proud", "kabir": "squealing delight", "momo": "tail wagging, foam beard", "anika": "laughing", "avi": "claps with joy"},
+          "characters": ["oliver", "sophie", "leo", "charlie", "emma", "max"],
+          "action": "Charlie shakes his whole body; suds fly over Oliver, Sophie, Leo, Emma and Max, who all squeal with laughter. Cut to a close-up of the little tomato seedlings standing tall and green behind their stick fence in warm sunlight, with sparkling water drops. Oliver and Sophie's voices say the closing words.",
+          "expressions": {"oliver": "laughing, suds on his nose", "sophie": "giggling, proud", "leo": "squealing delight", "charlie": "tail wagging, foam beard", "emma": "laughing", "max": "claps with joy"},
           "dialogue": [
-            {"character": "kiran", "line": "Just right!", "delivery": "warm"},
-            {"character": "riya", "line": "Just right!", "delivery": "cheerful echo"}
+            {"character": "oliver", "line": "Just right!", "delivery": "warm"},
+            {"character": "sophie", "line": "Just right!", "delivery": "cheerful echo"}
           ],
           "sfx": ["big wet shake", "suds splat", "family laughter", "gentle sparkle chime", "birds"],
           "music": "Splashy playful button ending",
-          "animation_prompt": "Wide shot of a sunny lawn. @momo shakes his whole body and soap suds fly over @kiran, @riya, @kabir, @anika and @avi, who all laugh. Then a smooth cut to a close-up of small green tomato seedlings standing tall behind a little stick fence in warm sunlight with sparkling water drops."
+          "animation_prompt": "Wide shot of a sunny lawn. @charlie shakes his whole body and soap suds fly over @oliver, @sophie, @leo, @emma and @max, who all laugh. Then a smooth cut to a close-up of small green tomato seedlings standing tall behind a little stick fence in warm sunlight with sparkling water drops."
         }
       ]
     }

@@ -166,7 +166,7 @@ Their names and roles are locked.
 
 Do not rename or replace them without the owner's permission.
 
-## 1. KIRAN — Father
+## 1. OLIVER — Father
 
 Age: 36
 
@@ -182,13 +182,13 @@ Personality:
 Occupation: Product designer.
 
 Role:
-Kiran is a loving father who participates actively in family life.
+Oliver is a loving father who participates actively in family life.
 
 He should not be portrayed as someone who only works while the mother handles all household responsibilities.
 
 He cooks, cleans, teaches, plays with the children, helps with homework and participates in household activities.
 
-## 2. ANIKA — Mother
+## 2. EMMA — Mother
 
 Age: 34
 
@@ -204,13 +204,13 @@ Personality:
 Occupation: Creative professional.
 
 Role:
-Anika is an active and independent parent.
+Emma is an active and independent parent.
 
 She works, cooks, teaches, plays, handles household activities and participates equally in family responsibilities.
 
 Avoid traditional gender stereotypes.
 
-## 3. RIYA — Daughter
+## 3. SOPHIE — Daughter
 
 Age: 6
 
@@ -228,7 +228,7 @@ Drawing, school, reading, puzzles, learning and helping her younger brothers.
 
 She should sometimes take the lead in solving problems.
 
-## 4. KABIR — Son
+## 4. LEO — Son
 
 Age: 4
 
@@ -247,7 +247,7 @@ He frequently creates funny situations unintentionally.
 
 His behaviour should be childlike, believable and entertaining.
 
-## 5. AVI — Youngest Son
+## 5. MAX — Youngest Son
 
 Age: 2
 
@@ -265,7 +265,7 @@ He should communicate using short words, simple sentences, gestures and expressi
 
 Do not give him complex adult dialogue.
 
-## 6. MOMO — Dog
+## 6. CHARLIE — Dog
 
 Personality:
 - Affectionate
@@ -274,11 +274,11 @@ Personality:
 - Loyal
 - Energetic.
 
-Momo creates funny situations through normal dog behaviour.
+Charlie creates funny situations through normal dog behaviour.
 
 He can accidentally create chaos while playing, eating, running or interacting with the children.
 
-## 7. PEPPER — Cat
+## 7. DAISY — Cat
 
 Personality:
 - Independent
@@ -287,7 +287,7 @@ Personality:
 - Curious
 - Clever.
 
-Pepper often notices things before the other characters.
+Daisy often notices things before the other characters.
 
 The cat can create humour through small unexpected actions.
 
@@ -368,8 +368,8 @@ Examples:
 ### C. Pets and animals
 
 Examples:
-- Momo's first bath.
-- Pepper hides the toy.
+- Charlie's first bath.
+- Daisy hides the toy.
 - Feeding the pets.
 - Learning how to care for animals.
 - Visiting an animal farm or pet-care centre.
@@ -505,32 +505,32 @@ Duration: Approximately 40 seconds.
 Story:
 The family is preparing breakfast.
 
-Riya wants pancakes. Kabir wants bananas. Avi excitedly says, "Me too!"
+Sophie wants pancakes. Leo wants bananas. Max excitedly says, "Me too!"
 
-Avi accidentally mixes banana pieces into Kiran's cereal.
+Max accidentally mixes banana pieces into Oliver's cereal.
 
-Momo tries to reach a pancake while Pepper takes a banana.
+Charlie tries to reach a pancake while Daisy takes a banana.
 
 The family shares breakfast and laughs about the confusion.
 
-## Episode 002 — Momo and the Muddy Garden
+## Episode 002 — Charlie and the Muddy Garden
 
 Category: Comedy and nature learning.
 
 Duration: Approximately 40 seconds.
 
 Story:
-Kiran and Riya plant tomato seedlings.
+Oliver and Sophie plant tomato seedlings.
 
-Kiran explains that plants need soil, water and sunlight.
+Oliver explains that plants need soil, water and sunlight.
 
-Kabir accidentally gives the plants too much water.
+Leo accidentally gives the plants too much water.
 
-Momo runs through the muddy garden and splashes Kiran.
+Charlie runs through the muddy garden and splashes Oliver.
 
-Riya explains that plants need the right amount of water.
+Sophie explains that plants need the right amount of water.
 
-The family protects the seedlings and gives Momo a bath.
+The family protects the seedlings and gives Charlie a bath.
 
 ## Episode 003 — Where Did the Five Apples Go?
 
@@ -539,17 +539,17 @@ Category: Educational comedy.
 Duration: Approximately 40 seconds.
 
 Story:
-Anika asks the children to count five apples.
+Emma asks the children to count five apples.
 
-Riya counts five.
+Sophie counts five.
 
-Kabir sees only four.
+Leo sees only four.
 
 The children search around the kitchen.
 
-Pepper sits near the fruit basket.
+Daisy sits near the fruit basket.
 
-Avi discovers the fifth apple in a small bowl.
+Max discovers the fifth apple in a small bowl.
 
 They count again and prepare a fruit salad.
 

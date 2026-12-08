@@ -1,6 +1,6 @@
 {
   "episode_id": "PV-002",
-  "title": "Momo and the Muddy Garden",
+  "title": "Charlie and the Muddy Garden",
   "aspect_ratio": "9:16",
   "fps": 24,
   "target_resolution": "1080x1920",
@@ -16,18 +16,18 @@
       "002-13"
     ],
     "missing_reference_images": [
-      "assets/character-references/anika/front.png",
-      "assets/character-references/anika/three-quarter.png",
-      "assets/character-references/avi/front.png",
-      "assets/character-references/avi/three-quarter.png",
-      "assets/character-references/kabir/front.png",
-      "assets/character-references/kabir/three-quarter.png",
-      "assets/character-references/kiran/front.png",
-      "assets/character-references/kiran/three-quarter.png",
-      "assets/character-references/momo/front.png",
-      "assets/character-references/momo/three-quarter.png",
-      "assets/character-references/riya/front.png",
-      "assets/character-references/riya/three-quarter.png"
+      "assets/character-references/emma/front.png",
+      "assets/character-references/emma/three-quarter.png",
+      "assets/character-references/max/front.png",
+      "assets/character-references/max/three-quarter.png",
+      "assets/character-references/leo/front.png",
+      "assets/character-references/leo/three-quarter.png",
+      "assets/character-references/oliver/front.png",
+      "assets/character-references/oliver/three-quarter.png",
+      "assets/character-references/charlie/front.png",
+      "assets/character-references/charlie/three-quarter.png",
+      "assets/character-references/sophie/front.png",
+      "assets/character-references/sophie/three-quarter.png"
     ]
   },
   "shots": [
@@ -39,23 +39,23 @@
       "end": 3.0,
       "duration": 3.0,
       "shot_type": "low wide tracking",
-      "camera": "Low tracking shot at Kabir's eye level, moving alongside him across the lawn",
+      "camera": "Low tracking shot at Leo's eye level, moving alongside him across the lawn",
       "location": "garden",
       "characters": [
-        "kabir"
+        "leo"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: low wide tracking. Camera: Low tracking shot at Kabir's eye level, moving alongside him across the lawn. Action: Low tracking shot at a child's eye level in a sunny backyard vegetable garden with raised wooden beds. Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers marches determinedly with a yellow watering can nearly as big as his chest, water sloshing from the spout with each wobbly step, saying 'I'm helping!'. Bright morning light, green plants in the background. Expressions: Kabir: determined proud scrunch, tongue out in concentration. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: low wide tracking. Camera: Low tracking shot at Leo's eye level, moving alongside him across the lawn. Action: Low tracking shot at a child's eye level in a sunny backyard vegetable garden with raised wooden beds. Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers marches determinedly with a yellow watering can nearly as big as his chest, water sloshing from the spout with each wobbly step, saying 'I'm helping!'. Bright morning light, green plants in the background. Expressions: Leo: determined proud scrunch, tongue out in concentration. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kabir",
+          "character": "leo",
           "line": "I'm helping!",
           "delivery": "proud, breathless"
         }
@@ -80,25 +80,25 @@
       "camera": "Medium two-shot at the raised bed, gentle push-in",
       "location": "garden",
       "characters": [
-        "kiran",
-        "riya"
+        "oliver",
+        "sophie"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium two-shot. Camera: Medium two-shot at the raised bed, gentle push-in. Action: Medium two-shot beside a raised wooden garden bed. Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers, wearing a mustard gardening apron over his teal henley, kneels and holds up a tiny tomato seedling in a small pot, counting three fingers on his other hand. Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces kneels beside him, listening closely. Kiran says 'Plants need soil, water and sunshine.' Sunny garden, gentle push-in. Expressions: Kiran: warm, teacherly smile; Riya: attentive, curious. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium two-shot. Camera: Medium two-shot at the raised bed, gentle push-in. Action: Medium two-shot beside a raised wooden garden bed. Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers, wearing a mustard gardening apron over his teal henley, kneels and holds up a tiny tomato seedling in a small pot, counting three fingers on his other hand. Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces kneels beside him, listening closely. Oliver says 'Plants need soil, water and sunshine.' Sunny garden, gentle push-in. Expressions: Oliver: warm, teacherly smile; Sophie: attentive, curious. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
+          "character": "oliver",
           "line": "Plants need soil, water and sunshine.",
           "delivery": "calm, clear, friendly"
         }
@@ -119,23 +119,23 @@
       "end": 8.5,
       "duration": 2.5,
       "shot_type": "insert close-ups",
-      "camera": "Quick cut-in inserts: hands in soil, a water droplet, sun flare; ends on Riya's face",
+      "camera": "Quick cut-in inserts: hands in soil, a water droplet, sun flare; ends on Sophie's face",
       "location": "garden",
       "characters": [
-        "riya"
+        "sophie"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: insert close-ups. Camera: Quick cut-in inserts: hands in soil, a water droplet, sun flare; ends on Riya's face. Action: Three quick close-up inserts in a sunny garden: Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces's small hands pressing a tomato seedling into brown soil; a single water droplet falling and splashing; sunshine glinting through green leaves. The last frame shows Riya's smiling face as she holds up three fingers and says 'Soil, water, sunshine!'. Expressions: Riya: proud, confident smile. Duration 2.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: insert close-ups. Camera: Quick cut-in inserts: hands in soil, a water droplet, sun flare; ends on Sophie's face. Action: Three quick close-up inserts in a sunny garden: Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces's small hands pressing a tomato seedling into brown soil; a single water droplet falling and splashing; sunshine glinting through green leaves. The last frame shows Sophie's smiling face as she holds up three fingers and says 'Soil, water, sunshine!'. Expressions: Sophie: proud, confident smile. Duration 2.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "riya",
+          "character": "sophie",
           "line": "Soil, water, sunshine!",
           "delivery": "singsong, confident"
         }
@@ -157,33 +157,33 @@
       "end": 11.5,
       "duration": 3.0,
       "shot_type": "medium",
-      "camera": "Medium shot, static, then follow Kiran as he turns away",
+      "camera": "Medium shot, static, then follow Oliver as he turns away",
       "location": "garden",
       "characters": [
-        "kiran",
-        "kabir"
+        "oliver",
+        "leo"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot, static, then follow Kiran as he turns away. Action: Medium shot in a sunny vegetable garden. Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers stands and points toward a green toolshed, kindly telling Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers 'Just a little water, Kabir.' Kabir nods very eagerly with his yellow watering can and says 'Okay!'. Kiran then walks toward the shed. Bright morning light. Expressions: Kiran: gentle, trusting; Kabir: overly eager nodding. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot, static, then follow Oliver as he turns away. Action: Medium shot in a sunny vegetable garden. Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers stands and points toward a green toolshed, kindly telling Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers 'Just a little water, Leo.' Leo nods very eagerly with his yellow watering can and says 'Okay!'. Oliver then walks toward the shed. Bright morning light. Expressions: Oliver: gentle, trusting; Leo: overly eager nodding. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
-          "line": "Just a little water, Kabir.",
+          "character": "oliver",
+          "line": "Just a little water, Leo.",
           "delivery": "kind, patient"
         },
         {
-          "character": "kabir",
+          "character": "leo",
           "line": "Okay!",
           "delivery": "eager"
         }
@@ -207,20 +207,20 @@
       "camera": "Close-up on the watering can spout, pulling back to a wide of the flooding bed",
       "location": "garden",
       "characters": [
-        "kabir"
+        "leo"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: close-up to wide. Camera: Close-up on the watering can spout, pulling back to a wide of the flooding bed. Action: Close-up on the spout of a yellow watering can pouring a heavy stream of water, then pulling back to a wide shot of a raised garden bed where Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers is happily emptying the whole can. Brown muddy puddles spread across the soil and tiny tomato seedlings droop in the mud. Kabir says 'More! More!'. Sunny garden. Expressions: Kabir: gleeful, thinks more is better. Duration 3.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: close-up to wide. Camera: Close-up on the watering can spout, pulling back to a wide of the flooding bed. Action: Close-up on the spout of a yellow watering can pouring a heavy stream of water, then pulling back to a wide shot of a raised garden bed where Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers is happily emptying the whole can. Brown muddy puddles spread across the soil and tiny tomato seedlings droop in the mud. Leo says 'More! More!'. Sunny garden. Expressions: Leo: gleeful, thinks more is better. Duration 3.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kabir",
+          "character": "leo",
           "line": "More! More!",
           "delivery": "happy, helpful"
         }
@@ -242,19 +242,19 @@
       "end": 18.0,
       "duration": 3.0,
       "shot_type": "wide slow-motion tracking",
-      "camera": "Wide tracking shot, quick cut to a slow-motion beat as Momo leaps",
+      "camera": "Wide tracking shot, quick cut to a slow-motion beat as Charlie leaps",
       "location": "garden",
       "characters": [
-        "momo"
+        "charlie"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: wide slow-motion tracking. Camera: Wide tracking shot, quick cut to a slow-motion beat as Momo leaps. Action: Wide tracking shot in a sunny garden. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag, who was digging near the wooden fence, perks his ears and bounds joyfully across the garden through brown puddles in a slow-motion leap, mud flying from his paws and his ears flapping, tongue out. Bright light, vegetable beds in the background. Expressions: Momo: zoomies grin, tongue flapping. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: wide slow-motion tracking. Camera: Wide tracking shot, quick cut to a slow-motion beat as Charlie leaps. Action: Wide tracking shot in a sunny garden. Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag, who was digging near the wooden fence, perks his ears and bounds joyfully across the garden through brown puddles in a slow-motion leap, mud flying from his paws and his ears flapping, tongue out. Bright light, vegetable beds in the background. Expressions: Charlie: zoomies grin, tongue flapping. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [],
       "sfx": [
@@ -274,29 +274,29 @@
       "end": 21.0,
       "duration": 3.0,
       "shot_type": "medium",
-      "camera": "Medium shot of Kiran returning, then a quick whip to Momo and a freeze on Kiran",
+      "camera": "Medium shot of Oliver returning, then a quick whip to Charlie and a freeze on Oliver",
       "location": "garden",
       "characters": [
-        "kiran",
-        "momo"
+        "oliver",
+        "charlie"
       ],
       "reference_slots_needed": 2,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot of Kiran returning, then a quick whip to Momo and a freeze on Kiran. Action: Medium shot. Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers walks back across the garden holding a small trowel. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag leaps in front of him and shakes his body; muddy water splatters across Kiran's teal shirt and face. Kiran freezes with wide eyes and mud dots on his beard and says 'Momo!'. Sunny garden, quick whip then freeze. Expressions: Kiran: stunned freeze, then a helpless half-smile; Momo: delighted, tail wagging. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot of Oliver returning, then a quick whip to Charlie and a freeze on Oliver. Action: Medium shot. Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers walks back across the garden holding a small trowel. Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag leaps in front of him and shakes his body; muddy water splatters across Oliver's teal shirt and face. Oliver freezes with wide eyes and mud dots on his beard and says 'Charlie!'. Sunny garden, quick whip then freeze. Expressions: Oliver: stunned freeze, then a helpless half-smile; Charlie: delighted, tail wagging. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
-          "line": "Momo!",
+          "character": "oliver",
+          "line": "Charlie!",
           "delivery": "surprised, laughing"
         }
       ],
@@ -317,23 +317,23 @@
       "end": 24.0,
       "duration": 3.0,
       "shot_type": "close-up",
-      "camera": "Close-up on Riya's face, then a quick glance cut to the soggy seedlings",
+      "camera": "Close-up on Sophie's face, then a quick glance cut to the soggy seedlings",
       "location": "garden",
       "characters": [
-        "riya"
+        "sophie"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: close-up. Camera: Close-up on Riya's face, then a quick glance cut to the soggy seedlings. Action: Close-up of Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces giggling, then her eyes widening as she looks toward a muddy garden bed and points at drooping tomato seedlings, saying 'Wait! Too much water!'. Sunny garden background. Expressions: Riya: giggle turning into wide-eyed realisation. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: close-up. Camera: Close-up on Sophie's face, then a quick glance cut to the soggy seedlings. Action: Close-up of Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces giggling, then her eyes widening as she looks toward a muddy garden bed and points at drooping tomato seedlings, saying 'Wait! Too much water!'. Sunny garden background. Expressions: Sophie: giggle turning into wide-eyed realisation. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "riya",
+          "character": "sophie",
           "line": "Wait! Too much water!",
           "delivery": "urgent but clear"
         }
@@ -354,33 +354,33 @@
       "end": 27.0,
       "duration": 3.0,
       "shot_type": "medium",
-      "camera": "Medium shot at Riya's level, static; Kiran and Kabir soft in the background",
+      "camera": "Medium shot at Sophie's level, static; Oliver and Leo soft in the background",
       "location": "garden",
       "characters": [
-        "riya",
-        "kiran",
-        "kabir"
+        "sophie",
+        "oliver",
+        "leo"
       ],
       "reference_slots_needed": 3,
       "reference_images": {
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ],
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot at Riya's level, static; Kiran and Kabir soft in the background. Action: Medium shot of Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces crouching beside a muddy garden bed, holding up one palm like a teacher and saying 'Plants need just the right amount.' Behind her, soft focus: Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers wipes mud from his beard and Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers looks down at the puddles. Sunny garden. Expressions: Riya: confident, explaining; Kiran: amused, listening; Kabir: realising. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot at Sophie's level, static; Oliver and Leo soft in the background. Action: Medium shot of Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces crouching beside a muddy garden bed, holding up one palm like a teacher and saying 'Plants need just the right amount.' Behind her, soft focus: Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers wipes mud from his beard and Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers looks down at the puddles. Sunny garden. Expressions: Sophie: confident, explaining; Oliver: amused, listening; Leo: realising. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "riya",
+          "character": "sophie",
           "line": "Plants need just the right amount.",
           "delivery": "clear, confident"
         }
@@ -400,23 +400,23 @@
       "end": 30.0,
       "duration": 3.0,
       "shot_type": "close-up",
-      "camera": "Close-up on Kabir, slight push-in",
+      "camera": "Close-up on Leo, slight push-in",
       "location": "garden",
       "characters": [
-        "kabir"
+        "leo"
       ],
       "reference_slots_needed": 1,
       "reference_images": {
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: close-up. Camera: Close-up on Kabir, slight push-in. Action: Close-up of Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers looking down at drooping tomato seedlings with a guilty scrunched face, then clasping his hands and saying 'Oops. Sorry, plants!' in a small sincere voice. Sunny garden, slight push-in. Expressions: Kabir: guilty 'oops' face turning to sincere sorry. Duration 3.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: close-up. Camera: Close-up on Leo, slight push-in. Action: Close-up of Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers looking down at drooping tomato seedlings with a guilty scrunched face, then clasping his hands and saying 'Oops. Sorry, plants!' in a small sincere voice. Sunny garden, slight push-in. Expressions: Leo: guilty 'oops' face turning to sincere sorry. Duration 3.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kabir",
+          "character": "leo",
           "line": "Oops. Sorry, plants!",
           "delivery": "small and sincere"
         }
@@ -440,35 +440,35 @@
       "camera": "Wide shot of the garden bed, static, with a little push-in at the end",
       "location": "garden",
       "characters": [
-        "kiran",
-        "riya",
-        "kabir",
-        "momo"
+        "oliver",
+        "sophie",
+        "leo",
+        "charlie"
       ],
       "reference_slots_needed": 4,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ],
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: wide. Camera: Wide shot of the garden bed, static, with a little push-in at the end. Action: Wide shot at a sunny raised garden bed. Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers lifts tomato seedlings into pots of fresh dry soil while Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces pats the soil gently and Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers sets a small ring of sticks around the pots as a fence. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag sits on the lawn with a muddy happy grin. Kiran says 'Good team!'. Slight push-in. Expressions: Kiran: warm, proud; Riya: focused; Kabir: proud puffed chest; Momo: obedient muddy grin. Duration 4.0 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: wide. Camera: Wide shot of the garden bed, static, with a little push-in at the end. Action: Wide shot at a sunny raised garden bed. Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers lifts tomato seedlings into pots of fresh dry soil while Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces pats the soil gently and Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers sets a small ring of sticks around the pots as a fence. Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag sits on the lawn with a muddy happy grin. Oliver says 'Good team!'. Slight push-in. Expressions: Oliver: warm, proud; Sophie: focused; Leo: proud puffed chest; Charlie: obedient muddy grin. Duration 4.0 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
+          "character": "oliver",
           "line": "Good team!",
           "delivery": "warm, proud"
         }
@@ -492,38 +492,38 @@
       "end": 37.5,
       "duration": 3.5,
       "shot_type": "medium",
-      "camera": "Medium shot, static, with a slight dolly-in on Momo",
+      "camera": "Medium shot, static, with a slight dolly-in on Charlie",
       "location": "garden",
       "characters": [
-        "anika",
-        "avi",
-        "momo"
+        "emma",
+        "max",
+        "charlie"
       ],
       "reference_slots_needed": 3,
       "reference_images": {
-        "anika": [
-          "assets/character-references/anika/front.png",
-          "assets/character-references/anika/three-quarter.png"
+        "emma": [
+          "assets/character-references/emma/front.png",
+          "assets/character-references/emma/three-quarter.png"
         ],
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ],
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot, static, with a slight dolly-in on Momo. Action: Medium shot on a sunny lawn. Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers sets a shallow tub of warm water down and lathers Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag with dog shampoo into a big bubble beard while he sits happily in the tub. Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes sits on a picnic blanket next to the tub, within Anika's arm's reach, holding a small rubber duck, wide-eyed, saying 'Bubbles!'. Anika says 'Bath time, Momo!'. Slight dolly-in. Expressions: Anika: cheerful, in charge; Avi: wide-eyed wonder; Momo: blissful. Duration 3.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: medium. Camera: Medium shot, static, with a slight dolly-in on Charlie. Action: Medium shot on a sunny lawn. Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers sets a shallow tub of warm water down and lathers Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag with dog shampoo into a big bubble beard while he sits happily in the tub. Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes sits on a picnic blanket next to the tub, within Emma's arm's reach, holding a small rubber duck, wide-eyed, saying 'Bubbles!'. Emma says 'Bath time, Charlie!'. Slight dolly-in. Expressions: Emma: cheerful, in charge; Max: wide-eyed wonder; Charlie: blissful. Duration 3.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "anika",
-          "line": "Bath time, Momo!",
+          "character": "emma",
+          "line": "Bath time, Charlie!",
           "delivery": "cheerful"
         },
         {
-          "character": "avi",
+          "character": "max",
           "line": "Bubbles!",
           "delivery": "toddler delight"
         }
@@ -548,50 +548,50 @@
       "camera": "Wide shot of the lawn for the shake, then a smooth cut-in to the seedlings in a sunbeam",
       "location": "garden",
       "characters": [
-        "kiran",
-        "riya",
-        "kabir",
-        "momo",
-        "anika",
-        "avi"
+        "oliver",
+        "sophie",
+        "leo",
+        "charlie",
+        "emma",
+        "max"
       ],
       "reference_slots_needed": 6,
       "reference_images": {
-        "kiran": [
-          "assets/character-references/kiran/front.png",
-          "assets/character-references/kiran/three-quarter.png"
+        "oliver": [
+          "assets/character-references/oliver/front.png",
+          "assets/character-references/oliver/three-quarter.png"
         ],
-        "riya": [
-          "assets/character-references/riya/front.png",
-          "assets/character-references/riya/three-quarter.png"
+        "sophie": [
+          "assets/character-references/sophie/front.png",
+          "assets/character-references/sophie/three-quarter.png"
         ],
-        "kabir": [
-          "assets/character-references/kabir/front.png",
-          "assets/character-references/kabir/three-quarter.png"
+        "leo": [
+          "assets/character-references/leo/front.png",
+          "assets/character-references/leo/three-quarter.png"
         ],
-        "momo": [
-          "assets/character-references/momo/front.png",
-          "assets/character-references/momo/three-quarter.png"
+        "charlie": [
+          "assets/character-references/charlie/front.png",
+          "assets/character-references/charlie/three-quarter.png"
         ],
-        "anika": [
-          "assets/character-references/anika/front.png",
-          "assets/character-references/anika/three-quarter.png"
+        "emma": [
+          "assets/character-references/emma/front.png",
+          "assets/character-references/emma/three-quarter.png"
         ],
-        "avi": [
-          "assets/character-references/avi/front.png",
-          "assets/character-references/avi/three-quarter.png"
+        "max": [
+          "assets/character-references/max/front.png",
+          "assets/character-references/max/three-quarter.png"
         ]
       },
-      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: wide to close-up. Camera: Wide shot of the lawn for the shake, then a smooth cut-in to the seedlings in a sunbeam. Action: Wide shot of a sunny lawn. Momo, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag shakes his whole body and soap suds fly over Kiran, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers, Riya, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, Kabir, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers, Anika, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers and Avi, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes, who all laugh. Then a smooth cut to a close-up of small green tomato seedlings standing tall behind a little stick fence in warm sunlight with sparkling water drops. Expressions: Kiran: laughing, suds on his nose; Riya: giggling, proud; Kabir: squealing delight; Momo: tail wagging, foam beard; Anika: laughing; Avi: claps with joy. Duration 4.5 seconds. Vertical 9:16.",
+      "prompt": "Polished stylised 3D cartoon animation, soft rounded character shapes, large expressive eyes, smooth natural body movement, warm cheerful colours, soft global illumination with gentle shadows, detailed everyday environments, shallow depth of field, vertical 9:16 framing, family-friendly children's animation. Location: Vegetable and fruit garden (three raised wooden beds with tomato, chilli and coriander; guava tree and a small lemon tree; flower border of marigolds and sunflowers; watering can, trowel and wheelbarrow). Shot: wide to close-up. Camera: Wide shot of the lawn for the shake, then a smooth cut-in to the seedlings in a sunbeam. Action: Wide shot of a sunny lawn. Charlie, a medium-sized friendly golden-tan dog with a white chest patch, floppy ears (the left ear slightly darker brown), a wagging tail and a red collar with a round gold tag shakes his whole body and soap suds fly over Oliver, a tall friendly 36-year-old father with warm medium-brown skin, short black wavy hair, a short neatly trimmed black beard, warm dark-brown eyes and thick friendly eyebrows, wearing a deep-teal henley t-shirt, khaki trousers and brown canvas sneakers, Sophie, a confident 6-year-old girl with warm light-brown skin, big dark-brown eyes, black hair in two low braided pigtails with lavender ribbons, wearing a lavender t-shirt with a small white star, navy shorts and white sneakers with purple laces, Leo, an energetic 4-year-old boy with warm medium-brown skin, round cheeks, short messy black hair with a small cowlick at the front and a gap-toothed grin, wearing a sky-blue t-shirt, grey shorts and red sneakers, Emma, a warm 34-year-old mother with warm light-brown skin, long wavy black hair in a loose low ponytail with a mustard scrunchie, bright dark-brown eyes and small gold stud earrings, wearing a poppy-coral kurta-style top, blue jeans and white canvas sneakers and Max, a chubby 2-year-old toddler with warm light-brown skin, huge round dark eyes, rosy cheeks and one soft curl of black hair on top of his head, wearing sunshine-yellow dungarees over a white top and little white soft shoes, who all laugh. Then a smooth cut to a close-up of small green tomato seedlings standing tall behind a little stick fence in warm sunlight with sparkling water drops. Expressions: Oliver: laughing, suds on his nose; Sophie: giggling, proud; Leo: squealing delight; Charlie: tail wagging, foam beard; Emma: laughing; Max: claps with joy. Duration 4.5 seconds. Vertical 9:16.",
       "negative_prompt": "no text or watermark, no extra characters, no changing outfits or hairstyles, no distorted hands or fingers, no extra limbs, no scary or dark mood, no realistic photographic style, no uncanny faces, no static slideshow motion, no fantasy or magical elements",
       "dialogue": [
         {
-          "character": "kiran",
+          "character": "oliver",
           "line": "Just right!",
           "delivery": "warm"
         },
         {
-          "character": "riya",
+          "character": "sophie",
           "line": "Just right!",
           "delivery": "cheerful echo"
         }
@@ -620,7 +620,7 @@
       "end": 3.0,
       "duration": 3.0,
       "characters": [
-        "kabir"
+        "leo"
       ],
       "clip_id": "C01",
       "reference_slots_needed": 1
@@ -635,8 +635,8 @@
       "end": 8.5,
       "duration": 5.5,
       "characters": [
-        "kiran",
-        "riya"
+        "oliver",
+        "sophie"
       ],
       "clip_id": "C02",
       "reference_slots_needed": 2
@@ -650,8 +650,8 @@
       "end": 11.5,
       "duration": 3.0,
       "characters": [
-        "kiran",
-        "kabir"
+        "oliver",
+        "leo"
       ],
       "clip_id": "C03",
       "reference_slots_needed": 2
@@ -666,8 +666,8 @@
       "end": 18.0,
       "duration": 6.5,
       "characters": [
-        "kabir",
-        "momo"
+        "leo",
+        "charlie"
       ],
       "clip_id": "C04",
       "reference_slots_needed": 2
@@ -682,9 +682,9 @@
       "end": 24.0,
       "duration": 6.0,
       "characters": [
-        "kiran",
-        "momo",
-        "riya"
+        "oliver",
+        "charlie",
+        "sophie"
       ],
       "clip_id": "C05",
       "reference_slots_needed": 3
@@ -699,9 +699,9 @@
       "end": 30.0,
       "duration": 6.0,
       "characters": [
-        "riya",
-        "kiran",
-        "kabir"
+        "sophie",
+        "oliver",
+        "leo"
       ],
       "clip_id": "C06",
       "reference_slots_needed": 3
@@ -716,12 +716,12 @@
       "end": 37.5,
       "duration": 7.5,
       "characters": [
-        "kiran",
-        "riya",
-        "kabir",
-        "momo",
-        "anika",
-        "avi"
+        "oliver",
+        "sophie",
+        "leo",
+        "charlie",
+        "emma",
+        "max"
       ],
       "clip_id": "C07",
       "reference_slots_needed": 6
@@ -735,12 +735,12 @@
       "end": 42.0,
       "duration": 4.5,
       "characters": [
-        "kiran",
-        "riya",
-        "kabir",
-        "momo",
-        "anika",
-        "avi"
+        "oliver",
+        "sophie",
+        "leo",
+        "charlie",
+        "emma",
+        "max"
       ],
       "clip_id": "C08",
       "reference_slots_needed": 6

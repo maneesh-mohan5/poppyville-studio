@@ -8,13 +8,13 @@
   "duration_seconds": 40,
   "aspect_ratio": "9:16",
   "story_objective": "Entertain with a gentle breakfast mix-up: a toddler's well-meaning 'me too' sends banana pieces into Dad's cereal, and the family discovers that a surprise can turn out yummy.",
-  "summary": "Riya wants pancakes, Kabir wants bananas and Avi wants whatever they have. Avi secretly mixes banana pieces into Kiran's cereal while Momo eyes a pancake and Pepper claims a banana. Kiran tries the bananas-in-cereal and loves it; the family laughs and Momo gets his own breakfast.",
-  "characters": ["kiran", "anika", "riya", "kabir", "avi", "momo", "pepper"],
+  "summary": "Sophie wants pancakes, Leo wants bananas and Max wants whatever they have. Max secretly mixes banana pieces into Oliver's cereal while Charlie eyes a pancake and Daisy claims a banana. Oliver tries the bananas-in-cereal and loves it; the family laughs and Charlie gets his own breakfast.",
+  "characters": ["oliver", "emma", "sophie", "leo", "max", "charlie", "daisy"],
   "location": "kitchen",
   "main_conflict": "Everyone wants a different breakfast and a toddler's mix-up puts bananas in Dad's cereal.",
   "jokes": [
-    "Avi secretly drops banana pieces into Dad's cereal after saying 'Me too!'",
-    "Momo and Pepper attempt a silent double heist on the breakfast table",
+    "Max secretly drops banana pieces into Dad's cereal after saying 'Me too!'",
+    "Charlie and Daisy attempt a silent double heist on the breakfast table",
     "Dad's suspicious chew turns into 'it's actually yummy'"
   ],
   "ending_type": "shared_laughter_at_table",
@@ -23,9 +23,9 @@
   "takeaway": "Mistakes can be funny, new things can be nice surprises, and breakfast is better shared. (Light touch: entertainment first.)",
   "opening_hook": "Low-angle heist shot: a dog's nose sniffs up into frame toward a pancake while, behind it on the counter, a black cat's white-socked paw slides a banana. Tip-toe pizzicato.",
   "safety_notes": [
-    "Anika is the only person at the stove; the children are seated at the table, away from the heat.",
-    "Kiran peels the banana and breaks it by hand; no knife is shown.",
-    "Momo receives dog food in his own bowl, never human food (modelling responsible pet care).",
+    "Emma is the only person at the stove; the children are seated at the table, away from the heat.",
+    "Oliver peels the banana and breaks it by hand; no knife is shown.",
+    "Charlie receives dog food in his own bowl, never human food (modelling responsible pet care).",
     "No chocolate, grapes or other foods unsafe for pets appear within the animals' reach."
   ],
   "music": {
@@ -33,28 +33,28 @@
     "cues": [
       {"at": 0.0, "cue": "Sneaky pizzicato tip-toe (very quiet, comedic)"},
       {"at": 3.0, "cue": "Bright ukulele morning theme enters"},
-      {"at": 16.0, "cue": "Mischief wobble: muted marimba trickle under Avi's secret"},
+      {"at": 16.0, "cue": "Mischief wobble: muted marimba trickle under Max's secret"},
       {"at": 28.5, "cue": "Music drops out for 1 second as everyone watches Dad take a bite"},
       {"at": 32.0, "cue": "Warm major-key resolve, full ukulele"},
       {"at": 37.5, "cue": "Cheerful button ending on the shared laugh"}
     ]
   },
-  "ending": "The whole family laughs around the breakfast table; Kiran raises a spoon of banana cereal in a toast and Avi proudly repeats his signature 'Me too!'.",
+  "ending": "The whole family laughs around the breakfast table; Oliver raises a spoon of banana cereal in a toast and Max proudly repeats his signature 'Me too!'.",
   "scenes": [
     {
       "scene_no": 1, "beat": "hook", "start": 0.0, "end": 3.0, "location": "kitchen", "transition_out": "cut",
-      "description": "Extreme close-up heist: a pancake stack at the table edge in the foreground; Momo's nose rises into frame; Pepper's paw slides a banana in the soft-focus background.",
+      "description": "Extreme close-up heist: a pancake stack at the table edge in the foreground; Charlie's nose rises into frame; Daisy's paw slides a banana in the soft-focus background.",
       "shots": [
         {
           "shot_id": "001-01", "start": 0.0, "end": 3.0, "shot_type": "low-angle close-up",
-          "camera": "Low-angle static shot at tabletop level with a slow push-in; shallow depth of field, pancakes sharp in the foreground, Pepper soft in the background",
-          "characters": ["momo", "pepper"],
-          "action": "Momo's nose rises into frame and sniffs toward a stack of pancakes. Behind him on the counter, Pepper's white-socked paw slides a banana along the surface. Both freeze as if caught, then look at the camera.",
-          "expressions": {"momo": "hopeful sniffing, big round eyes", "pepper": "calm, innocent, one slow blink"},
+          "camera": "Low-angle static shot at tabletop level with a slow push-in; shallow depth of field, pancakes sharp in the foreground, Daisy soft in the background",
+          "characters": ["charlie", "daisy"],
+          "action": "Charlie's nose rises into frame and sniffs toward a stack of pancakes. Behind him on the counter, Daisy's white-socked paw slides a banana along the surface. Both freeze as if caught, then look at the camera.",
+          "expressions": {"charlie": "hopeful sniffing, big round eyes", "daisy": "calm, innocent, one slow blink"},
           "dialogue": [],
           "sfx": ["sniff-sniff-sniff", "soft paw slide on the counter", "tiny 'caught' sting"],
           "music": "Sneaky pizzicato tip-toe",
-          "animation_prompt": "Low-angle close-up at table level. A stack of golden pancakes sits in sharp focus at the edge of a wooden breakfast table. @momo's wet nose rises into the frame and sniffs toward the pancakes. In the soft-focus background on the kitchen counter, @pepper's white-socked paw slides a banana along the counter. Both animals freeze and glance at the camera. Sunny morning kitchen, slow push-in."
+          "animation_prompt": "Low-angle close-up at table level. A stack of golden pancakes sits in sharp focus at the edge of a wooden breakfast table. @charlie's wet nose rises into the frame and sniffs toward the pancakes. In the soft-focus background on the kitchen counter, @daisy's white-socked paw slides a banana along the counter. Both animals freeze and glance at the camera. Sunny morning kitchen, slow push-in."
         }
       ]
     },
@@ -65,181 +65,181 @@
         {
           "shot_id": "001-02", "start": 3.0, "end": 5.5, "shot_type": "wide establishing",
           "camera": "Wide shot, slight crane-down from the window to the table",
-          "characters": ["anika", "kiran", "riya", "kabir", "avi"],
-          "action": "Anika flips a pancake in a pan at the far stove; it lands perfectly. Kiran sets a bowl of cereal at his place. Riya, Kabir and Avi sit at the breakfast table; Avi is in his booster seat next to Kiran's cereal.",
-          "expressions": {"anika": "cheerful concentration", "kiran": "relaxed morning smile", "riya": "eager", "kabir": "bouncing impatience", "avi": "happy wide eyes"},
+          "characters": ["emma", "oliver", "sophie", "leo", "max"],
+          "action": "Emma flips a pancake in a pan at the far stove; it lands perfectly. Oliver sets a bowl of cereal at his place. Sophie, Leo and Max sit at the breakfast table; Max is in his booster seat next to Oliver's cereal.",
+          "expressions": {"emma": "cheerful concentration", "oliver": "relaxed morning smile", "sophie": "eager", "leo": "bouncing impatience", "max": "happy wide eyes"},
           "dialogue": [],
           "sfx": ["pan sizzle", "soft flip and flop", "cutlery clinks"],
           "music": "Bright ukulele morning theme enters",
-          "animation_prompt": "Wide shot of a sunny cream-and-sky-blue kitchen with a wooden breakfast table. @anika flips a pancake in a pan at the far stove and catches it perfectly. @kiran places a bowl of cereal at his seat. @riya, @kabir and @avi (in a toddler booster seat) sit at the table. Warm morning light through the window, camera cranes gently down."
+          "animation_prompt": "Wide shot of a sunny cream-and-sky-blue kitchen with a wooden breakfast table. @emma flips a pancake in a pan at the far stove and catches it perfectly. @oliver places a bowl of cereal at his seat. @sophie, @leo and @max (in a toddler booster seat) sit at the table. Warm morning light through the window, camera cranes gently down."
         },
         {
           "shot_id": "001-03", "start": 5.5, "end": 7.5, "shot_type": "medium close-up",
           "camera": "Static medium close-up at eye level",
-          "characters": ["riya"],
-          "action": "Riya holds up her empty plate with both hands and a confident smile.",
-          "expressions": {"riya": "confident, politely demanding"},
-          "dialogue": [{"character": "riya", "line": "Pancakes, please!", "delivery": "bright and polite"}],
+          "characters": ["sophie"],
+          "action": "Sophie holds up her empty plate with both hands and a confident smile.",
+          "expressions": {"sophie": "confident, politely demanding"},
+          "dialogue": [{"character": "sophie", "line": "Pancakes, please!", "delivery": "bright and polite"}],
           "sfx": ["plate tap"],
           "music": "Bright ukulele morning theme",
-          "animation_prompt": "Medium close-up of @riya at the breakfast table holding up an empty plate with both hands, smiling confidently and saying 'Pancakes, please!'. Sunny kitchen background, soft focus."
+          "animation_prompt": "Medium close-up of @sophie at the breakfast table holding up an empty plate with both hands, smiling confidently and saying 'Pancakes, please!'. Sunny kitchen background, soft focus."
         },
         {
           "shot_id": "001-04", "start": 7.5, "end": 10.0, "shot_type": "two-shot",
           "camera": "Medium two-shot, slight dolly-in",
-          "characters": ["kabir", "avi"],
-          "action": "Kabir bounces in his chair with arms up; beside him in the booster seat Avi copies him and bounces too.",
-          "expressions": {"kabir": "wide excited grin", "avi": "giggling imitation"},
+          "characters": ["leo", "max"],
+          "action": "Leo bounces in his chair with arms up; beside him in the booster seat Max copies him and bounces too.",
+          "expressions": {"leo": "wide excited grin", "max": "giggling imitation"},
           "dialogue": [
-            {"character": "kabir", "line": "Bananas! Bananas!", "delivery": "excited, fast"},
-            {"character": "avi", "line": "Me too!", "delivery": "toddler squeal, joyful"}
+            {"character": "leo", "line": "Bananas! Bananas!", "delivery": "excited, fast"},
+            {"character": "max", "line": "Me too!", "delivery": "toddler squeal, joyful"}
           ],
           "sfx": ["chair squeaks", "toddler giggle"],
           "music": "Bright ukulele morning theme",
-          "animation_prompt": "Medium two-shot. @kabir bounces in his chair with both arms in the air, shouting 'Bananas! Bananas!'. Beside him in a booster seat, @avi copies him, bouncing and squealing 'Me too!'. Warm sunny kitchen, gentle dolly-in."
+          "animation_prompt": "Medium two-shot. @leo bounces in his chair with both arms in the air, shouting 'Bananas! Bananas!'. Beside him in a booster seat, @max copies him, bouncing and squealing 'Me too!'. Warm sunny kitchen, gentle dolly-in."
         }
       ]
     },
     {
       "scene_no": 3, "beat": "incident", "start": 10.0, "end": 28.5, "location": "kitchen", "transition_out": "cut",
-      "description": "Kiran serves bananas; Avi's secret 'me too' lands bananas in Kiran's cereal; Momo reaches for a pancake; Pepper's banana escapes to the floor.",
+      "description": "Oliver serves bananas; Max's secret 'me too' lands bananas in Oliver's cereal; Charlie reaches for a pancake; Daisy's banana escapes to the floor.",
       "shots": [
         {
           "shot_id": "001-05", "start": 10.0, "end": 13.0, "shot_type": "medium",
           "camera": "Medium shot, handheld-style slight sway",
-          "characters": ["kiran"],
-          "action": "Kiran peels a banana, breaks it into pieces by hand and drops them into two small bowls, one for Kabir and one for Avi, out of frame at the table.",
-          "expressions": {"kiran": "cheerful, helpful, a little teasing"},
-          "dialogue": [{"character": "kiran", "line": "Banana pieces coming up!", "delivery": "warm and playful"}],
+          "characters": ["oliver"],
+          "action": "Oliver peels a banana, breaks it into pieces by hand and drops them into two small bowls, one for Leo and one for Max, out of frame at the table.",
+          "expressions": {"oliver": "cheerful, helpful, a little teasing"},
+          "dialogue": [{"character": "oliver", "line": "Banana pieces coming up!", "delivery": "warm and playful"}],
           "sfx": ["banana peel squeak", "soft plops into bowls"],
           "music": "Bright ukulele morning theme",
-          "animation_prompt": "Medium shot of @kiran at the kitchen counter peeling a banana and breaking it into pieces by hand, dropping them into two small bowls. He smiles warmly and says 'Banana pieces coming up!'. Sunny kitchen, slight handheld sway."
+          "animation_prompt": "Medium shot of @oliver at the kitchen counter peeling a banana and breaking it into pieces by hand, dropping them into two small bowls. He smiles warmly and says 'Banana pieces coming up!'. Sunny kitchen, slight handheld sway."
         },
         {
           "shot_id": "001-06", "start": 13.0, "end": 16.0, "shot_type": "close-up over-the-shoulder",
-          "camera": "Close-up on the cereal bowl in the foreground, Avi's chubby hand enters from the side; Kiran's turned back is soft in the background",
-          "characters": ["avi", "kiran"],
-          "action": "Kiran turns to put the milk back in the fridge. Avi's small hand reaches in and drops banana pieces, plop, plop, plop, into Kiran's cereal bowl, and then pulls back with a giggle.",
-          "expressions": {"avi": "secret mischievous grin", "kiran": "unaware, humming (back turned)"},
+          "camera": "Close-up on the cereal bowl in the foreground, Max's chubby hand enters from the side; Oliver's turned back is soft in the background",
+          "characters": ["max", "oliver"],
+          "action": "Oliver turns to put the milk back in the fridge. Max's small hand reaches in and drops banana pieces, plop, plop, plop, into Oliver's cereal bowl, and then pulls back with a giggle.",
+          "expressions": {"max": "secret mischievous grin", "oliver": "unaware, humming (back turned)"},
           "dialogue": [],
           "sfx": ["plop", "plop", "plop", "tiny toddler giggle"],
           "music": "Mischief wobble: muted marimba trickle",
-          "animation_prompt": "Close-up of a bowl of cereal in the foreground. @avi's small chubby hand enters from the side and drops three pieces of banana into the cereal, plop, plop, plop, then pulls away. In the soft-focus background @kiran has his back turned, putting a milk carton in the fridge. Sunny kitchen."
+          "animation_prompt": "Close-up of a bowl of cereal in the foreground. @max's small chubby hand enters from the side and drops three pieces of banana into the cereal, plop, plop, plop, then pulls away. In the soft-focus background @oliver has his back turned, putting a milk carton in the fridge. Sunny kitchen."
         },
         {
           "shot_id": "001-07", "start": 16.0, "end": 18.5, "shot_type": "close-up",
-          "camera": "Close-up on Avi, static",
-          "characters": ["avi"],
-          "action": "Avi grins proudly with banana on his chin, rocks side to side, and claps once.",
-          "expressions": {"avi": "proud, delighted, mischievous"},
-          "dialogue": [{"character": "avi", "line": "Mix, mix!", "delivery": "singsong toddler"}],
+          "camera": "Close-up on Max, static",
+          "characters": ["max"],
+          "action": "Max grins proudly with banana on his chin, rocks side to side, and claps once.",
+          "expressions": {"max": "proud, delighted, mischievous"},
+          "dialogue": [{"character": "max", "line": "Mix, mix!", "delivery": "singsong toddler"}],
           "sfx": ["single clap", "toddler giggle"],
           "music": "Mischief wobble: muted marimba trickle",
-          "animation_prompt": "Close-up of @avi in his booster seat with a smear of banana on his chin, grinning proudly, rocking side to side and clapping once while saying 'Mix, mix!'. Sunny kitchen, soft focus background."
+          "animation_prompt": "Close-up of @max in his booster seat with a smear of banana on his chin, grinning proudly, rocking side to side and clapping once while saying 'Mix, mix!'. Sunny kitchen, soft focus background."
         },
         {
           "shot_id": "001-08", "start": 18.5, "end": 21.5, "shot_type": "low-angle medium",
-          "camera": "Low-angle medium shot with a slow tilt up following Momo's reach",
-          "characters": ["momo", "riya"],
-          "action": "Momo rests his front paws on a chair, stretches his neck toward the pancake on Riya's plate and starts to nudge the plate toward the table edge. Riya notices from off-screen.",
-          "expressions": {"momo": "hopeful, tongue out, tail wagging", "riya": "alarmed, then amused"},
-          "dialogue": [{"character": "riya", "line": "Momo, no!", "delivery": "off-screen, laughing"}],
+          "camera": "Low-angle medium shot with a slow tilt up following Charlie's reach",
+          "characters": ["charlie", "sophie"],
+          "action": "Charlie rests his front paws on a chair, stretches his neck toward the pancake on Sophie's plate and starts to nudge the plate toward the table edge. Sophie notices from off-screen.",
+          "expressions": {"charlie": "hopeful, tongue out, tail wagging", "sophie": "alarmed, then amused"},
+          "dialogue": [{"character": "sophie", "line": "Charlie, no!", "delivery": "off-screen, laughing"}],
           "sfx": ["paws on the chair", "plate scrape", "excited pant"],
           "music": "Mischief wobble: muted marimba trickle",
-          "animation_prompt": "Low-angle medium shot. @momo rests his front paws on a wooden kitchen chair and stretches his nose toward a pancake on a plate, nudging the plate slowly toward the table edge. @riya, partly visible at the table, says 'Momo, no!' with a laugh. Slow tilt up, sunny kitchen."
+          "animation_prompt": "Low-angle medium shot. @charlie rests his front paws on a wooden kitchen chair and stretches his nose toward a pancake on a plate, nudging the plate slowly toward the table edge. @sophie, partly visible at the table, says 'Charlie, no!' with a laugh. Slow tilt up, sunny kitchen."
         },
         {
           "shot_id": "001-09", "start": 21.5, "end": 24.0, "shot_type": "medium",
-          "camera": "Medium shot, quick pan from Anika to Momo",
-          "characters": ["anika", "momo"],
-          "action": "Anika swoops in and lifts the pancake plate high out of Momo's reach. Momo sits and gives huge puppy eyes.",
-          "expressions": {"anika": "playful mock-stern with twinkling eyes", "momo": "puppy-eyes plea"},
-          "dialogue": [{"character": "anika", "line": "Not for you, Momo!", "delivery": "laughing, gentle"}],
+          "camera": "Medium shot, quick pan from Emma to Charlie",
+          "characters": ["emma", "charlie"],
+          "action": "Emma swoops in and lifts the pancake plate high out of Charlie's reach. Charlie sits and gives huge puppy eyes.",
+          "expressions": {"emma": "playful mock-stern with twinkling eyes", "charlie": "puppy-eyes plea"},
+          "dialogue": [{"character": "emma", "line": "Not for you, Charlie!", "delivery": "laughing, gentle"}],
           "sfx": ["whoosh of the plate lifting", "soft dog whine"],
           "music": "Mischief wobble: muted marimba trickle",
-          "animation_prompt": "Medium shot. @anika lifts a plate of pancakes high out of reach with a playful mock-stern smile. At her feet @momo sits with huge pleading puppy eyes, head tilted, tail sweeping the floor. Anika says 'Not for you, Momo!'. Quick pan, sunny kitchen."
+          "animation_prompt": "Medium shot. @emma lifts a plate of pancakes high out of reach with a playful mock-stern smile. At her feet @charlie sits with huge pleading puppy eyes, head tilted, tail sweeping the floor. Emma says 'Not for you, Charlie!'. Quick pan, sunny kitchen."
         },
         {
           "shot_id": "001-10", "start": 24.0, "end": 26.5, "shot_type": "close-up",
           "camera": "Close-up on the counter edge, static, then a short tilt down",
-          "characters": ["pepper"],
-          "action": "Pepper's paw nudges a banana along the counter; it rolls over the edge and thumps to the floor. Pepper hops silently down and sits with the banana between her white-socked front paws like a prize, giving one slow blink.",
-          "expressions": {"pepper": "calm, smug, slow blink"},
+          "characters": ["daisy"],
+          "action": "Daisy's paw nudges a banana along the counter; it rolls over the edge and thumps to the floor. Daisy hops silently down and sits with the banana between her white-socked front paws like a prize, giving one slow blink.",
+          "expressions": {"daisy": "calm, smug, slow blink"},
           "dialogue": [],
           "sfx": ["tiny paw tap", "banana thump", "soft cat landing"],
           "music": "Mischief wobble: muted marimba trickle",
-          "animation_prompt": "Close-up at the edge of a kitchen counter. @pepper's white-socked paw nudges a banana; it rolls over the edge and thumps onto the floor. @pepper hops down silently and sits proudly with the banana between her front paws, giving a slow smug blink. Sunny kitchen, static camera then short tilt down."
+          "animation_prompt": "Close-up at the edge of a kitchen counter. @daisy's white-socked paw nudges a banana; it rolls over the edge and thumps onto the floor. @daisy hops down silently and sits proudly with the banana between her front paws, giving a slow smug blink. Sunny kitchen, static camera then short tilt down."
         },
         {
           "shot_id": "001-11", "start": 26.5, "end": 28.5, "shot_type": "medium",
-          "camera": "Medium shot of Kabir pointing, slight whip-pan toward the floor",
-          "characters": ["kabir"],
-          "action": "Kabir spots Pepper with the banana and points with his whole arm, mouth open.",
-          "expressions": {"kabir": "gasp of surprise then giggle"},
-          "dialogue": [{"character": "kabir", "line": "Pepper took a banana!", "delivery": "outraged but giggling"}],
+          "camera": "Medium shot of Leo pointing, slight whip-pan toward the floor",
+          "characters": ["leo"],
+          "action": "Leo spots Daisy with the banana and points with his whole arm, mouth open.",
+          "expressions": {"leo": "gasp of surprise then giggle"},
+          "dialogue": [{"character": "leo", "line": "Daisy took a banana!", "delivery": "outraged but giggling"}],
           "sfx": ["gasp"],
           "music": "Mischief wobble: muted marimba trickle",
-          "animation_prompt": "Medium shot of @kabir at the breakfast table pointing with his whole arm toward the floor with his mouth wide open in a gasp, saying 'Pepper took a banana!', then giggling. Sunny kitchen, slight whip-pan toward the floor."
+          "animation_prompt": "Medium shot of @leo at the breakfast table pointing with his whole arm toward the floor with his mouth wide open in a gasp, saying 'Daisy took a banana!', then giggling. Sunny kitchen, slight whip-pan toward the floor."
         }
       ]
     },
     {
       "scene_no": 4, "beat": "resolution", "start": 28.5, "end": 35.0, "location": "kitchen", "transition_out": "cut",
-      "description": "Kiran takes the first suspicious spoonful of banana cereal and the family reacts.",
+      "description": "Oliver takes the first suspicious spoonful of banana cereal and the family reacts.",
       "shots": [
         {
           "shot_id": "001-12", "start": 28.5, "end": 32.0, "shot_type": "wide to close-up push",
-          "camera": "Wide shot of the table that pushes into a close-up on Kiran's face",
-          "characters": ["kiran", "anika", "riya", "kabir", "avi"],
-          "action": "Kiran sits down and lifts a heaped spoonful of cereal; everyone at the table freezes and watches. He chews slowly, then his eyes widen as he notices the banana.",
-          "expressions": {"kiran": "suspicious chewing then surprised wide eyes", "anika": "trying not to laugh", "riya": "giggling behind her hand", "kabir": "waiting with huge eyes", "avi": "innocent grin"},
-          "dialogue": [{"character": "kiran", "line": "Bananas... in my cereal?", "delivery": "puzzled, mid-chew"}],
+          "camera": "Wide shot of the table that pushes into a close-up on Oliver's face",
+          "characters": ["oliver", "emma", "sophie", "leo", "max"],
+          "action": "Oliver sits down and lifts a heaped spoonful of cereal; everyone at the table freezes and watches. He chews slowly, then his eyes widen as he notices the banana.",
+          "expressions": {"oliver": "suspicious chewing then surprised wide eyes", "emma": "trying not to laugh", "sophie": "giggling behind her hand", "leo": "waiting with huge eyes", "max": "innocent grin"},
+          "dialogue": [{"character": "oliver", "line": "Bananas... in my cereal?", "delivery": "puzzled, mid-chew"}],
           "sfx": ["spoon clink", "slow chew", "tiny comedic 'huh?' sting"],
           "music": "Music drops out for 1 second, then returns softly",
-          "animation_prompt": "Wide shot of the breakfast table pushing in to a close-up of @kiran lifting a spoonful of cereal with banana pieces. @anika, @riya, @kabir and @avi freeze and watch him. Kiran chews slowly, his eyes widen and he says 'Bananas... in my cereal?'. Sunny kitchen, slow push-in."
+          "animation_prompt": "Wide shot of the breakfast table pushing in to a close-up of @oliver lifting a spoonful of cereal with banana pieces. @emma, @sophie, @leo and @max freeze and watch him. Oliver chews slowly, his eyes widen and he says 'Bananas... in my cereal?'. Sunny kitchen, slow push-in."
         },
         {
           "shot_id": "001-13", "start": 32.0, "end": 35.0, "shot_type": "medium",
           "camera": "Medium shot of the table, static, with a tiny bounce on the laugh",
-          "characters": ["kiran", "kabir", "avi"],
-          "action": "Kiran slowly smiles and nods, takes another spoonful and gives a thumbs-up. Kabir grabs a spoon and joins in; Avi claps.",
-          "expressions": {"kiran": "slow delighted smile", "kabir": "big grin", "avi": "clapping joy"},
+          "characters": ["oliver", "leo", "max"],
+          "action": "Oliver slowly smiles and nods, takes another spoonful and gives a thumbs-up. Leo grabs a spoon and joins in; Max claps.",
+          "expressions": {"oliver": "slow delighted smile", "leo": "big grin", "max": "clapping joy"},
           "dialogue": [
-            {"character": "kiran", "line": "Hmm... it's actually yummy!", "delivery": "pleasantly surprised"},
-            {"character": "kabir", "line": "Banana cereal!", "delivery": "excited"},
-            {"character": "avi", "line": "Yay!", "delivery": "toddler cheer"}
+            {"character": "oliver", "line": "Hmm... it's actually yummy!", "delivery": "pleasantly surprised"},
+            {"character": "leo", "line": "Banana cereal!", "delivery": "excited"},
+            {"character": "max", "line": "Yay!", "delivery": "toddler cheer"}
           ],
           "sfx": ["spoon scrape", "clapping"],
           "music": "Warm major-key resolve",
-          "animation_prompt": "Medium shot at the breakfast table. @kiran slowly smiles, nods and gives a thumbs-up after another spoonful, saying 'Hmm... it's actually yummy!'. @kabir grabs a spoon and cheers 'Banana cereal!'. @avi claps happily and says 'Yay!'. Sunny kitchen, warm light."
+          "animation_prompt": "Medium shot at the breakfast table. @oliver slowly smiles, nods and gives a thumbs-up after another spoonful, saying 'Hmm... it's actually yummy!'. @leo grabs a spoon and cheers 'Banana cereal!'. @max claps happily and says 'Yay!'. Sunny kitchen, warm light."
         }
       ]
     },
     {
       "scene_no": 5, "beat": "payoff", "start": 35.0, "end": 40.0, "location": "kitchen", "transition_out": "end",
-      "description": "Momo gets his own breakfast, Pepper keeps her banana, and the whole family laughs.",
+      "description": "Charlie gets his own breakfast, Daisy keeps her banana, and the whole family laughs.",
       "shots": [
         {
           "shot_id": "001-14", "start": 35.0, "end": 37.5, "shot_type": "medium",
-          "camera": "Medium low-angle on Anika and Momo, slight dolly-in",
-          "characters": ["anika", "momo", "pepper"],
-          "action": "Anika crouches and sets a dog bowl of dog food in front of Momo. Momo wags and digs in; in the background Pepper sits proudly by her banana, tail flicking.",
-          "expressions": {"anika": "warm grin", "momo": "ecstatic", "pepper": "smug and unbothered"},
-          "dialogue": [{"character": "anika", "line": "And Momo gets his own breakfast!", "delivery": "warm, amused"}],
+          "camera": "Medium low-angle on Emma and Charlie, slight dolly-in",
+          "characters": ["emma", "charlie", "daisy"],
+          "action": "Emma crouches and sets a dog bowl of dog food in front of Charlie. Charlie wags and digs in; in the background Daisy sits proudly by her banana, tail flicking.",
+          "expressions": {"emma": "warm grin", "charlie": "ecstatic", "daisy": "smug and unbothered"},
+          "dialogue": [{"character": "emma", "line": "And Charlie gets his own breakfast!", "delivery": "warm, amused"}],
           "sfx": ["bowl clink", "happy crunching"],
           "music": "Warm major-key resolve",
-          "animation_prompt": "Medium low-angle shot. @anika crouches and sets a dog bowl of dog food in front of @momo, who wags his whole body and starts eating happily. In the soft-focus background @pepper sits proudly beside a banana, tail flicking. Anika says 'And Momo gets his own breakfast!'. Sunny kitchen."
+          "animation_prompt": "Medium low-angle shot. @emma crouches and sets a dog bowl of dog food in front of @charlie, who wags his whole body and starts eating happily. In the soft-focus background @daisy sits proudly beside a banana, tail flicking. Emma says 'And Charlie gets his own breakfast!'. Sunny kitchen."
         },
         {
           "shot_id": "001-15", "start": 37.5, "end": 40.0, "shot_type": "wide",
           "camera": "Wide shot of the full table and family, static, then a hold on the laugh",
-          "characters": ["kiran", "anika", "riya", "kabir", "avi", "momo", "pepper"],
-          "action": "The family laughs together around the table. Kiran raises a spoon of banana cereal like a toast. Avi lifts his own spoon and shouts his signature line. Momo licks his nose by the table; Pepper sits by her banana. Everyone holds in a happy freeze.",
-          "expressions": {"kiran": "delighted laugh", "anika": "shoulders shaking with laughter", "riya": "giggling", "kabir": "cackling", "avi": "triumphant grin", "momo": "satisfied lick", "pepper": "slow blink"},
-          "dialogue": [{"character": "avi", "line": "Me too!", "delivery": "proud toddler cheer"}],
+          "characters": ["oliver", "emma", "sophie", "leo", "max", "charlie", "daisy"],
+          "action": "The family laughs together around the table. Oliver raises a spoon of banana cereal like a toast. Max lifts his own spoon and shouts his signature line. Charlie licks his nose by the table; Daisy sits by her banana. Everyone holds in a happy freeze.",
+          "expressions": {"oliver": "delighted laugh", "emma": "shoulders shaking with laughter", "sophie": "giggling", "leo": "cackling", "max": "triumphant grin", "charlie": "satisfied lick", "daisy": "slow blink"},
+          "dialogue": [{"character": "max", "line": "Me too!", "delivery": "proud toddler cheer"}],
           "sfx": ["family laughter", "happy chime button"],
           "music": "Cheerful button ending",
-          "animation_prompt": "Wide shot of the full breakfast table. @kiran raises a spoon of banana cereal like a toast, @anika, @riya and @kabir laugh, and @avi lifts his spoon shouting 'Me too!'. @momo licks his nose beside the table and @pepper sits by a banana. Sunny kitchen, everyone holds in a happy freeze."
+          "animation_prompt": "Wide shot of the full breakfast table. @oliver raises a spoon of banana cereal like a toast, @emma, @sophie and @leo laugh, and @max lifts his spoon shouting 'Me too!'. @charlie licks his nose beside the table and @daisy sits by a banana. Sunny kitchen, everyone holds in a happy freeze."
         }
       ]
     }

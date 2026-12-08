@@ -20,15 +20,15 @@ Mix, mix!
 
 6
 00:00:18,700 --> 00:00:21,350
-Momo, no!
+Charlie, no!
 
 7
 00:00:21,700 --> 00:00:23,850
-Not for you, Momo!
+Not for you, Charlie!
 
 8
 00:00:26,700 --> 00:00:28,350
-Pepper took a banana!
+Daisy took a banana!
 
 9
 00:00:28,700 --> 00:00:31,850
@@ -49,7 +49,7 @@ Yay!
 
 13
 00:00:35,200 --> 00:00:37,350
-And Momo gets his own
+And Charlie gets his own
 breakfast!
 
 14

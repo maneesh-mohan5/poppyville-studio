@@ -16,7 +16,7 @@ from ..quality_control.report import Report
 from .llm import LLMClient
 from .novelty import check_novelty, fingerprint
 
-MAIN_CAST = ["kiran", "anika", "riya", "kabir", "avi", "momo", "pepper"]
+MAIN_CAST = ["oliver", "emma", "sophie", "leo", "max", "charlie", "daisy"]
 
 
 def target_counts(n: int, allocation: dict[str, int]) -> dict[str, int]:

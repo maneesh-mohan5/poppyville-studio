@@ -31,10 +31,10 @@ claims and an ending type, so a script is directly usable for production.
 ## 4. Dialogue rules
 
 - Age-appropriate English; short, natural lines; **at most 9 words per line** for any character.
-- **Per-character limits:** Kiran 9, Anika 9, Riya 8, Kabir 6, **Avi 3** (his words are simple: "Me too!", "Apple!",
-  "Yay!", "Bubbles!"), **Momo and Pepper 0** (animals use sounds only).
+- **Per-character limits:** Oliver 9, Emma 9, Sophie 8, Leo 6, **Max 3** (his words are simple: "Me too!", "Apple!",
+  "Yay!", "Bubbles!"), **Charlie and Daisy 0** (animals use sounds only).
 - **Speed:** a line must fit its shot at a comfortable speed. Warning above 2.6 words/second, error above 3.2.
-- **Speech style:** Kiran warm and calm, Anika encouraging, Riya confident and a bit "teacher-like", Kabir short and
+- **Speech style:** Oliver warm and calm, Emma encouraging, Sophie confident and a bit "teacher-like", Leo short and
   excited, with repeated words ("Bananas! Bananas!").
 - Children say "Dad" and "Mum" (proposed; owner to confirm). Parents use first names with each other.
 - No insults, name-calling, swearing, "shut up", or mean teasing. The validator rejects a banned-word list.

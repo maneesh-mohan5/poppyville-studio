@@ -79,16 +79,16 @@ secrets are in the repository (scanned).
 | ID | Title | Length | Shots | Largest cast in one shot |
 |---|---|---|---|---|
 | PV-001 | The Breakfast Mix-Up | 40 s | 15 | 7 |
-| PV-002 | Momo and the Muddy Garden | 42 s | 13 | 6 |
+| PV-002 | Charlie and the Muddy Garden | 42 s | 13 | 6 |
 | PV-003 | Where Did the Five Apples Go? | 44 s | 14 | 4 |
 
 The validator flags every shot containing a hazard word so a human looks at it. I reviewed all five flags:
 
 - 001-01 "sharp": a camera term ("sharp focus"); no issue.
-- 001-02 stove: only Anika at the stove, children seated; safe.
-- 002-12 bath/tub: **changed**: the toddler no longer "toddles up" to the water; Avi now sits on a blanket within Anika's
+- 001-02 stove: only Emma at the stove, children seated; safe.
+- 002-12 bath/tub: **changed**: the toddler no longer "toddles up" to the water; Max now sits on a blanket within Emma's
   arm's reach.
-- 003-13 slicing: **changed**: children now stay at the sink and table, away from the cutting board; only Anika uses the
+- 003-13 slicing: **changed**: children now stay at the sink and table, away from the cutting board; only Emma uses the
   knife.
 
 These are creative and safety edits I made as head writer; you can reverse them. A human (you) should still read the
@@ -114,7 +114,7 @@ will draw the characters correctly; those need humans and the quality test.
 |---|---|---|
 | 1 | Approve or change the **proposed character visual designs** (outfits, hair, colours; names, ages, roles and personalities stay as you set them) | Review `bible/character-bible.md`; ask for any changes |
 | 2 | Confirm children say **"Dad" and "Mum"** | Yes |
-| 3 | Approve **supporting cast names** (Ms. Meera, Zoya, Leo, Auntie Rosa, Mr. Tan, Mr. Dev, Mrs. Okafor) or give your own | Approve or edit; they are not used in the pilots |
+| 3 | Approve **supporting cast names** (Ms. Meera, Zoya, NEIGHBOUR_TBD, Auntie Rosa, Mr. Tan, Mr. Dev, Mrs. Okafor) or give your own | Approve or edit; they are not used in the pilots |
 | 4 | **Create/connect a private GitHub repository** | Yes (section 5) |
 | 5 | Approve the **animation test** and budget (expected about $45, cap $80) and how provider accounts are opened (prepaid, spending limit, no auto-recharge) | Approve; owner funds the accounts, keys stay out of git |
 | 6 | **Voices**: licensed synthetic, or human voice actors? (no cloned voices, no real children) | Test licensed synthetic first; consider actors if the test voices sound artificial |
