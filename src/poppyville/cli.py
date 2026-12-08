@@ -203,6 +203,51 @@ def cmd_render_bible(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_animatic(args: argparse.Namespace) -> int:
+    from .editing.animatic import AnimaticError, probe_duration, render_animatic
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    rep = validate_episode(ep, config.load_character_bible(), config.load_locations(), config.load_rules())
+    if not rep.ok:
+        print(rep.format())
+        print("animatic not rendered: fix the script errors first")
+        return 1
+    out = Path(args.out) if args.out else _root() / "assets/video/animatics" / f"{src.stem}-animatic.mp4"
+    try:
+        render_animatic(ep, config.load_character_bible(), out, font=args.font)
+    except AnimaticError as exc:
+        print(f"error: {exc}")
+        return 1
+    dur = probe_duration(out)
+    print(f"wrote {out} ({dur:.1f} s; script says {ep['duration_seconds']} s). "
+          "This is a timing draft stamped 'ANIMATIC - NOT FINAL'; it can never be recorded as the episode video.")
+    return 0
+
+
+def cmd_title_check(args: argparse.Namespace) -> int:
+    from .packaging import check_title
+    names = [c["name"] for c in config.load_character_bible()["characters"].values()]
+    title = args.title
+    if args.episode:
+        title = title or config.load_episode(_resolve(args.episode))["title"]
+    if not title:
+        print("give a title or --episode")
+        return 2
+    rep = check_title(title, args.thumb or "", names)
+    print(f'"{title}"' + (f'  /  thumbnail: "{args.thumb}"' if args.thumb else ""))
+    print(rep.format())
+    return 0 if rep.ok else 1
+
+
+def cmd_style_prompts(args: argparse.Namespace) -> int:
+    from .packaging import build_style_sheet
+    out = _root() / "docs/style-exploration" / f"{args.character}-styles.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(build_style_sheet(config.load_character_bible(), args.character), encoding="utf-8")
+    print(f"wrote {out}")
+    return 0
+
+
 def cmd_controls(args: argparse.Namespace) -> int:
     print(json.dumps(load_controls(_root() / "records/publishing_controls.json"), indent=2))
     return 0
@@ -261,6 +306,22 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--approved-by", required=True)
     s.add_argument("--evidence", required=True, help="the owner's approval message")
     s.set_defaults(fn=cmd_approve)
+
+    s = sub.add_parser("animatic", help="render a free, timed storyboard video (draft, never the final episode)")
+    s.add_argument("file")
+    s.add_argument("--out")
+    s.add_argument("--font", help="path to a .ttf font if the default is not found")
+    s.set_defaults(fn=cmd_animatic)
+
+    s = sub.add_parser("title-check", help="check a title and thumbnail text against kid-safe packaging rules")
+    s.add_argument("title", nargs="?")
+    s.add_argument("--thumb", default="")
+    s.add_argument("--episode", help="use this episode's title")
+    s.set_defaults(fn=cmd_title_check)
+
+    s = sub.add_parser("style-prompts", help="write an art-style exploration prompt sheet for one character")
+    s.add_argument("--character", default="riya")
+    s.set_defaults(fn=cmd_style_prompts)
 
     sub.add_parser("render-bible", help="render bible/character-bible.md from the JSON").set_defaults(fn=cmd_render_bible)
     sub.add_parser("controls", help="show publishing controls").set_defaults(fn=cmd_controls)
