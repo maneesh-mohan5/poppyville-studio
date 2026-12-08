@@ -39,6 +39,10 @@ python -m poppyville plan --n 21
 python -m poppyville status
 python -m poppyville estimate-cost episodes/episode-001-breakfast-mixup.json --model kling-3.0-omni-1080p
 python -m poppyville check-publish PV-001
+python -m poppyville init-review PV-001      # review-package skeleton (never complete without a real video)
+python -m poppyville register --all          # validate + record in the story database
+python -m poppyville render-bible            # regenerate bible/character-bible.md and neighbourhood.md
+python -m pytest                             # 117 tests
 ```
 
 ## Workflow per episode

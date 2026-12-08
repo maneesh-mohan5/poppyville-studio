@@ -193,6 +193,16 @@ def cmd_approve(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_render_bible(args: argparse.Namespace) -> int:
+    from .bible_docs import render_character_bible_md, render_neighbourhood_md
+    for name, text in (("character-bible.md", render_character_bible_md(config.load_character_bible())),
+                       ("neighbourhood.md", render_neighbourhood_md(config.load_locations()))):
+        out = _root() / "bible" / name
+        out.write_text(text, encoding="utf-8")
+        print(f"wrote {out}")
+    return 0
+
+
 def cmd_controls(args: argparse.Namespace) -> int:
     print(json.dumps(load_controls(_root() / "records/publishing_controls.json"), indent=2))
     return 0
@@ -252,6 +262,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--evidence", required=True, help="the owner's approval message")
     s.set_defaults(fn=cmd_approve)
 
+    sub.add_parser("render-bible", help="render bible/character-bible.md from the JSON").set_defaults(fn=cmd_render_bible)
     sub.add_parser("controls", help="show publishing controls").set_defaults(fn=cmd_controls)
     return p
 
