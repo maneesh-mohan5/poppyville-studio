@@ -1,0 +1,584 @@
+{
+  "episode_id": "PV-000",
+  "number": 0,
+  "title": "Welcome to Poppyville",
+  "slug": "series-introduction",
+  "category": "series_introduction",
+  "age_group": "2-8",
+  "duration_seconds": 50,
+  "aspect_ratio": "9:16",
+  "story_objective": "A one-time welcome: meet the neighbourhood and all seven family members through one small, funny everyday moment, and end on the tagline.",
+  "summary": "On family photo day, Sophie welcomes the viewer and introduces Dad, Mum, Leo and Max as they gather in the garden. Just as the photo is set up, Charlie is chasing a butterfly and Daisy is sitting on the fence. Oliver sets the timer, the pets come back just in time, and the family photo becomes the Poppyville tagline.",
+  "characters": [
+    "oliver",
+    "emma",
+    "sophie",
+    "leo",
+    "max",
+    "charlie",
+    "daisy"
+  ],
+  "location": "garden",
+  "main_conflict": "The family photo cannot be taken because the dog and cat have wandered out of the picture.",
+  "jokes": [
+    "Oliver strikes a superhero pose with a folded camera tripod",
+    "Charlie chases a butterfly while everyone waits for the photo",
+    "Charlie licks Dad's ear at the exact moment the shutter clicks"
+  ],
+  "ending_type": "family_photo_freeze",
+  "educational_topic": null,
+  "educational_claims": [],
+  "takeaway": "This is the Poppyville family; every day here has a little story.",
+  "opening_hook": "A dog's nose pops up between red poppies and he does a tiny sneeze.",
+  "safety_notes": [
+    "Charlie chases a butterfly inside the fenced family garden, not near any street.",
+    "Daisy sits on a low garden fence and hops down onto the soft blanket.",
+    "The children sit on the blanket; only Oliver handles the camera and tripod."
+  ],
+  "music": {
+    "overall": "Original Poppyville theme: bright ukulele and glockenspiel melody with playful pizzicato and warm strings, about 104 BPM, building to a full, happy finish on the photo.",
+    "cues": [
+      {
+        "at": 0.0,
+        "cue": "Two bright ukulele plucks"
+      },
+      {
+        "at": 3.5,
+        "cue": "Theme melody on glockenspiel"
+      },
+      {
+        "at": 17.5,
+        "cue": "Bouncy pizzicato garden section"
+      },
+      {
+        "at": 24.5,
+        "cue": "Curious pluck pause"
+      },
+      {
+        "at": 34.0,
+        "cue": "Ticking countdown"
+      },
+      {
+        "at": 41.0,
+        "cue": "Theme swells"
+      },
+      {
+        "at": 47.5,
+        "cue": "Final theme button"
+      }
+    ]
+  },
+  "ending": "The family photo freezes, Charlie licking Oliver's ear and Max mid-giggle, and settles into a frame as the poppy mark and the tagline 'Every Day Has a Little Story!' appear.",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "beat": "hook",
+      "start": 0.0,
+      "end": 3.5,
+      "location": "street",
+      "transition_out": "crane up",
+      "description": "Morning on a sunny Poppyville street. A dog's nose pops up between the poppies.",
+      "shots": [
+        {
+          "shot_id": "000-01",
+          "start": 0.0,
+          "end": 3.5,
+          "shot_type": "low close-up",
+          "camera": "Low close-up on a window box of red poppies, slight push-in",
+          "characters": [
+            "charlie"
+          ],
+          "action": "Red poppies sway in a window box on a sunny street. Charlie's golden head pops up between them, a petal lands on his nose, he does a tiny sneeze and his ears flop.",
+          "expressions": {
+            "charlie": "surprised, then happy panting"
+          },
+          "dialogue": [],
+          "sfx": [
+            "soft breeze",
+            "tiny dog sneeze",
+            "boing"
+          ],
+          "music": "Theme opens: two bright plucks of ukulele",
+          "animation_prompt": "Low close-up of a window box full of red poppies on a sunny residential street in the morning. @charlie's head pops up between the flowers, a petal lands on his nose, he does a tiny sneeze and his floppy ears bounce. Slight push-in."
+        }
+      ]
+    },
+    {
+      "scene_no": 2,
+      "beat": "situation",
+      "start": 3.5,
+      "end": 17.5,
+      "location": "house_exterior",
+      "transition_out": "follow the family round the side gate",
+      "description": "Sophie welcomes the viewer, announces family photo day and introduces Mum and Dad as they come out of the house.",
+      "shots": [
+        {
+          "shot_id": "000-02",
+          "start": 3.5,
+          "end": 7.0,
+          "shot_type": "wide crane",
+          "camera": "Camera cranes up from the window box to reveal the family home, then settles on the front door",
+          "characters": [
+            "sophie"
+          ],
+          "action": "The camera rises to reveal the cheerful family home. The front door swings open and Sophie skips out onto the step and waves straight at the camera.",
+          "expressions": {
+            "sophie": "big confident smile"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "Welcome to Poppyville!",
+              "delivery": "bright, welcoming"
+            }
+          ],
+          "sfx": [
+            "door opens",
+            "happy skip steps"
+          ],
+          "music": "Theme melody enters on glockenspiel",
+          "animation_prompt": "Wide crane shot rising from a poppy window box to reveal a cheerful family house on a sunny street. The front door opens and @sophie skips out onto the step and waves at the camera. Morning light."
+        },
+        {
+          "shot_id": "000-03",
+          "start": 7.0,
+          "end": 10.5,
+          "shot_type": "medium",
+          "camera": "Medium shot on Sophie, slight dolly-in",
+          "characters": [
+            "sophie"
+          ],
+          "action": "Sophie holds up a small drawing of seven stick figures and a dog and cat, and points at it proudly.",
+          "expressions": {
+            "sophie": "excited, eyebrows up"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "Today is family photo day!",
+              "delivery": "excited explainer"
+            }
+          ],
+          "sfx": [
+            "paper rustle"
+          ],
+          "music": "Theme continues",
+          "animation_prompt": "Medium shot of @sophie on the front step holding up her own crayon drawing of a family with a dog and a cat, pointing at it proudly. Slight dolly-in."
+        },
+        {
+          "shot_id": "000-04",
+          "start": 10.5,
+          "end": 14.0,
+          "shot_type": "medium two-shot",
+          "camera": "Medium two-shot, camera pans with Oliver",
+          "characters": [
+            "sophie",
+            "oliver"
+          ],
+          "action": "Oliver steps out carrying a folded camera tripod, strikes a playful superhero pose with it, and grins.",
+          "expressions": {
+            "sophie": "proud, giggling",
+            "oliver": "playful grin"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "That's my dad, Oliver!",
+              "delivery": "proud"
+            },
+            {
+              "character": "oliver",
+              "line": "Hello, everyone!",
+              "delivery": "warm and playful"
+            }
+          ],
+          "sfx": [
+            "tripod clack",
+            "comic whoosh"
+          ],
+          "music": "Playful bassoon bounce under the theme",
+          "animation_prompt": "Medium two-shot at the front door: @oliver steps out carrying a folded camera tripod and strikes a playful superhero pose with it, grinning, while @sophie giggles and points at him. Camera pans with Oliver."
+        },
+        {
+          "shot_id": "000-05",
+          "start": 14.0,
+          "end": 17.5,
+          "shot_type": "medium two-shot",
+          "camera": "Medium two-shot, gentle push-in",
+          "characters": [
+            "sophie",
+            "emma"
+          ],
+          "action": "Emma follows with a rolled picnic blanket under one arm and her sketchbook in the other hand, and gives the camera a little wave with the sketchbook.",
+          "expressions": {
+            "sophie": "happy",
+            "emma": "warm, welcoming smile"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "And my mum, Emma!",
+              "delivery": "happy"
+            },
+            {
+              "character": "emma",
+              "line": "Nice to meet you!",
+              "delivery": "warm"
+            }
+          ],
+          "sfx": [
+            "blanket flap"
+          ],
+          "music": "Warm strings join the theme",
+          "animation_prompt": "Medium two-shot at the front door: @emma comes out with a rolled picnic blanket under one arm and her sketchbook in the other hand and waves at the camera with the sketchbook, smiling warmly beside @sophie. Gentle push-in."
+        }
+      ]
+    },
+    {
+      "scene_no": 3,
+      "beat": "incident",
+      "start": 17.5,
+      "end": 34.0,
+      "location": "garden",
+      "transition_out": "cut",
+      "description": "In the garden Leo and Max arrive, but when everyone lines up for the photo the pets are nowhere in the picture.",
+      "shots": [
+        {
+          "shot_id": "000-06",
+          "start": 17.5,
+          "end": 21.0,
+          "shot_type": "wide",
+          "camera": "Wide shot of the sunny garden, camera tracks with Leo",
+          "characters": [
+            "leo",
+            "sophie"
+          ],
+          "action": "Leo zooms across the grass with his arms out like an aeroplane and skids to a stop next to Sophie.",
+          "expressions": {
+            "leo": "bursting with energy",
+            "sophie": "amused"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "My brother, Leo!",
+              "delivery": "amused"
+            },
+            {
+              "character": "leo",
+              "line": "Zoom zoom!",
+              "delivery": "excited"
+            }
+          ],
+          "sfx": [
+            "aeroplane mouth noise",
+            "grass swish"
+          ],
+          "music": "Theme speeds up with bouncy pizzicato",
+          "animation_prompt": "Wide shot of a sunny family garden with flower beds. @leo runs across the soft grass with his arms out like an aeroplane and stops next to @sophie, who laughs. Camera tracks with Leo."
+        },
+        {
+          "shot_id": "000-07",
+          "start": 21.0,
+          "end": 24.5,
+          "shot_type": "close-up",
+          "camera": "Close-up at toddler height, static",
+          "characters": [
+            "max"
+          ],
+          "action": "Max toddles into frame at the camera's height and waves both hands with a huge grin.",
+          "expressions": {
+            "max": "huge delighted grin"
+          },
+          "dialogue": [
+            {
+              "character": "max",
+              "line": "Hi! Me Max!",
+              "delivery": "toddler delight"
+            }
+          ],
+          "sfx": [
+            "toddler giggle"
+          ],
+          "music": "Tiny glockenspiel twinkle",
+          "animation_prompt": "Close-up at toddler height in the garden: @max toddles into frame and waves both hands at the camera with a huge delighted grin. Static camera."
+        },
+        {
+          "shot_id": "000-08",
+          "start": 24.5,
+          "end": 28.0,
+          "shot_type": "wide",
+          "camera": "Wide shot from behind the tripod, static",
+          "characters": [
+            "oliver",
+            "emma",
+            "sophie",
+            "leo",
+            "max"
+          ],
+          "action": "Oliver sets up the camera on the tripod. Emma spreads the blanket; the children sit in a row. Emma looks left and right: someone is missing.",
+          "expressions": {
+            "oliver": "focused",
+            "emma": "puzzled",
+            "sophie": "curious",
+            "leo": "wriggly",
+            "max": "happy"
+          },
+          "dialogue": [
+            {
+              "character": "emma",
+              "line": "Wait, where are Charlie and Daisy?",
+              "delivery": "puzzled"
+            }
+          ],
+          "sfx": [
+            "blanket flap",
+            "camera beep"
+          ],
+          "music": "Music pauses on a curious pluck",
+          "animation_prompt": "Wide shot from behind a camera on a tripod: @oliver adjusts the camera while @emma spreads a picnic blanket on the grass and @sophie, @leo and @max sit in a row. @emma looks left and right, puzzled. Static camera."
+        },
+        {
+          "shot_id": "000-09",
+          "start": 28.0,
+          "end": 31.0,
+          "shot_type": "medium",
+          "camera": "Medium shot, quick pan to follow the dog",
+          "characters": [
+            "charlie",
+            "leo"
+          ],
+          "action": "Charlie bounds happily after a butterfly around the flower bed. Leo points and laughs.",
+          "expressions": {
+            "charlie": "joyful, tongue out",
+            "leo": "laughing"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "That's Charlie, our dog!",
+              "delivery": "laughing, off-screen"
+            }
+          ],
+          "sfx": [
+            "happy woof",
+            "paw pitter-patter"
+          ],
+          "music": "Bouncy chase pizzicato",
+          "animation_prompt": "Medium shot in the garden: @charlie bounds happily after a butterfly around a flower bed, tongue out, while @leo points and laughs. Quick pan following the dog."
+        },
+        {
+          "shot_id": "000-10",
+          "start": 31.0,
+          "end": 34.0,
+          "shot_type": "low angle",
+          "camera": "Low angle up at the garden fence, static",
+          "characters": [
+            "daisy"
+          ],
+          "action": "Daisy sits on top of the low garden fence in the sun, flicks her tail and gives one slow, unimpressed blink.",
+          "expressions": {
+            "daisy": "calm, unimpressed slow blink"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "And Daisy, our cat.",
+              "delivery": "giggling, off-screen"
+            }
+          ],
+          "sfx": [
+            "single soft mew"
+          ],
+          "music": "One comic bassoon note",
+          "animation_prompt": "Low angle of @daisy sitting on top of a low wooden garden fence in the sunshine, flicking her tail and giving one slow, unimpressed blink. Static camera."
+        }
+      ]
+    },
+    {
+      "scene_no": 4,
+      "beat": "resolution",
+      "start": 34.0,
+      "end": 44.0,
+      "location": "garden",
+      "transition_out": "camera flash",
+      "description": "Oliver starts the timer, the pets come back just in time, and the whole family squeezes onto the blanket.",
+      "shots": [
+        {
+          "shot_id": "000-11",
+          "start": 34.0,
+          "end": 37.5,
+          "shot_type": "medium",
+          "camera": "Medium shot on the tripod, then Oliver jogs out of frame",
+          "characters": [
+            "oliver"
+          ],
+          "action": "Oliver presses the timer button and jogs back towards the blanket with his arms out.",
+          "expressions": {
+            "oliver": "playful hurry"
+          },
+          "dialogue": [
+            {
+              "character": "oliver",
+              "line": "Ten seconds! Everybody squeeze!",
+              "delivery": "playful hurry"
+            }
+          ],
+          "sfx": [
+            "beep beep beep"
+          ],
+          "music": "Ticking pizzicato countdown",
+          "animation_prompt": "Medium shot of @oliver pressing the timer button on a camera on a tripod in the garden, then jogging back towards the picnic blanket with his arms out. Playful hurry."
+        },
+        {
+          "shot_id": "000-12",
+          "start": 37.5,
+          "end": 41.0,
+          "shot_type": "wide",
+          "camera": "Wide shot of the blanket, static",
+          "characters": [
+            "oliver",
+            "emma",
+            "sophie",
+            "leo",
+            "max",
+            "charlie",
+            "daisy"
+          ],
+          "action": "Charlie bounds onto the blanket and plops down beside Leo. Daisy hops down from the fence and settles into Emma's lap. Max sits on Oliver's knee. Everyone squeezes together.",
+          "expressions": {
+            "oliver": "laughing",
+            "emma": "surprised laugh",
+            "sophie": "delighted",
+            "leo": "giggling",
+            "max": "clapping",
+            "charlie": "happy panting",
+            "daisy": "content"
+          },
+          "dialogue": [],
+          "sfx": [
+            "happy woof",
+            "soft thump",
+            "beep beep"
+          ],
+          "music": "Countdown builds",
+          "animation_prompt": "Wide shot of the whole family squeezing together on a picnic blanket in the garden: @charlie bounds in and plops down beside @leo, @daisy settles into @emma's lap, @max sits on @oliver's knee and @sophie leans in. Static camera."
+        },
+        {
+          "shot_id": "000-13",
+          "start": 41.0,
+          "end": 44.0,
+          "shot_type": "close-up",
+          "camera": "Close-up on the family from the camera's point of view",
+          "characters": [
+            "sophie",
+            "leo",
+            "max"
+          ],
+          "action": "From the camera's view, the family grins together; Charlie licks Oliver's ear just as the shutter clicks.",
+          "expressions": {
+            "sophie": "big smile",
+            "leo": "cheesy grin",
+            "max": "giggling"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "Say Poppyville!",
+              "delivery": "cheerful"
+            },
+            {
+              "character": "leo",
+              "line": "Poppyville!",
+              "delivery": "shouting happily"
+            },
+            {
+              "character": "max",
+              "line": "Ville!",
+              "delivery": "toddler giggle"
+            }
+          ],
+          "sfx": [
+            "shutter click"
+          ],
+          "music": "Theme swells",
+          "animation_prompt": "Close-up from the camera's point of view of the whole family grinning on the blanket; @sophie, @leo and @max shout happily and the dog licks the father's ear just as the shutter clicks."
+        }
+      ]
+    },
+    {
+      "scene_no": 5,
+      "beat": "payoff",
+      "start": 44.0,
+      "end": 50.0,
+      "location": "garden",
+      "transition_out": "fade out",
+      "description": "The photo freezes into a framed picture, and the tagline appears.",
+      "shots": [
+        {
+          "shot_id": "000-14",
+          "start": 44.0,
+          "end": 47.5,
+          "shot_type": "freeze frame",
+          "camera": "Freeze frame turns into a photo print, gentle zoom out",
+          "characters": [
+            "oliver",
+            "emma",
+            "sophie",
+            "leo",
+            "max",
+            "charlie",
+            "daisy"
+          ],
+          "action": "The image freezes into the family photo: Oliver laughing as Charlie licks his ear, Max mid-giggle, Daisy calm in Emma's lap. It settles into a simple wooden frame.",
+          "expressions": {
+            "oliver": "laughing",
+            "emma": "laughing",
+            "sophie": "beaming",
+            "leo": "cheesy grin",
+            "max": "mid-giggle",
+            "charlie": "licking ear",
+            "daisy": "calm"
+          },
+          "dialogue": [],
+          "sfx": [
+            "camera flash",
+            "warm chime"
+          ],
+          "music": "Theme resolves",
+          "animation_prompt": "The image freezes into a family photo: @oliver laughing as @charlie licks his ear, @max mid-giggle, @daisy calm in @emma's lap, @sophie beaming and @leo grinning. The photo settles into a simple wooden frame. Gentle zoom out."
+        },
+        {
+          "shot_id": "000-15",
+          "start": 47.5,
+          "end": 50.0,
+          "shot_type": "insert",
+          "camera": "Static insert on the framed photo with the poppy mark",
+          "characters": [
+            "sophie"
+          ],
+          "action": "A small poppy flower mark blooms beside the framed photo and the tagline appears; Sophie's voice says it warmly.",
+          "expressions": {
+            "sophie": "beaming in the photo; warm voice"
+          },
+          "dialogue": [
+            {
+              "character": "sophie",
+              "line": "Every day has a little story!",
+              "delivery": "warm, off-screen"
+            }
+          ],
+          "sfx": [
+            "soft sparkle"
+          ],
+          "music": "Final theme button",
+          "animation_prompt": "Static insert of the framed family photo, with @sophie beaming at its centre, and a small red poppy flower mark appearing beside it. Soft warm light, space at the bottom for the tagline text added in editing.",
+          "on_screen_text": [
+            "Poppyville",
+            "Every Day Has a Little Story!"
+          ]
+        }
+      ]
+    }
+  ]
+}
