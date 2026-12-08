@@ -1,34 +1,55 @@
-# secrets
+# Secrets and local configuration
 .env
-*.key
+.env.*
+!.env.example
 *.pem
-credentials*.json
+*.key
+secrets/
+credentials/
+token.json
 client_secret*.json
-token*.json
 
-# python
-__pycache__/
-*.pyc
-.pytest_cache/
+# Dependencies
+node_modules/
 .venv/
 venv/
-*.egg-info/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# heavy media lives outside git (cloud storage); only light placeholders are tracked
+# Build and generated media
+dist/
+build/
+coverage/
 *.mp4
 *.mov
-*.mkv
 *.wav
 *.mp3
+*.m4a
+*.webm
+renders/
+generated/
+tmp/
+temp/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Poppyville toolkit (merged)
+credentials*.json
+token*.json
+*.pyc
+*.egg-info/
+*.mkv
 *.psd
 *.blend1
-renders/
 out/
-tmp/
 review/*/**/*.mp4
 assets/**/*.glb
 assets/**/*.fbx
 !assets/**/.gitkeep
-
-# Third-party tools installed by scripts/install-third-party.* (pinned, not vendored)
 third_party/

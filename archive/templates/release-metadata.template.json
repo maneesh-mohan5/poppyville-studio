@@ -1,0 +1,25 @@
+{
+  "episode_id": "PV-000",
+  "revision": 1,
+  "title": "Episode title",
+  "description": "Age-appropriate episode description.",
+  "language": "en",
+  "tags": [],
+  "thumbnail_reference": null,
+  "made_for_kids": true,
+  "privacy_status": "private",
+  "intended_publish_action": "none",
+  "owner_approval": {
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null,
+    "approved_asset_sha256": null
+  },
+  "youtube": {
+    "video_id": null,
+    "url": null,
+    "upload_status": "not_uploaded",
+    "processing_status": "not_started",
+    "verified_at": null
+  }
+}

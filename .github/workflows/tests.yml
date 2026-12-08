@@ -1,10 +1,11 @@
-name: checks
+name: Poppyville tests
 
-# Runs the test suite and validates every episode script on each push and pull request.
-# Free for public repos; private repos get a monthly allowance of free minutes on GitHub's free plan.
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,17 +13,19 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
+          cache: pip
       - name: Install ffmpeg (for the animatic test)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-      - name: Install test tools
-        run: pip install "pytest>=8.0"
-      - name: Tests
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Run tests
         run: python -m pytest -q
       - name: Validate every episode script
         env:
@@ -30,7 +33,7 @@ jobs:
         run: python -m poppyville validate --all
       - name: No secrets or media committed
         run: |
-          if git ls-files | grep -E '\.(env|mp4|mov|wav|mp3|glb|fbx)$' | grep -v '\.env\.example$'; then
+          if git ls-files | grep -E '\.(env|mp4|mov|wav|mp3|glb|fbx)$'; then
             echo "Media or secret files are tracked in git"; exit 1; fi
           if git grep -nE 'sk-ant-[A-Za-z0-9]|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|BEGIN (RSA|PRIVATE)'; then
             echo "Possible secret found"; exit 1; fi

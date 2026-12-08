@@ -1,0 +1,19 @@
+{
+  "assets": [
+    {
+      "asset_id": "ASSET-0001",
+      "name": "Describe asset",
+      "asset_type": "character_reference",
+      "file_reference": null,
+      "sha256": null,
+      "characters": [],
+      "episodes": [],
+      "source_or_creator": null,
+      "rights_status": "unverified",
+      "licence_reference": null,
+      "permitted_use": [],
+      "version": 1,
+      "owner_approved": false
+    }
+  ]
+}

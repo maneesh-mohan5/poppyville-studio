@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poppyville.invalid/schemas/episode.schema.json",
+  "title": "Poppyville Episode Record",
+  "type": "object",
+  "required": ["episode_id", "revision", "title", "language", "target_audience", "duration_seconds", "status", "made_for_kids", "shots"],
+  "properties": {
+    "episode_id": {"type":"string","pattern":"^PV-[0-9]{3,}$"},
+    "revision": {"type":"integer","minimum":1},
+    "title": {"type":"string","minLength":1},
+    "language": {"const":"en"},
+    "target_audience": {"const":"children_2_8"},
+    "duration_seconds": {"type":"integer","minimum":15,"maximum":60},
+    "status": {"enum":["idea","script_draft","script_review","script_approved","asset_preparation","generation_pending","video_generation","assembly","technical_qc","creative_review","owner_release_approval","private_upload","upload_verification","published","rejected","failed"]},
+    "made_for_kids": {"const":true},
+    "characters": {"type":"array","items":{"enum":["Oliver","Emma","Sophie","Leo","Max","Charlie","Daisy"]},"uniqueItems":true},
+    "shots": {"type":"array","minItems":1,"items":{"type":"object","required":["shot_id","duration_seconds","visual_action"],"properties":{"shot_id":{"type":"string"},"duration_seconds":{"type":"number","exclusiveMinimum":0},"visual_action":{"type":"string"},"dialogue":{"type":"array","items":{"type":"object","required":["character","line"],"properties":{"character":{"enum":["Oliver","Emma","Sophie","Leo","Max","Charlie","Daisy"]},"line":{"type":"string"}},"additionalProperties":false}},"safety_notes":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}},
+    "owner_approvals": {"type":"array","items":{"type":"object","required":["scope","approved_by","approved_at"],"properties":{"scope":{"enum":["script","paid_generation","final_video","private_upload","public_release"]},"approved_by":{"type":"string"},"approved_at":{"type":"string","format":"date-time"},"asset_sha256":{"type":"string"}},"additionalProperties":false}},
+    "media": {"type":"object","properties":{"master_file":{"type":["string","null"]},"sha256":{"type":["string","null"]},"width":{"type":["integer","null"]},"height":{"type":["integer","null"]},"frame_rate":{"type":["number","null"]},"qc_report":{"type":["string","null"]}},"additionalProperties":false}
+  },
+  "additionalProperties": false
+}
