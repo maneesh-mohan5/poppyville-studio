@@ -1,42 +1,49 @@
 # Implementation Roadmap
 
-The first creative deliverable is the **Poppyville series introduction**, not a preselected standalone episode.
+Poppyville is a recurring cartoon series with persistent characters and continuity. Claude should generate original scripts from the established canon and prior approved scripts. The first creative presentation may introduce the world and family once; later stories should not repeatedly reintroduce them.
 
-## Stage 1 — Source recovery and canon migration
-- [x] Inspect the original project archive (87 tracked files).
-- [x] Run the baseline test suite (118 passed).
-- [x] Apply the permanent main-cast names throughout the working copy.
-- [x] Mark the supporting character formerly named Leo as unnamed pending owner decision.
-- [x] Add the series-introduction production brief.
-- [ ] Import the complete source tree into the private GitHub repository.
+## Stage 1 — Source recovery and repository
+- [x] Inspect original project archive (87 tracked files).
+- [x] Run baseline tests (118 passed in extracted working copy).
+- [x] Migrate permanent main-cast names in working copy.
+- [x] Define the series-introduction brief.
+- [ ] Import complete source tree into private GitHub repository.
+- [ ] Add CI and verify a fresh checkout.
 
-## Stage 2 — Repository engineering
-- [ ] Add GitHub Actions CI for the 118 tests.
-- [ ] Confirm clean install and CLI commands from a fresh checkout.
-- [ ] Audit dependencies, secrets, licensing and generated-file exclusions.
+## Stage 2 — Reference and canon lock
+- [ ] Review owner's animation reference videos and production notes.
+- [ ] Write a style-reference analysis: character proportions, materials, lighting, movement, camera, staging, pacing, sound and scene transitions.
+- [ ] Update visual bible only from reviewed references.
+- [ ] Lock main character reference sheets and recurring environment designs.
+- [ ] Confirm series bible, character bible and continuity record format.
 
-## Stage 3 — Character and series introduction
-- [ ] Finalise seven character reference sheets.
-- [ ] Approve neighbourhood/environment reference designs.
-- [ ] Draft introduction narration, dialogue and shot list.
-- [ ] Approve original theme music and sound direction.
-- [ ] Create a storyboard and animatic for the introduction.
+## Stage 3 — Claude creative agent
+- [ ] Implement canon/context loader.
+- [ ] Implement script finder over approved scripts and idea archive.
+- [ ] Implement continuity ledger and approved-script versioning.
+- [ ] Implement script generator with story/continuity/safety/repetition validators.
+- [ ] Implement trend research and idea ranking with dated sources.
+- [ ] Add human review/approval state before scripts become canon.
 
-## Stage 4 — Animation and post-production
-- [ ] Select an animation workflow only after a no-cost capability review.
-- [ ] Confirm any provider and spending cap before paid use.
-- [ ] Create animation and audio assets.
-- [ ] Assemble a high-quality platform-independent master.
-- [ ] Generate destination-specific exports.
+## Stage 4 — Production pipeline
+- [ ] Build storyboard and shot-list generation.
+- [ ] Add asset registry and character-reference conditioning.
+- [ ] Implement animation/render workflow after style references are analysed.
+- [ ] Integrate original/licensed voice, sound and music.
+- [ ] Build platform-independent master assembly and destination-specific exports.
+- [ ] Add visual/audio/technical QC and review package.
 
-## Stage 5 — Quality control and distribution
-- [ ] Check image, motion, audio, captions and technical export properties.
-- [ ] Prepare a private review package.
-- [ ] Obtain approval of the exact final master and each distribution copy.
-- [ ] Publishing integrations remain inactive until separately approved.
+## Stage 5 — YouTube operations
+- [ ] Implement metadata generator/updater using official APIs.
+- [ ] Implement dry-run and duplicate-safe private upload.
+- [ ] Add Made for Kids validation, processing verification and audit log.
+- [ ] Require explicit approval of exact asset/action before upload.
+- [ ] Require separate approval for public visibility or scheduling.
 
-## Non-negotiable controls
-- No automatic episode generation or scheduled production.
+## Owner controls
+- No autonomous episode selection or production.
+- Claude can research and prepare script ideas, but owner chooses what to develop.
 - No paid APIs, credits, subscriptions or spending without explicit approval.
 - No upload or public release without approval of the exact final asset.
-- No secrets in Git.
+- No credentials or private tokens in Git.
+- No copying distinctive expression from reference channels.
