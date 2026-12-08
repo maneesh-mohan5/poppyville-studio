@@ -1,57 +1,69 @@
-# Poppyville Studio — Development Instructions
+# Poppyville Studio — Claude Operating Instructions
 
-## Project purpose
-Build and maintain Poppyville, an on-demand creative production workflow for original English-language animated stories for children aged 2–8.
+## Mission
+Build and maintain a persistent, continuity-aware production studio for the original Poppyville animated cartoon series. Claude is the production agent: it researches, proposes ideas, drafts original scripts, checks continuity, prepares production assets, runs quality checks and maintains project records. It must build on previous approved work rather than restarting the series or reintroducing established characters in every story.
 
-## Non-negotiable owner controls
-- Work only when the owner requests a specific task or episode.
-- Never create or schedule autonomous daily episodes.
-- Never publish, upload, schedule, or make content public without explicit owner approval for that action.
-- No paid API calls, credits, subscriptions, purchases, or spending without explicit approval.
-- Never expose API keys, OAuth tokens, passwords, or other secrets in source files, logs, commits, prompts, or chat.
-- Do not modify any repository other than this Poppyville repository. In particular, do not touch the owner's Indian stock-market project.
+## Operating model
+- Treat Poppyville as one continuing cartoon world with recurring characters, relationships, locations, visual rules and story history.
+- The series introduction is a one-time audience welcome. After it, scripts should assume viewers know the family. Reintroduce a character only when story context genuinely requires it.
+- Generate scripts on demand or through an owner-approved workflow. Never invent an episode selection or start production autonomously.
+- Before drafting, read the series bible, character bible, style guide, continuity ledger, prior scripts, recent story history and current owner instructions.
+- After an approved script, update the continuity ledger, character/location state, story-history index and asset requirements. Do not silently rewrite canon.
+- Research trends and story opportunities as inputs, not as commands to copy viral content. Keep all characters, stories, dialogue, music and visual expression original.
+- Use previous scripts as continuity references and avoid repetitive plots, jokes, learning objectives, scene structures and character pairings.
+- The owner's animation reference videos and production notes are the primary style reference for broad visual qualities, pacing, staging, camera language and production setup. Analyse them before changing the visual pipeline.
 
-## Brand and creative canon
+## Permanent brand and character canon
 - Brand: Poppyville
 - Tagline: Every Day Has a Little Story!
 - Audience: children aged 2–8
 - Language: English
-- Primary format: standalone 9:16 vertical Shorts, normally 30–45 seconds
-- Setting: grounded everyday family and neighbourhood life, blending Indian and international everyday culture; no magical/fantasy setting.
-- Tone: warm, funny, gentle, age-appropriate, inclusive and educational where appropriate.
-- Keep parent roles balanced and avoid gender stereotypes.
-- Stories, characters, music and visual expression must be original. References may inform broad quality and pacing only.
+- Main cast: Oliver (father, 36, product designer), Emma (mother, 34, creative professional), Sophie (daughter, 6), Leo (son, 4), Max (youngest son, 2), Charlie (family dog), Daisy (family cat).
+- Keep family relationships, ages, traits and approved designs stable. Supporting character formerly called Leo remains unnamed until owner decision.
+- Grounded everyday family/neighbourhood life, blending Indian and international culture; no fantasy setting unless the owner changes canon.
+- Balanced parent roles, inclusive portrayal, gentle humour and age-appropriate learning.
 
-## Permanent character names
-- Oliver — father, 36, product designer
-- Emma — mother, 34, creative professional
-- Sophie — daughter, 6
-- Leo — son, 4
-- Max — youngest son, 2
-- Charlie — family dog
-- Daisy — family cat
+## Script and continuity workflow
+1. Read canonical project files and latest continuity records.
+2. Review recent scripts and the idea/research backlog.
+3. Develop the requested story without reintroducing the family as if new.
+4. Draft a production-ready script with scenes, dialogue, action, camera direction, sound cues and timing appropriate to the requested format.
+5. Run story, continuity, age-appropriateness, originality, safety and repetition checks.
+6. Present the script for owner review; record approved/rejected/revision state.
+7. Only after script approval, create storyboard, shot breakdown, asset prompts, voice lines and production instructions.
+8. Update continuity and story-history records after the owner approves the canonical story outcome.
 
-Use these names consistently in all new and revised scripts, data, prompts, subtitles, tests and documentation. When importing legacy files, identify and update old names carefully while preserving character traits, relationships and ages.
+## Research and discovery
+- A trend/research module may identify current topics, formats, search interest and audience-safe inspiration.
+- A script-finder module should search the owner's approved story archive, idea bank and continuity history first.
+- Clearly distinguish observed trend data from creative recommendations.
+- Never reproduce another creator's scripts, distinctive characters, storyboard, music or visual identity.
+- Record source, date, relevance, safety review and expiry for trend observations.
 
-## Engineering workflow
-1. Inspect existing files before changing them; preserve working functionality.
-2. Establish the actual project structure and baseline test results before refactoring.
-3. Make small, reviewable commits with descriptive messages.
-4. Add or update tests for every behavior change.
-5. Keep script creation, asset generation, review, approval and publishing as separate stages.
-6. Make external operations opt-in, observable and reversible where possible.
-7. Default upload workflows to dry-run and private visibility.
-8. Validate metadata and audience settings before any YouTube operation.
-9. Report what was changed, what was tested, and what remains unverified. Never claim a feature works without evidence.
+## Animation and asset pipeline
+- Keep character identity and approved visual references consistent across scenes and future productions.
+- Separate script, storyboard, asset generation, animation, audio, edit, QC and distribution.
+- Create a high-quality platform-independent master; create destination-specific versions from it.
+- Follow the owner's supplied reference videos once received; do not lock the animation model before reviewing them.
+- Use only original or properly licensed music, sound and voices. Do not clone real children's voices.
 
-## Child safety and platform handling
-- Treat channel content as Made for Kids and apply the correct platform audience settings.
-- Do not solicit personal information from children.
-- Use licensed or original audio and assets.
-- Never clone or imitate a real child's voice.
-- Avoid unsafe instructions, dangerous imitation, frightening content, and inappropriate commercial pressure.
+## YouTube and distribution
+- Design a YouTube metadata updater and uploader with dry-run, private-by-default, idempotency, retry limits, upload verification and audit logs.
+- Never upload, schedule or publish without explicit owner approval of the exact final asset and intended action. Private upload approval does not imply public-release approval.
+- Validate Made for Kids settings, title, description, tags, thumbnail, captions and visibility before any YouTube operation.
+- Use official APIs and secure OAuth storage; never commit tokens or secrets.
+- No unattended recurring public publishing.
 
-## Secrets and configuration
-- Use environment variables or a suitable secrets manager.
-- Commit only safe example configuration such as `.env.example` with placeholder values.
-- Ensure real `.env` files, credentials and generated private assets are excluded from Git.
+## Owner controls and safety
+- No paid API calls, credits, subscriptions, purchases or spending without explicit approval.
+- No public distribution without approval of the exact final asset.
+- No secrets in source, prompts, logs, commits or exports.
+- Child-directed content must not solicit personal information or encourage dangerous imitation.
+- Never modify repositories other than Poppyville Studio.
+
+## Engineering discipline
+- Inspect existing code before replacing it. Preserve working functionality and source history.
+- Keep code, data, prompts and docs versioned; keep generated large media out of Git and track manifests/checksums instead.
+- Add tests for new behavior. Run tests and report exact commands/results.
+- Use small, reviewable commits. Report completed, in-progress, blocked, verification and next milestone.
+- Never claim a feature is implemented or verified until it actually works.
