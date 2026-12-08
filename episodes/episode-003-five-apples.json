@@ -26,7 +26,7 @@
   "takeaway": "Count carefully, count again together, and look at every level, even down low where the smallest family member can see.",
   "opening_hook": "Five red apples drop one by one into a basket with a bouncy pop each, big numerals 1 to 5 popping above them; at 'five' a pair of bright green eyes glints from the top of the fridge.",
   "safety_notes": [
-    "Anika alone handles the knife; it is used on the high counter, and no child touches it.",
+    "Anika alone handles the knife; it is used on the high counter, and the children stay at the sink and table, away from it; no child touches it.",
     "The children wash the apples and stir the fruit salad with a large spoon.",
     "Pepper is never shown eating apple; cats are carnivores, so she only sits near the fruit.",
     "Momo's returned item is a squeaky dog toy, not food."
@@ -228,12 +228,12 @@
           "shot_id": "003-13", "start": 38.0, "end": 41.5, "shot_type": "wide",
           "camera": "Wide shot of the counter, slight dolly-in",
           "characters": ["anika", "riya", "kabir", "avi"],
-          "action": "Anika returns with a cutting board and starts slicing apples on the high counter. Riya washes apples at the sink standing on the step stool, Kabir stirs a big bowl with an oversized spoon, and Avi sits beside the bowl clapping.",
+          "action": "Anika returns with a cutting board and starts slicing apples on the high counter. Riya washes apples at the sink standing on the step stool, while Kabir stirs a big bowl at the breakfast table with an oversized spoon and Avi sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board.",
           "expressions": {"anika": "proud, warm", "riya": "proud helper", "kabir": "determined stirring", "avi": "clapping delight"},
           "dialogue": [{"character": "anika", "line": "Five apples! Great counting, everyone!", "delivery": "warm and proud"}],
           "sfx": ["chop-chop on the board", "water splash", "spoon clinks", "clapping"],
           "music": "Counting pops return, happy and fuller",
-          "animation_prompt": "Wide shot of a sunny kitchen counter. @anika returns with a cutting board and slices apples on the high counter. @riya washes apples at the sink standing on a step stool, @kabir stirs a big bowl with an oversized spoon, and @avi sits beside the bowl clapping. Anika says 'Five apples! Great counting, everyone!'. Slight dolly-in."
+          "animation_prompt": "Wide shot of a sunny kitchen counter. @anika returns with a cutting board and slices apples on the high counter. @riya washes apples at the sink standing on a step stool, while @kabir stirs a big bowl at the breakfast table with an oversized spoon and @avi sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board. Anika says 'Five apples! Great counting, everyone!'. Slight dolly-in."
         },
         {
           "shot_id": "003-14", "start": 41.5, "end": 44.0, "shot_type": "close-up",

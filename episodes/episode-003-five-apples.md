@@ -27,7 +27,7 @@ Anika asks Riya to count five apples for a fruit salad, then steps out. Pepper q
 - Four is one fewer than five; recounting helps find mistakes.
 
 ## Child-safety notes
-- Anika alone handles the knife; it is used on the high counter, and no child touches it.
+- Anika alone handles the knife; it is used on the high counter, and the children stay at the sink and table, away from it; no child touches it.
 - The children wash the apples and stir the fruit salad with a large spoon.
 - Pepper is never shown eating apple; cats are carnivores, so she only sits near the fruit.
 - Momo's returned item is a squeaky dog toy, not food.
@@ -212,13 +212,13 @@ Fruit salad prep and Pepper's secret.
 #### Shot 003-13 (38.0s–41.5s): wide
 - **Camera:** Wide shot of the counter, slight dolly-in
 - **Characters:** Anika, Riya, Kabir, Avi
-- **Action:** Anika returns with a cutting board and starts slicing apples on the high counter. Riya washes apples at the sink standing on the step stool, Kabir stirs a big bowl with an oversized spoon, and Avi sits beside the bowl clapping.
+- **Action:** Anika returns with a cutting board and starts slicing apples on the high counter. Riya washes apples at the sink standing on the step stool, while Kabir stirs a big bowl at the breakfast table with an oversized spoon and Avi sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board.
 - **Facial expressions:** Anika: proud, warm; Riya: proud helper; Kabir: determined stirring; Avi: clapping delight
 - **Dialogue:**
   - **Anika** (warm and proud): "Five apples! Great counting, everyone!"
 - **Sound effects:** chop-chop on the board, water splash, spoon clinks, clapping
 - **Music:** Counting pops return, happy and fuller
-- **Animation prompt:** Wide shot of a sunny kitchen counter. @anika returns with a cutting board and slices apples on the high counter. @riya washes apples at the sink standing on a step stool, @kabir stirs a big bowl with an oversized spoon, and @avi sits beside the bowl clapping. Anika says 'Five apples! Great counting, everyone!'. Slight dolly-in.
+- **Animation prompt:** Wide shot of a sunny kitchen counter. @anika returns with a cutting board and slices apples on the high counter. @riya washes apples at the sink standing on a step stool, while @kabir stirs a big bowl at the breakfast table with an oversized spoon and @avi sits beside the bowl clapping; the children stay at the sink and table, away from the cutting board. Anika says 'Five apples! Great counting, everyone!'. Slight dolly-in.
 
 #### Shot 003-14 (41.5s–44.0s): close-up
 - **Camera:** Close-up on Pepper, static, held

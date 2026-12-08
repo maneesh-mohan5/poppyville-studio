@@ -29,7 +29,7 @@ Kiran and Riya plant tomato seedlings and explain what plants need. Kabir enthus
 
 ## Child-safety notes
 - Only Kiran handles the trowel; the children use their hands, a child-size watering can and a small plastic spade.
-- The dog bath uses a shallow tub, warm water and dog shampoo, with Anika supervising; Avi only holds a rubber duck.
+- The dog bath uses a shallow tub, warm water and dog shampoo, with Anika supervising; Avi sits on a blanket within her arm's reach, holding a rubber duck, and is never near the water alone.
 - No hose is pointed at anyone's face; no deep water or pond appears.
 - Mud is washed off afterwards (hygiene).
 
@@ -190,14 +190,14 @@ Riya explains the right amount of water, Kabir apologises, the family rescues th
 #### Shot 002-12 (34.0s–37.5s): medium
 - **Camera:** Medium shot, static, with a slight dolly-in on Momo
 - **Characters:** Anika, Avi, Momo
-- **Action:** Anika sets a shallow tub of warm water on the lawn; Momo hops in and sits. Anika lathers him with dog shampoo into a bubble beard. Avi toddles up holding a rubber duck and watches wide-eyed.
+- **Action:** Anika sets a shallow tub of warm water on the lawn; Momo hops in and sits. Anika lathers him with dog shampoo into a bubble beard. Avi sits on a picnic blanket beside the tub, within Anika's arm's reach, holding a rubber duck and watching wide-eyed.
 - **Facial expressions:** Anika: cheerful, in charge; Avi: wide-eyed wonder; Momo: blissful
 - **Dialogue:**
   - **Anika** (cheerful): "Bath time, Momo!"
   - **Avi** (toddler delight): "Bubbles!"
 - **Sound effects:** water pour, suds squish, toddler giggle
 - **Music:** Warm major-key teamwork cue
-- **Animation prompt:** Medium shot on a sunny lawn. @anika sets a shallow tub of warm water down and lathers @momo with dog shampoo into a big bubble beard while he sits happily in the tub. @avi toddles up holding a small rubber duck, wide-eyed, saying 'Bubbles!'. Anika says 'Bath time, Momo!'. Slight dolly-in.
+- **Animation prompt:** Medium shot on a sunny lawn. @anika sets a shallow tub of warm water down and lathers @momo with dog shampoo into a big bubble beard while he sits happily in the tub. @avi sits on a picnic blanket next to the tub, within @anika's arm's reach, holding a small rubber duck, wide-eyed, saying 'Bubbles!'. Anika says 'Bath time, Momo!'. Slight dolly-in.
 
 _Transition out: cut_
 
