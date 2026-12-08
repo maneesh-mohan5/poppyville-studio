@@ -30,10 +30,8 @@ These English names are the permanent names throughout scripts, data, prompts, s
 ## Pilot stories
 
 1. **The Breakfast Mix-Up** — 40 seconds
-2. **Momo and the Muddy Garden** — 42 seconds
+2. **Charlie and the Muddy Garden** — 42 seconds
 3. **Where Did the Five Apples Go?** — 44 seconds
-
-Note: the second pilot's title should be updated to use the permanent dog name (Charlie) when the project files are imported.
 
 ## Production and safety rules
 
