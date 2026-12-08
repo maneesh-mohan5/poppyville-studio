@@ -16,6 +16,7 @@ See [Series Introduction](docs/series-introduction.md).
 - Polished, colourful 3D animation with expressive movement and consistent character designs.
 - Balanced family roles; no fantasy setting, unsafe imitation or copied characters, stories or music.
 - Create a high-quality master and adapt exports for different platforms.
+- **Sitcom format:** every video is a complete standalone story with the recurring characters, watchable in any order. No episode numbers, multi-part arcs or cliffhangers are shown to viewers.
 - Production happens only when the owner requests it.
 
 ## Main characters
@@ -79,7 +80,7 @@ python -m pytest                           # test suite
 
 ## Owner controls
 
-- No autonomous episode generation or scheduled production.
+- No autonomous production. The one exception is a daily scheduled run that drafts one standalone story script and submits it as a pull request for owner review (see `CLAUDE.md`); it never merges, produces media, spends money or publishes.
 - No paid APIs, credits, subscriptions or spending without explicit approval.
 - No upload or distribution without approval of the exact final asset. Rejected, failed and draft videos are never uploaded.
 - Master publishing pause is **on** by default. There is no upload code yet.

@@ -3,10 +3,24 @@
 ## Mission
 Build and maintain a persistent, continuity-aware production studio for the original Poppyville animated cartoon series. Claude is the production agent: it researches, proposes ideas, drafts original scripts, checks continuity, prepares production assets, runs quality checks and maintains project records. It must build on previous approved work rather than restarting the series or reintroducing established characters in every story.
 
+## Story format: a sitcom, not a serial (owner decision, 2026-12-08)
+- Every video is one complete, standalone story with the recurring characters. Viewers can watch any video in any order and understand it fully.
+- Stories share one world (same family, home, neighbourhood, personalities, running gags), but no story continues, depends on, or sets up another. No cliffhangers, no multi-part arcs, no "last time…" references.
+- Nothing is presented to viewers as an episode: no episode numbers, "Part N", "Season" or series-order language in titles, dialogue, captions or metadata. Internal tracking IDs (`PV-NNN`, `episode-NNN-*` file names) are for the studio's records only and are never shown to viewers.
+- Variety comes from fresh everyday situations, not from plot progression. Keep characters' traits, ages and relationships stable from story to story.
+
 ## Operating model
 - Treat Poppyville as one continuing cartoon world with recurring characters, relationships, locations, visual rules and story history.
 - The series introduction is a one-time audience welcome. After it, scripts should assume viewers know the family. Reintroduce a character only when story context genuinely requires it.
-- Generate scripts on demand or through an owner-approved workflow. Never invent an episode selection or start production autonomously.
+- Generate scripts on demand or through the owner-approved scheduled drafting workflow below. Never select a story for production or start production autonomously.
+
+## Scheduled script drafting (owner-approved, 2026-12-08)
+The owner has approved one automatic run per day that drafts **one** new standalone story script. Each run:
+1. Reads the canon files listed in "Script and continuity workflow", `stories/episode-history.json`, `stories/story-ideas.json` and `stories/editorial-rules.json`.
+2. Picks one idea itself, obeying the editorial cool-down rules and avoiding repeats of recent plots, jokes, lessons and character pairings.
+3. Writes the script JSON in `episodes/` and renders its `.md`, then runs `python -m poppyville validate` on it and the test suite. A script that fails validation is fixed or not submitted.
+4. Opens a pull request from its own new branch into `main` titled `Story draft: <story title>`, with a short summary, the validator result and any safety-review warnings for the owner.
+It may **not**: merge any pull request, push to `main`, mark a script approved, select a story for production, create storyboards beyond what the script needs, generate images, video, voice or music, call paid services, or upload or publish anything. If a run cannot produce a passing script, it opens no pull request and leaves a note in the run summary instead.
 - Before drafting, read the series bible, character bible, style guide, continuity ledger, prior scripts, recent story history and current owner instructions.
 - After an approved script, update the continuity ledger, character/location state, story-history index and asset requirements. Do not silently rewrite canon.
 - Research trends and story opportunities as inputs, not as commands to copy viral content. Keep all characters, stories, dialogue, music and visual expression original.
