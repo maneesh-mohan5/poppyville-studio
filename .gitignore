@@ -29,3 +29,6 @@ review/*/**/*.mp4
 assets/**/*.glb
 assets/**/*.fbx
 !assets/**/.gitkeep
+
+# Third-party tools installed by scripts/install-third-party.* (pinned, not vendored)
+third_party/

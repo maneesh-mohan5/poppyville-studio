@@ -1,0 +1,25 @@
+name: Episode idea
+description: Suggest a new Poppyville story
+labels: ["idea"]
+body:
+  - type: input
+    id: title
+    attributes: {label: Working title}
+    validations: {required: true}
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [family_comedy, educational, pets_animals, songs_rhymes, friends_neighbours, emotions_relationships, outings_discoveries, festivals_occasions]
+    validations: {required: true}
+  - type: textarea
+    id: premise
+    attributes: {label: Premise (2-3 sentences), description: Everyday and grounded. No magic or fantasy.}
+    validations: {required: true}
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: Nothing in this idea is unsafe for a child to copy, or an adult handles it
+          required: true

@@ -1,0 +1,24 @@
+name: Owner review decision
+description: The owner's decision on a finished episode (this issue is the approval evidence)
+labels: ["review"]
+body:
+  - type: input
+    id: episode
+    attributes: {label: Episode ID, placeholder: PV-004}
+    validations: {required: true}
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Decision
+      options: [Approved for publishing, Changes requested, Rejected]
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: Notes or requested changes}
+  - type: checkboxes
+    id: watched
+    attributes:
+      label: Confirmation
+      options:
+        - label: I watched the final video, read the title and description, and checked the audience is Made for Kids
+          required: true
