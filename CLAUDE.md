@@ -109,5 +109,11 @@ python -m poppyville check-publish PV-001
 python -m poppyville init-review PV-001      # review-package skeleton (never complete without a real video)
 python -m poppyville register --all          # validate + record in the story database
 python -m poppyville render-bible            # regenerate bible/character-bible.md and neighbourhood.md
+python -m poppyville animatic episodes/episode-001-breakfast-mixup.json          # free preview video (ffmpeg)
+python -m poppyville init-assembly episodes/episode-001-breakfast-mixup.json     # media manifest for assembly
+python -m poppyville assemble episodes/assembly/episode-001-breakfast-mixup-assembly.json [--allow-placeholders]
+python -m poppyville video-qc <video.mp4> --script <script.json> [--animatic]   # technical QC only
 python -m pytest
 ```
+An animatic or a `-draft.mp4` is never a publishable video. A video-QC pass is technical only and never approves
+a video; the human rubric and child-safety audit are still required.

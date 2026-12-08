@@ -203,6 +203,86 @@ def cmd_render_bible(args: argparse.Namespace) -> int:
     return 0
 
 
+def _video_format(args: argparse.Namespace):
+    from .editing.ffmpeg_tools import VideoFormat
+    return VideoFormat(args.width, args.height, args.fps)
+
+
+def cmd_animatic(args: argparse.Namespace) -> int:
+    from .editing.animatic import build_animatic
+    from .editing.ffmpeg_tools import FFmpegError
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    out = Path(args.out) if args.out else _root() / "renders" / ep["episode_id"] / f"{src.stem}-animatic.mp4"
+    try:
+        res = build_animatic(ep, config.load_character_bible(), out, _video_format(args), keep_work=args.keep_work)
+    except FFmpegError as exc:
+        print(f"animatic failed: {exc}")
+        return 1
+    print(f"wrote {res['output']} ({res['shots']} shot cards, {res['expected_seconds']} s, {res['format']} @ {res['fps']} fps)")
+    if res["captions"]:
+        print(f"wrote {res['captions']}")
+    print("This is a timing preview with captions, not a publishable video.")
+    return 0
+
+
+def cmd_init_assembly(args: argparse.Namespace) -> int:
+    from .editing.assemble import init_assembly_manifest
+    bible, locs = config.load_character_bible(), config.load_locations()
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    sb = build_storyboard(ep, bible, locs, max_clip_seconds=args.max_clip)
+    rel = src.resolve().relative_to(_root()).as_posix() if src.resolve().is_relative_to(_root()) else str(src)
+    manifest = init_assembly_manifest(ep, sb, rel)
+    out = Path(args.out) if args.out else _root() / "episodes/assembly" / f"{src.stem}-assembly.json"
+    if out.exists() and not args.force:
+        print(f"{out} already exists; use --force to overwrite it")
+        return 1
+    save_json(out, manifest)
+    print(f"wrote {out}: {len(manifest['clips'])} clips and {len(manifest['voice'])} voice lines expected under "
+          f"media/{ep['episode_id']}/")
+    return 0
+
+
+def cmd_assemble(args: argparse.Namespace) -> int:
+    from .editing.assemble import AssemblyError, assemble
+    from .editing.ffmpeg_tools import FFmpegError
+    man_path = _resolve(args.manifest)
+    manifest = load_json(man_path)
+    ep = config.load_episode(_resolve(manifest["script"]))
+    try:
+        res = assemble(manifest, _root(), ep, config.load_character_bible(), _video_format(args),
+                       allow_placeholders=args.allow_placeholders, keep_work=args.keep_work)
+    except (AssemblyError, FFmpegError) as exc:
+        print(f"assembly failed: {exc}")
+        return 1
+    print(f"wrote {res['output']} ({res['duration']} s, {res['voice_lines']} voice lines, {res['sfx']} sfx, "
+          f"music={'yes' if res['music'] else 'no'})")
+    print(f"wrote {res['captions']} and thumbnail {res['thumbnail']} (at {res['thumbnail_time']} s)")
+    if res["draft"]:
+        print(f"DRAFT: placeholder cards for clips {', '.join(res['placeholder_clips']) or 'none'}; "
+              f"{len(res['skipped_audio'])} audio file(s) missing. A draft never passes video QC.")
+    print(f"next: python -m poppyville video-qc {res['output']} --script {manifest['script']}")
+    return 0
+
+
+def cmd_video_qc(args: argparse.Namespace) -> int:
+    from .quality_control.video_qc import QCThresholds, check_video
+    expected = None
+    if args.script:
+        ep = config.load_episode(_resolve(args.script))
+        expected = max(sh["end"] for sc in ep["scenes"] for sh in sc["shots"])
+    video = _resolve(args.video)
+    th = QCThresholds(width=args.width, height=args.height, fps=args.fps)
+    rep = check_video(video, expected, animatic=args.animatic, thresholds=th)
+    print(rep.format())
+    if not args.no_report:
+        out = Path(args.out) if args.out else Path(str(video) + ".qc.json")
+        save_json(out, rep.to_dict())
+        print(f"wrote {out}")
+    return 0 if rep.passed else 1
+
+
 def cmd_controls(args: argparse.Namespace) -> int:
     print(json.dumps(load_controls(_root() / "records/publishing_controls.json"), indent=2))
     return 0
@@ -264,6 +344,42 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("render-bible", help="render bible/character-bible.md from the JSON").set_defaults(fn=cmd_render_bible)
     sub.add_parser("controls", help="show publishing controls").set_defaults(fn=cmd_controls)
+
+    def video_opts(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--width", type=int, default=1080)
+        sp.add_argument("--height", type=int, default=1920)
+        sp.add_argument("--fps", type=int, default=24)
+
+    s = sub.add_parser("animatic", help="free preview video: one timed card per shot, with captions (needs ffmpeg)")
+    s.add_argument("file")
+    s.add_argument("--out")
+    s.add_argument("--keep-work", action="store_true")
+    video_opts(s)
+    s.set_defaults(fn=cmd_animatic)
+
+    s = sub.add_parser("init-assembly", help="write an assembly manifest listing the media files a script needs")
+    s.add_argument("file")
+    s.add_argument("--out")
+    s.add_argument("--max-clip", type=float, default=8.0)
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_init_assembly)
+
+    s = sub.add_parser("assemble", help="assemble clips, voices, sfx and music into the finished video (needs ffmpeg)")
+    s.add_argument("manifest")
+    s.add_argument("--allow-placeholders", action="store_true",
+                   help="fill missing clips with animatic cards and skip missing audio; output is a DRAFT")
+    s.add_argument("--keep-work", action="store_true")
+    video_opts(s)
+    s.set_defaults(fn=cmd_assemble)
+
+    s = sub.add_parser("video-qc", help="automatic technical QC of a video file (needs ffmpeg)")
+    s.add_argument("video")
+    s.add_argument("--script", help="script JSON, to check the duration")
+    s.add_argument("--animatic", action="store_true", help="the file is an animatic preview (skip audio checks)")
+    s.add_argument("--out", help="where to write the JSON report (default: <video>.qc.json)")
+    s.add_argument("--no-report", action="store_true")
+    video_opts(s)
+    s.set_defaults(fn=cmd_video_qc)
     return p
 
 

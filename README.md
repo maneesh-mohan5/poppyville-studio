@@ -72,6 +72,23 @@ python -m poppyville check-publish PV-003  # why a video can or cannot be queued
 python -m pytest                           # test suite
 ```
 
+### Free video tools (need [ffmpeg](https://ffmpeg.org), which is free)
+
+```
+python -m poppyville animatic episodes/episode-003-five-apples.json      # preview video: one timed card per shot, with captions
+python -m poppyville init-assembly episodes/episode-003-five-apples.json # list the clips/voice files a script needs (media/<ID>/...)
+python -m poppyville assemble episodes/assembly/episode-003-five-apples-assembly.json   # finished 9:16 video
+python -m poppyville assemble <manifest> --allow-placeholders           # DRAFT: missing clips become animatic cards
+python -m poppyville video-qc renders/PV-003/episode-003-five-apples-final.mp4 --script episodes/episode-003-five-apples.json
+```
+
+Assembly fits each clip to 1080x1920 at 24 fps (no stretching), trims or holds it to its storyboard slot, places voice
+lines and sound effects, lowers music under dialogue, normalises loudness to -14 LUFS (true peak -1.5 dBTP), attaches
+captions and saves a thumbnail. Video QC checks size, frame rate, duration, audio, loudness, clipping, black frames,
+captions and drafts; it does **not** replace the human visual rubric or child-safety audit, and approves nothing.
+Rendered files go to `renders/` and source media to `media/`; both stay out of Git. Generating the clips, voices and
+music still needs a paid service and the owner's approval (see `docs/animation-test-plan.md`).
+
 ## Current state
 
 - Story, validation, planning, storyboard, tracking, cost-estimation and publishing-gate tools work and are tested.

@@ -34,6 +34,14 @@
 - `python -m poppyville render-bible` regenerates `bible/character-bible.md` and `bible/neighbourhood.md` with no differences, so the generated pages match the migrated JSON.
 - No video render, paid generation call, or upload was performed.
 
+## Free video tools (branch `free-assembly-tools`, pending owner review)
+
+- `animatic`: preview video from any script, one timed card per shot with captions. Working.
+- `init-assembly` / `assemble`: finished 9:16 video from clips, voices, sfx and music (fit, trim, place, duck,
+  -14 LUFS, captions, thumbnail); missing media gives a clearly marked draft. Working, tested with synthetic media.
+- `video-qc`: automatic technical checks. Working. Human visual rubric and child-safety audit still required.
+- Not built: generating clips, voices or music (needs paid services and owner approval).
+
 ## GitHub synchronization
 
 The private GitHub repository has the project overview, governance/scaffolding, Claude continuity instructions, automation architecture, series-introduction brief and publishing safeguards on `main`. The full source tree and tests are on `import-source-tree`, awaiting review; the GitHub Actions test workflow runs on that pull request. Do not describe the import as complete until the pull request is merged.

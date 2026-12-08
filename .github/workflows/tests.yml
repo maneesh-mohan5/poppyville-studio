@@ -21,6 +21,8 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - name: Install ffmpeg (free; needed by the animatic, assembly and video-QC tests)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
       - name: Install dependencies
         run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
       - name: Run tests

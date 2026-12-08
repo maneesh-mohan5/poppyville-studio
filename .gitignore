@@ -37,6 +37,7 @@ coverage/
 *.psd
 *.blend1
 renders/
+media/
 generated/
 out/
 tmp/
