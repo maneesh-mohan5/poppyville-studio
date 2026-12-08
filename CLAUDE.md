@@ -12,20 +12,25 @@ Build and maintain a persistent, continuity-aware production studio for the orig
 ## Operating model
 - Treat Poppyville as one continuing cartoon world with recurring characters, relationships, locations, visual rules and story history.
 - The series introduction is a one-time audience welcome. After it, scripts should assume viewers know the family. Reintroduce a character only when story context genuinely requires it.
-- Generate scripts on demand or through the owner-approved scheduled drafting workflow below. Never select a story for production or start production autonomously.
+- **Owner decision, 2026-12-08:** one fully automated local production run per day is authorised, including story, dialogue, local voices, original music/SFX, animation, final MP4 and QC. This supersedes earlier on-demand-only and script-only boundaries.
+- Daily production is local-only and uses the existing Claude subscription allowance plus free local tools. No additional paid API, credit, subscription, hosted rendering or purchase is allowed.
+- A daily run may create one review-ready candidate, but may never approve, upload, schedule or publish it. The owner must review the exact final MP4 before any distribution.
+- Daily production is phase-gated: until local dependencies, approved character assets, a complete renderer and a supervised pilot are verified, scheduled runs must report BLOCKED rather than create an animatic or placeholder and call it a finished episode.
 
-## Scheduled script drafting (owner-approved, 2026-12-08)
-The owner has approved one automatic run per day that drafts **one** new standalone story script. Each run:
-1. Reads the canon files listed in "Script and continuity workflow", `stories/episode-history.json`, `stories/story-ideas.json` and `stories/editorial-rules.json`.
-2. Picks one idea itself, obeying the editorial cool-down rules and avoiding repeats of recent plots, jokes, lessons and character pairings.
-3. Writes the script JSON in `episodes/` and renders its `.md`, then runs `python -m poppyville validate` on it and the test suite. A script that fails validation is fixed or not submitted.
-4. Opens a pull request from its own new branch into `main` titled `Story draft: <story title>`, with a short summary, the validator result and any safety-review warnings for the owner.
-It may **not**: merge any pull request, push to `main`, mark a script approved, select a story for production, create storyboards beyond what the script needs, generate images, video, voice or music, call paid services, or upload or publish anything. If a run cannot produce a passing script, it opens no pull request and leaves a note in the run summary instead.
-- Before drafting, read the series bible, character bible, style guide, continuity ledger, prior scripts, recent story history and current owner instructions.
-- After an approved script, update the continuity ledger, character/location state, story-history index and asset requirements. Do not silently rewrite canon.
-- Research trends and story opportunities as inputs, not as commands to copy viral content. Keep all characters, stories, dialogue, music and visual expression original.
-- Use previous scripts as continuity references and avoid repetitive plots, jokes, learning objectives, scene structures and character pairings.
-- The owner's animation reference videos and production notes are the primary style reference for broad visual qualities, pacing, staging, camera language and production setup. Analyse them before changing the visual pipeline.
+## Daily local production (owner-approved, 2026-12-08)
+One local scheduled production run per day is authorised. The target is one original standalone 30–45 second English 9:16 Short.
+
+- The run reads canon, approved story history, recent drafts, editorial rules and child-safety requirements before selecting a fresh story.
+- It creates and validates the script, storyboard, dialogue plan, voice map, music/SFX plan and rights manifest.
+- Once local setup is complete, it generates dialogue with local Kokoro voices, original procedural music/SFX, character animation with local HyperFrames, then assembles and QC-checks a real MP4 with FFmpeg.
+- Each run writes a complete review package and reports `READY_FOR_OWNER_REVIEW` only when a real playable MP4 and required QC evidence exist. Otherwise it reports `BLOCKED` with exact reasons.
+- Use a **Claude Code Desktop local scheduled task** because media rendering needs the owner's local tools and assets. The app must be running and the computer awake. The owner chooses the daily time. A missed run is not made up with multiple videos.
+- Claude's existing subscription allowance is used for story generation. Usage limits apply; do not claim unlimited daily model usage.
+- The initial media path is 2D/2.5D SVG/HTML/GSAP puppet animation, local Kokoro TTS, procedural music/SFX and FFmpeg. It is not premium generative 3D. Do not silently substitute a paid/cloud service.
+- Until local tools, approved character assets, the renderer and a supervised full pilot are verified, the daily task must stop at the last safe stage and report BLOCKED.
+- The daily run may not approve the episode, modify publishing controls, upload, schedule, publish, change visibility, install packages, download models, or spend money.
+- Keep MP4/WAV/model binaries out of Git. Commit only source, scripts and small metadata/manifests.
+- The authoritative design and task prompt are `docs/daily-production-architecture.md` and `docs/daily-production-task-prompt.md`; the master enable switch is `config/daily-production.json` and remains false until the supervised pilot passes.
 
 ## Permanent brand and character canon
 - Brand: Poppyville
