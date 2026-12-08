@@ -244,6 +244,36 @@ def cmd_init_assembly(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_prompt_pack(args: argparse.Namespace) -> int:
+    from .editing.assemble import init_assembly_manifest
+    from .storyboard.prompt_pack import render_prompt_pack
+    bible, locs = config.load_character_bible(), config.load_locations()
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    sb = build_storyboard(ep, bible, locs, max_clip_seconds=args.max_clip)
+    rel = src.resolve().relative_to(_root()).as_posix() if src.resolve().is_relative_to(_root()) else str(src)
+    manifest = init_assembly_manifest(ep, sb, rel)
+    man_path = _root() / "episodes/assembly" / f"{src.stem}-assembly.json"
+    if man_path.exists() and not args.force:
+        existing = load_json(man_path)
+        if [c["clip_id"] for c in existing["clips"]] != [c["clip_id"] for c in manifest["clips"]] or \
+                [c["shot_ids"] for c in existing["clips"]] != [c["shot_ids"] for c in manifest["clips"]]:
+            print(f"{man_path} exists with a different clip layout; use --force to replace it "
+                  f"(or the same --max-clip it was made with)")
+            return 1
+        manifest = existing
+    else:
+        save_json(man_path, manifest)
+        print(f"wrote {man_path}")
+    out = Path(args.out) if args.out else _root() / "episodes/prompt-packs" / f"{src.stem}-prompts.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_prompt_pack(ep, sb, bible, manifest), encoding="utf-8")
+    (_root() / "media" / ep["episode_id"] / "clips").mkdir(parents=True, exist_ok=True)
+    (_root() / "media" / ep["episode_id"] / "voice").mkdir(parents=True, exist_ok=True)
+    print(f"wrote {out}: {len(sb['clips'])} clip prompts; save clips in media/{ep['episode_id']}/clips/")
+    return 0
+
+
 def cmd_assemble(args: argparse.Namespace) -> int:
     from .editing.assemble import AssemblyError, assemble
     from .editing.ffmpeg_tools import FFmpegError
@@ -363,6 +393,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--max-clip", type=float, default=8.0)
     s.add_argument("--force", action="store_true")
     s.set_defaults(fn=cmd_init_assembly)
+
+    s = sub.add_parser("prompt-pack", help="prompts to paste into an AI video website by hand, plus the matching assembly manifest")
+    s.add_argument("file")
+    s.add_argument("--out")
+    s.add_argument("--max-clip", type=float, default=0.0,
+                   help="seconds per clip; 0 (default) = one clip per shot, best for tools without multi-shot")
+    s.add_argument("--force", action="store_true", help="replace an existing assembly manifest")
+    s.set_defaults(fn=cmd_prompt_pack)
 
     s = sub.add_parser("assemble", help="assemble clips, voices, sfx and music into the finished video (needs ffmpeg)")
     s.add_argument("manifest")

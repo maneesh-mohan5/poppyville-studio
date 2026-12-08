@@ -165,6 +165,22 @@ def test_cli_init_assembly_writes_once(tmp_repo, capsys):
     assert main(["init-assembly", script, "--force"]) == 0
 
 
+def test_cli_prompt_pack_one_clip_per_shot_matches_manifest(tmp_repo, ep3):
+    script = str(tmp_repo / "episodes/episode-003-five-apples.json")
+    assert main(["prompt-pack", script]) == 0
+    pack = (tmp_repo / "episodes/prompt-packs/episode-003-five-apples-prompts.md").read_text(encoding="utf-8")
+    man = json.loads((tmp_repo / "episodes/assembly/episode-003-five-apples-assembly.json").read_text(encoding="utf-8"))
+    n_shots = sum(1 for _ in iter_shots(ep3))
+    assert len(man["clips"]) == n_shots and all(len(c["shot_ids"]) == 1 for c in man["clips"])
+    for c in man["clips"]:
+        assert f"`{c['file'].rsplit('/', 1)[-1]}`" in pack
+    assert pack.count("```") >= 2 * n_shots and "9:16" in pack and "Negative prompt" in pack
+    assert (tmp_repo / "media/PV-003/clips").is_dir()
+    # a manifest with a different clip layout is never silently replaced
+    assert main(["prompt-pack", script, "--max-clip", "8"]) == 1
+    assert main(["prompt-pack", script, "--max-clip", "8", "--force"]) == 0
+
+
 # ---------- real rendering (needs ffmpeg) ----------
 
 def _media(tmp_path, ep3, bible, locations):
