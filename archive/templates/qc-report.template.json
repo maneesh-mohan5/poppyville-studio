@@ -1,0 +1,28 @@
+{
+  "episode_id": "PV-000",
+  "revision": 1,
+  "master_sha256": null,
+  "checked_at": null,
+  "tool_versions": {},
+  "media": {
+    "exists": false,
+    "duration_seconds": null,
+    "width": null,
+    "height": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "checks": {
+    "vertical_9_16": "not_run",
+    "duration_in_range": "not_run",
+    "audio_present": "not_run",
+    "audio_clipping": "not_run",
+    "black_frames": "not_run",
+    "caption_timing": "not_run",
+    "missing_assets": "not_run"
+  },
+  "result": "not_run",
+  "issues": [],
+  "reviewed_by": null
+}
