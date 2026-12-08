@@ -1,0 +1,47 @@
+# CLAUDE.md — Poppyville Studio operating rules
+
+Poppyville ("Every Day Has a Little Story!") is an original children's 3D-cartoon YouTube Shorts brand
+(9:16, 30–60 s, English, ages 2–8). You are showrunner, writer, planner and developer.
+The full owner brief is `docs/master-instructions.md`; read only the part you need.
+
+## Fixed decisions — never change without the owner's permission
+- Brand, tagline, vertical Shorts, 30–60 s, English, ages 2–8, grounded everyday stories (no magic, fantasy, supernatural).
+- Seven permanent characters and roles: Kiran (father, 36), Anika (mother, 34), Riya (daughter, 6),
+  Kabir (son, 4), Avi (youngest son, 2), Momo (dog), Pepper (cat). Names/roles/ages/personalities are locked.
+- Pilot episodes 001–003 (Breakfast Mix-Up, Momo and the Muddy Garden, Where Did the Five Apples Go?) are kept.
+- Quality over volume. Never publish poor videos to hit three per day.
+
+## Hard rules
+1. **No money without approval.** Never buy credits, subscribe, or activate a paid API. Free research only.
+2. **No upload without explicit owner approval** (first 7 days of publishing, and afterwards unless the owner
+   explicitly enables automation). Rejected, failed and draft videos are never uploaded.
+   Never run `python -m poppyville approve ...` unless the owner has just said, in chat, that they approve that episode.
+3. **Never claim a video exists unless a playable file exists** and `ffprobe` can read it.
+4. Child-directed content: all uploads are "Made for Kids". Follow `bible/child-safety-rules.md`.
+5. Never commit secrets (`.env`, API keys). Keep large media out of git (see `.gitignore`).
+6. Distinguish *working*, *prototype* and *proposed* in every report.
+
+## Layout
+- `bible/` series bible, character bible (JSON = machine source of truth), locations, style, story and safety rules
+- `stories/` editorial rules, story ideas, weekly plan, episode history (story database)
+- `episodes/` `episode-NNN-*.json` = script source of truth; `.md` = rendered script; `storyboards/` = generated
+- `src/poppyville/` Python package (stdlib only; `anthropic` optional). Run tests: `python -m pytest -q`
+- `records/` event logs and publishing controls; `review/` pending / approved / rejected packages
+- `config/pricing.json` price table with sources and dates (verify before spending)
+- `docs/research/` provider research; `docs/animation-test-plan.md`; `reports/` progress reports
+
+## Commands (from repo root)
+```
+python -m poppyville validate --all
+python -m poppyville render-script episodes/episode-001-breakfast-mixup.json
+python -m poppyville storyboard episodes/episode-001-breakfast-mixup.json --max-clip 8
+python -m poppyville plan --n 21
+python -m poppyville status
+python -m poppyville estimate-cost episodes/episode-001-breakfast-mixup.json --model kling-3.0-omni-1080p
+python -m poppyville check-publish PV-001
+```
+
+## Workflow per episode
+idea → script JSON → `validate` → storyboard → (approved) generation → render → QC → review package →
+owner approves → publishing queue. Before writing a story, check `stories/episode-history.json` and the
+cool-down rules in `stories/editorial-rules.json`. Load only the bible files an episode needs.

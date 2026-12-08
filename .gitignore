@@ -1,0 +1,31 @@
+# secrets
+.env
+*.key
+*.pem
+credentials*.json
+client_secret*.json
+token*.json
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# heavy media lives outside git (cloud storage); only light placeholders are tracked
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.psd
+*.blend1
+renders/
+out/
+tmp/
+review/*/**/*.mp4
+assets/**/*.glb
+assets/**/*.fbx
+!assets/**/.gitkeep

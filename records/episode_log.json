@@ -1,0 +1,68 @@
+{
+  "description": "Append-only log of episode status transitions (written by poppyville.tracker).",
+  "events": [
+    {
+      "episode_id": "PV-001",
+      "from": null,
+      "to": "scripted",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "registered"
+    },
+    {
+      "episode_id": "PV-001",
+      "from": "scripted",
+      "to": "validated",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "passed story validator"
+    },
+    {
+      "episode_id": "PV-002",
+      "from": null,
+      "to": "scripted",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "registered"
+    },
+    {
+      "episode_id": "PV-002",
+      "from": "scripted",
+      "to": "validated",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "passed story validator"
+    },
+    {
+      "episode_id": "PV-003",
+      "from": null,
+      "to": "scripted",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "registered"
+    },
+    {
+      "episode_id": "PV-003",
+      "from": "scripted",
+      "to": "validated",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "passed story validator"
+    },
+    {
+      "episode_id": "PV-001",
+      "from": "validated",
+      "to": "storyboarded",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "storyboard generated"
+    },
+    {
+      "episode_id": "PV-002",
+      "from": "validated",
+      "to": "storyboarded",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "storyboard generated"
+    },
+    {
+      "episode_id": "PV-003",
+      "from": "validated",
+      "to": "storyboarded",
+      "at": "2026-12-08T12:52:06+00:00",
+      "note": "storyboard generated"
+    }
+  ]
+}

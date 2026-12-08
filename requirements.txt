@@ -1,0 +1,5 @@
+# Core code is standard-library only. Tests:
+pytest>=8.0
+
+# Optional: live script/idea generation through Claude (not exercised against the live API yet)
+anthropic>=0.40
