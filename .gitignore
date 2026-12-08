@@ -1,0 +1,40 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+token.json
+client_secret*.json
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and generated media
+dist/
+build/
+coverage/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.webm
+renders/
+generated/
+tmp/
+temp/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
