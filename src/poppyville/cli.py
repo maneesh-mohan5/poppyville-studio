@@ -1,0 +1,269 @@
+"""Command-line interface:  python -m poppyville <command> ...
+
+Nothing here spends money, calls a paid API, or uploads anything.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import config
+from .costs import estimate_episode_cost, scenarios
+from .editing import build_captions, to_srt
+from .io_utils import load_json, save_json
+from .paths import repo_root
+from .publishing import (check_publishable, init_review_package, load_controls, package_status)
+from .quality_control import validate_episode
+from .script_writer import render_markdown
+from .story_generator import check_novelty, plan_next_slots
+from .storyboard import build_storyboard
+from .storyboard.builder import render_storyboard_markdown
+from .tracker import EpisodeStore, TrackerError
+
+
+def _root() -> Path:
+    return repo_root()
+
+
+def _store() -> EpisodeStore:
+    r = _root()
+    return EpisodeStore(r / "stories/episode-history.json", r / "records/episode_log.json")
+
+
+def _resolve(p: str) -> Path:
+    path = Path(p)
+    return path if path.is_absolute() else (Path.cwd() / path if path.exists() else _root() / path)
+
+
+def _episode_paths(files: list[str], all_: bool) -> list[Path]:
+    if all_ or not files:
+        return config.episode_files()
+    return [_resolve(f) for f in files]
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    bible, locs, rules = config.load_character_bible(), config.load_locations(), config.load_rules()
+    store = _store()
+    history = store.episodes
+    bad = 0
+    for path in _episode_paths(args.files, args.all):
+        ep = config.load_episode(path)
+        rep = validate_episode(ep, bible, locs, rules)
+        if args.novelty:
+            for i in check_novelty(ep, history, rules).issues:
+                rep.add(i.severity, i.code, i.message, i.where)
+        print(rep.format())
+        bad += 0 if rep.ok else 1
+    return 1 if bad else 0
+
+
+def cmd_render_script(args: argparse.Namespace) -> int:
+    bible, locs, rules = config.load_character_bible(), config.load_locations(), config.load_rules()
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    out = Path(args.out) if args.out else src.with_suffix(".md")
+    out.write_text(render_markdown(ep, bible, locs, rules["category_labels"]), encoding="utf-8")
+    print(f"wrote {out}")
+    if args.srt:
+        srt = src.with_suffix(".srt") if args.srt is True else Path(args.srt)
+        srt.write_text(to_srt(build_captions(ep)), encoding="utf-8")
+        print(f"wrote {srt}")
+    return 0
+
+
+def cmd_storyboard(args: argparse.Namespace) -> int:
+    bible, locs, rules = config.load_character_bible(), config.load_locations(), config.load_rules()
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    rep = validate_episode(ep, bible, locs, rules)
+    if not rep.ok:
+        print(rep.format())
+        print("storyboard not generated: fix the script errors first")
+        return 1
+    sb = build_storyboard(ep, bible, locs, max_clip_seconds=args.max_clip, max_reference_slots=args.max_refs)
+    out_dir = _root() / "episodes/storyboards"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = src.stem
+    save_json(out_dir / f"{stem}-storyboard.json", sb)
+    (out_dir / f"{stem}-storyboard.md").write_text(render_storyboard_markdown(sb), encoding="utf-8")
+    s = sb["summary"]
+    print(f"{ep['episode_id']}: {s['shots']} shots in {s['clips']} clips; max {s['max_characters_in_one_shot']} characters in a shot; "
+          f"{len(s['shots_over_reference_limit'])} shots over the {args.max_refs}-reference limit; "
+          f"{len(s['missing_reference_images'])} reference images not created yet")
+    store = _store()
+    if store.exists(ep["episode_id"]) and store.get(ep["episode_id"])["production_status"] == "validated":
+        store.set_status(ep["episode_id"], "storyboarded", note="storyboard generated")
+    return 0
+
+
+def cmd_register(args: argparse.Namespace) -> int:
+    bible, locs, rules = config.load_character_bible(), config.load_locations(), config.load_rules()
+    store = _store()
+    rc = 0
+    for path in _episode_paths(args.files, args.all):
+        ep = config.load_episode(path)
+        rep = validate_episode(ep, bible, locs, rules)
+        for i in check_novelty(ep, store.episodes, rules).issues:
+            rep.add(i.severity, i.code, i.message, i.where)
+        print(rep.format())
+        if not rep.ok:
+            rc = 1
+            continue
+        if store.exists(ep["episode_id"]):
+            print(f"  {ep['episode_id']} already registered; skipped")
+            continue
+        rel = str(path.resolve().relative_to(_root())) if path.resolve().is_relative_to(_root()) else str(path)
+        store.register_episode(ep, rel)
+        store.set_status(ep["episode_id"], "validated", note="passed story validator")
+        print(f"  registered {ep['episode_id']} as 'validated'")
+    return rc
+
+
+def cmd_plan(args: argparse.Namespace) -> int:
+    rules = config.load_rules()
+    store = _store()
+    seeds = load_json(_root() / "stories/story-ideas.json")["ideas"]
+    slots = plan_next_slots(store.episodes, rules, args.n, seeds)
+    for s in slots:
+        print(f"#{s['episode_number']:03d} day {((s['slot_no'] - 1) // 3) + 1}: {s['category']:<24} "
+              f"loc={s['suggested_location']:<17} lead={s['suggested_lead']:<7} topic={s['suggested_topic']} seed={s['seed_idea_id']}")
+    if args.write:
+        out = _root() / "stories/weekly-content-plan.json"
+        save_json(out, {
+            "description": "Planned slots generated by `python -m poppyville plan`. Slots are constraints for the writer, not scripts. "
+                           "Volume per day depends on the animation quality test; 3/day is the long-term goal, not the starting rate.",
+            "basis_episodes_in_history": len(store.episodes), "slots": slots})
+        print(f"wrote {out}")
+    return 0
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    store = _store()
+    print(json.dumps(store.summary(), indent=2))
+    for e in sorted(store.episodes, key=lambda e: e["number"]):
+        print(f"{e['episode_id']} {e['title']:<34} {e['production_status']:<14} publish={e['publishing_status']:<12} video={'yes' if e['video_file'] else 'none'}")
+    return 0
+
+
+def cmd_estimate(args: argparse.Namespace) -> int:
+    bible, locs = config.load_character_bible(), config.load_locations()
+    pricing = load_json(_root() / "config/pricing.json")
+    ep = config.load_episode(_resolve(args.file))
+    sb = build_storyboard(ep, bible, locs)
+    if args.model:
+        print(json.dumps(estimate_episode_cost(sb, args.model, pricing, args.attempts), indent=2))
+    else:
+        print(f"{ep['episode_id']} estimated total USD per episode (attempts per kept second = 2 / 3 / 5):")
+        for row in scenarios(sb, pricing):
+            print(f"  {row['model']:<30} {row['x2']:>7.2f} {row['x3']:>7.2f} {row['x5']:>7.2f}")
+        print(f"Prices as of {pricing['as_of']}; estimates only. No spend has occurred.")
+    return 0
+
+
+def cmd_check_publish(args: argparse.Namespace) -> int:
+    store = _store()
+    controls = load_controls(_root() / "records/publishing_controls.json")
+    rec = store.get(args.episode_id) if store.exists(args.episode_id) else None
+    print(check_publishable(rec, controls, _root() / "review").format())
+    return 0
+
+
+def cmd_init_review(args: argparse.Namespace) -> int:
+    bible, locs, rules = config.load_character_bible(), config.load_locations(), config.load_rules()
+    store = _store()
+    rec = store.get(args.episode_id)
+    ep = config.load_episode(_root() / rec["script_file"])
+    pkg = init_review_package(ep, bible, locs, rules["category_labels"], _root() / "review")
+    ok, missing = package_status(args.episode_id, _root() / "review", "pending")
+    print(f"review package at {pkg}; complete={ok}; still missing: {', '.join(missing) or 'nothing'}")
+    return 0
+
+
+def cmd_approve(args: argparse.Namespace) -> int:
+    """OWNER approval only. Never run this unless the owner has just approved this episode in chat."""
+    store = _store()
+    try:
+        store.approve(args.episode_id, args.approved_by, args.evidence)
+    except TrackerError as exc:
+        print(f"cannot approve: {exc}")
+        return 1
+    print(f"{args.episode_id} approved by {args.approved_by}")
+    return 0
+
+
+def cmd_controls(args: argparse.Namespace) -> int:
+    print(json.dumps(load_controls(_root() / "records/publishing_controls.json"), indent=2))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="poppyville", description="Poppyville Studio tools (no spending, no uploads)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("validate", help="validate episode script JSON files")
+    s.add_argument("files", nargs="*")
+    s.add_argument("--all", action="store_true")
+    s.add_argument("--novelty", action="store_true", help="also check repetition against the episode history")
+    s.set_defaults(fn=cmd_validate)
+
+    s = sub.add_parser("render-script", help="render a script JSON to Markdown (and optional SRT)")
+    s.add_argument("file")
+    s.add_argument("--out")
+    s.add_argument("--srt", nargs="?", const=True, default=None)
+    s.set_defaults(fn=cmd_render_script)
+
+    s = sub.add_parser("storyboard", help="generate storyboard JSON + Markdown")
+    s.add_argument("file")
+    s.add_argument("--max-clip", type=float, default=8.0)
+    s.add_argument("--max-refs", type=int, default=3)
+    s.set_defaults(fn=cmd_storyboard)
+
+    s = sub.add_parser("register", help="validate and register episodes in the story database")
+    s.add_argument("files", nargs="*")
+    s.add_argument("--all", action="store_true")
+    s.set_defaults(fn=cmd_register)
+
+    s = sub.add_parser("plan", help="plan upcoming episode slots against the content allocation")
+    s.add_argument("--n", type=int, default=21)
+    s.add_argument("--write", action="store_true")
+    s.set_defaults(fn=cmd_plan)
+
+    sub.add_parser("status", help="show episode tracker status").set_defaults(fn=cmd_status)
+
+    s = sub.add_parser("estimate-cost", help="estimate generation cost for an episode")
+    s.add_argument("file")
+    s.add_argument("--model")
+    s.add_argument("--attempts", type=float)
+    s.set_defaults(fn=cmd_estimate)
+
+    s = sub.add_parser("check-publish", help="ask the publishing gate whether an episode may be queued")
+    s.add_argument("episode_id")
+    s.set_defaults(fn=cmd_check_publish)
+
+    s = sub.add_parser("init-review", help="create the review package skeleton for an episode")
+    s.add_argument("episode_id")
+    s.set_defaults(fn=cmd_init_review)
+
+    s = sub.add_parser("approve", help="OWNER approval only (see CLAUDE.md)")
+    s.add_argument("episode_id")
+    s.add_argument("--approved-by", required=True)
+    s.add_argument("--evidence", required=True, help="the owner's approval message")
+    s.set_defaults(fn=cmd_approve)
+
+    sub.add_parser("controls", help="show publishing controls").set_defaults(fn=cmd_controls)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return args.fn(args)
+    except TrackerError as exc:
+        print(f"error: {exc}")
+        return 1
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())
