@@ -95,3 +95,10 @@ def test_style_sheet_keeps_character_fixed_and_flags_owner_decision(bible):
 @pytest.mark.parametrize("title", ["Episode 4: Charlie's Bath", "Max's Big Day Part 2", "Season 1 Apples", "Sophie #3"])
 def test_sitcom_format_rejects_episode_labels(title):
     assert "E_EPISODE_LANGUAGE" in check_title(title, "", NAMES).codes()
+
+
+def test_long_on_screen_text_is_wrapped_to_fit(ep3, bible):
+    ep3["scenes"][-1]["shots"][-1]["on_screen_text"] = ["Poppyville", "Every Day Has a Little Story!"]
+    last = shot_cards(ep3, bible)[-1]
+    assert "Every Day Has" in last["on_screen"]
+    assert all(len(line) <= 16 for line in last["on_screen"].splitlines())

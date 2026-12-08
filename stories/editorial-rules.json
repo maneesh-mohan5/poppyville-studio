@@ -18,7 +18,8 @@
     "friends_neighbours": "Friends and neighbours",
     "emotions_relationships": "Emotions and relationships",
     "outings_discoveries": "Outings and discoveries",
-    "festivals_occasions": "Festivals and special occasions"
+    "festivals_occasions": "Festivals and special occasions",
+    "series_introduction": "Series introduction (one-time welcome)"
   },
   "category_locations": {
     "family_comedy": [
@@ -278,5 +279,12 @@
       "leo",
       "max"
     ]
+  },
+  "special_categories": {
+    "series_introduction": {
+      "label": "Series introduction (one-time welcome)",
+      "max_count": 1,
+      "note": "Not part of the content mix; the planner never schedules it and scheduled drafting never writes one."
+    }
   }
 }

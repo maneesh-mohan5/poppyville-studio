@@ -53,3 +53,6 @@ assets/**/*.glb
 assets/**/*.fbx
 !assets/**/.gitkeep
 third_party/
+
+# Production working folders (renders, audio, run reports) stay local
+assets/video/

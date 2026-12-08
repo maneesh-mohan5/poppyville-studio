@@ -1,0 +1,14 @@
+{
+  "status": "PROPOSED - the owner must listen to each voice and approve or swap it before any episode uses them",
+  "engine": "kokoro (local, Apache-2.0 weights; no cloning, no real children's voices)",
+  "lang_code": "a",
+  "sample_rate": 24000,
+  "characters": {
+    "oliver": {"voice": "am_michael", "speed": 1.0, "pitch": 1.0, "note": "warm adult male"},
+    "emma":   {"voice": "af_heart",   "speed": 1.0, "pitch": 1.0, "note": "warm adult female"},
+    "sophie": {"voice": "af_sky",     "speed": 1.05, "pitch": 1.12, "note": "adult voice lifted slightly to suggest a confident six-year-old"},
+    "leo":    {"voice": "am_puck",    "speed": 1.1, "pitch": 1.18, "note": "playful adult voice lifted to suggest an excited four-year-old"},
+    "max":    {"voice": "af_bella",   "speed": 0.95, "pitch": 1.25, "note": "soft adult voice lifted for a toddler; very short lines only"}
+  },
+  "never_speak": ["charlie", "daisy"]
+}

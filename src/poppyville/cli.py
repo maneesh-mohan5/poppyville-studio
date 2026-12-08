@@ -248,6 +248,18 @@ def cmd_style_prompts(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_produce(args: argparse.Namespace) -> int:
+    from .production import BLOCKED, produce
+    res = produce(_resolve(args.file), _root(), tech_test=args.tech_test)
+    print(f"{res['episode_id']}: {res['status']}" + (f" - {res.get('reason')}" if res.get("reason") else ""))
+    for st in res["stages"]:
+        print(f"  {'ok ' if st['ok'] else 'NO '} {st['stage']}")
+    if res.get("final_mp4"):
+        print(f"  file: {res['final_mp4']}")
+    print(f"  report: {res['work_dir']}/run-report.json  (nothing was approved, uploaded or published)")
+    return 1 if res["status"] == BLOCKED else 0
+
+
 def cmd_controls(args: argparse.Namespace) -> int:
     print(json.dumps(load_controls(_root() / "records/publishing_controls.json"), indent=2))
     return 0
@@ -322,6 +334,12 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("style-prompts", help="write an art-style exploration prompt sheet for one character")
     s.add_argument("--character", default="sophie")
     s.set_defaults(fn=cmd_style_prompts)
+
+    s = sub.add_parser("produce", help="local production run: voices, music, animation, final MP4 and QC (never uploads)")
+    s.add_argument("file")
+    s.add_argument("--tech-test", action="store_true",
+                   help="allow placeholder art and missing voices to prove the pipeline; output is never an episode")
+    s.set_defaults(fn=cmd_produce)
 
     sub.add_parser("render-bible", help="render bible/character-bible.md from the JSON").set_defaults(fn=cmd_render_bible)
     sub.add_parser("controls", help="show publishing controls").set_defaults(fn=cmd_controls)

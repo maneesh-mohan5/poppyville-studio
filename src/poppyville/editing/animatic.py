@@ -66,6 +66,15 @@ def _text(v: Any) -> str:
     return str(v)
 
 
+def _on_screen(v: Any) -> str:
+    """Short items (numerals) stay on one line; longer text is wrapped so it fits the frame."""
+    items = [_text(x) for x in v] if isinstance(v, list) else [_text(v)]
+    items = [i for i in items if i]
+    if all(len(i) <= 3 for i in items):
+        return "  ".join(items)
+    return "\n".join(textwrap.fill(i, 16) for i in items)
+
+
 def shot_cards(ep: dict[str, Any], bible: dict[str, Any]) -> list[dict[str, Any]]:
     """Plain data for each card, so the layout can be tested without ffmpeg."""
     names = {cid: c["name"] for cid, c in bible["characters"].items()}
@@ -85,7 +94,7 @@ def shot_cards(ep: dict[str, Any], bible: dict[str, Any]) -> list[dict[str, Any]
                 "cast": ", ".join(names.get(c, c) for c in sh.get("characters") or []),
                 "body": body,
                 "dialogue": "\n".join(textwrap.fill(l, 27) for l in lines),
-                "on_screen": _text(sh.get("on_screen_text")),
+                "on_screen": _on_screen(sh.get("on_screen_text")),
                 "sfx": textwrap.fill("SFX: " + _text(sh.get("sfx")), 44) if sh.get("sfx") else "",
             })
     return cards
@@ -120,7 +129,8 @@ def render_animatic(ep: dict[str, Any], bible: dict[str, Any], out_path: Path, f
                 dt("header", 42, "white", 66, "50"),
                 dt("cast", 40, "#555555", 230),
                 dt("body", 54, "#222222", 360, "90"),
-                dt("on_screen", 120, c["lead_colour"], "h*0.56"),
+                dt("on_screen", 120 if "\n" not in c["on_screen"] and len(c["on_screen"]) <= 16 else 68,
+                   c["lead_colour"], "h*0.50"),
                 dt("dialogue", 58, "#1F3A5F", "h*0.66", "90"),
                 dt("sfx", 36, "#777777", "h-260", "90"),
                 tc,

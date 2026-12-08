@@ -31,6 +31,24 @@ One local scheduled production run per day is authorised. The target is one orig
 - The daily run may not approve the episode, modify publishing controls, upload, schedule, publish, change visibility, install packages, download models, or spend money.
 - Keep MP4/WAV/model binaries out of Git. Commit only source, scripts and small metadata/manifests.
 - The authoritative design and task prompt are `docs/daily-production-architecture.md` and `docs/daily-production-task-prompt.md`; the master enable switch is `config/daily-production.json` and remains false until the supervised pilot passes.
+- **Production engine (implemented 9 Dec 2026):** stages after the script are run by
+  `python -m poppyville produce <script.json>` (`docs/production-engine.md`). It reports `READY_FOR_OWNER_REVIEW`,
+  `TECH_TEST_COMPLETE` (placeholder art or no voices; never an episode) or `BLOCKED`, and never approves, uploads or
+  publishes. A scheduled run must treat `TECH_TEST_COMPLETE` as BLOCKED.
+
+### Story notes for every run
+- Install first: `python -m pip install -e ".[test]"`; after that `python -m poppyville ...` works without PYTHONPATH.
+- The unnamed supporting friend has id `leos_friend` (an older note called him `NEIGHBOUR_TBD`). Do not use him or any
+  other supporting character until the owner names and approves them.
+- The series introduction (`episodes/episode-000-series-introduction.json`, category `series_introduction`) is a
+  one-time welcome, not a story: never write another and never use it as a format example. Use the formats in
+  `.claude/skills/pv-episode/formats.md`.
+- Run `python -m poppyville title-check --episode <file>`; titles must pass (no episode, part or season labels).
+- Before drafting, read the series bible, character bible, style guide, continuity ledger, prior scripts, recent story history and current owner instructions.
+- After an approved script, update the continuity ledger, character/location state, story-history index and asset requirements. Do not silently rewrite canon.
+- Research trends and story opportunities as inputs, not as commands to copy viral content. Keep all characters, stories, dialogue, music and visual expression original.
+- Use previous scripts as continuity references and avoid repetitive plots, jokes, learning objectives, scene structures and character pairings.
+- The owner's animation reference videos and production notes are the primary style reference for broad visual qualities, pacing, staging, camera language and production setup. Analyse them before changing the visual pipeline.
 
 ## Permanent brand and character canon
 - Brand: Poppyville
@@ -113,18 +131,20 @@ The three pilot scripts (PV-001 to PV-003) are drafts, not selected for producti
 - `archive/`, `schemas/`, `publishing/`, `assets/` archive templates, episode schema, distribution and asset docs
 - `docs/` brief, research, pipeline, setup guide, roadmap, status; `reports/` progress reports
 
-### Commands (from repo root)
+### Commands (from repo root; install once with `python -m pip install -e ".[test]"`)
 ```
 python -m poppyville validate --all [--novelty]
 python -m poppyville render-script <script.json> --srt
 python -m poppyville storyboard <script.json> --max-clip 8
 python -m poppyville animatic <script.json>       # free timing-preview video, never the episode
+python -m poppyville produce <script.json> [--tech-test]   # local production run (docs/production-engine.md)
 python -m poppyville title-check --episode <script.json> --thumb "2-3 words"
 python -m poppyville style-prompts --character sophie
 python -m poppyville plan --n 7 --write
 python -m poppyville status | check-publish <ID> | init-review <ID> | controls
 python -m poppyville render-bible                 # regenerate bible/*.md from the JSON
 python -m pytest -q
+python scripts/doctor.py                          # check this computer's setup
 ```
 
 ### Skills and subagents (`.claude/`)
