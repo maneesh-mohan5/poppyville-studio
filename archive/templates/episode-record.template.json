@@ -1,0 +1,21 @@
+{
+  "episode_id": "PV-000",
+  "revision": 1,
+  "title": "Episode title",
+  "language": "en",
+  "target_audience": "children_2_8",
+  "duration_seconds": 40,
+  "status": "idea",
+  "made_for_kids": true,
+  "characters": [],
+  "shots": [],
+  "owner_approvals": [],
+  "media": {
+    "master_file": null,
+    "sha256": null,
+    "width": null,
+    "height": null,
+    "frame_rate": null,
+    "qc_report": null
+  }
+}
