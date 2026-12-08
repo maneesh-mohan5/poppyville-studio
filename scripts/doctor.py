@@ -20,11 +20,13 @@ WIN = sys.platform.startswith("win")
 MAC = sys.platform == "darwin"
 
 
-def run(cmd: list[str]) -> tuple[int, str]:
+def run(cmd: list[str], timeout: int = 60) -> tuple[int, str]:
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60, cwd=ROOT)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=ROOT)
         return r.returncode, (r.stdout + r.stderr).strip()
-    except (OSError, subprocess.TimeoutExpired) as exc:
+    except subprocess.TimeoutExpired:
+        return 124, f"timed out after {timeout}s"
+    except OSError as exc:
         return 1, str(exc)
 
 
@@ -92,9 +94,10 @@ def main() -> int:
         add(".env kept out of git", code == 0, "ok" if code == 0 else ".env is NOT ignored; do not commit it")
 
     if installed and has_pytest and not os.environ.get("POPPYVILLE_DOCTOR_SKIP_TESTS"):
-        code, out = run([sys.executable, "-m", "pytest", "-o", "addopts=", "-q"])
+        print("Running the test suite (about 1-2 minutes)...", flush=True)
+        code, out = run([sys.executable, "-m", "pytest", "-o", "addopts=", "-q"], timeout=900)
         summary = [l for l in out.splitlines() if re.search(r"\d+ (passed|failed|error)", l)]
-        last = summary[-1].strip("= ") if summary else ""
+        last = summary[-1].strip("= ") if summary else (out if code == 124 else "")
         add("Test suite", code == 0, last or ("passed" if code == 0 else "failed"))
 
     width = max(len(r[0]) for r in results)
