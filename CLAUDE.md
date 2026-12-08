@@ -42,10 +42,27 @@ python -m poppyville check-publish PV-001
 python -m poppyville init-review PV-001      # review-package skeleton (never complete without a real video)
 python -m poppyville register --all          # validate + record in the story database
 python -m poppyville render-bible            # regenerate bible/character-bible.md and neighbourhood.md
-python -m pytest                             # 117 tests
+python -m poppyville animatic <script.json>  # free timing-preview video (never the episode)
+python -m poppyville title-check --episode <script.json> --thumb "2-3 words"
+python -m poppyville style-prompts --character riya
+python -m pytest                             # 136 tests
 ```
 
 ## Workflow per episode
 idea → script JSON → `validate` → storyboard → (approved) generation → render → QC → review package →
 owner approves → publishing queue. Before writing a story, check `stories/episode-history.json` and the
 cool-down rules in `stories/editorial-rules.json`. Load only the bible files an episode needs.
+
+## Project skills (`.claude/skills/`)
+`/pv-session`, `/pv-plan-week`, `/pv-episode`, `/pv-animatic`, `/pv-review-package`, `/pv-style-test`.
+Prefer them over ad-hoc steps; they run the tested commands.
+
+## Saving usage (Claude Pro limits)
+- Start with `/pv-session`. Open single files, never whole folders; read only the bible entries an episode uses.
+- Generated files (`episodes/*.md`, storyboards) are outputs: regenerate them, do not read them back in full.
+- If the owner asks for the same multi-step thing twice, propose a new skill in `.claude/skills/`.
+
+## Budget: $0
+The owner spends nothing beyond Claude Pro. Use only free, local tools (`docs/free-production-pipeline.md`).
+Third-party code must be reviewed and pinned (`docs/third-party-tools.md`, `scripts/third-party.lock`).
+Never use calls to action ("comment", "subscribe") in kids' content; Made for Kids videos have comments off.

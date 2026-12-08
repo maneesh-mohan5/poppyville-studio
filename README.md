@@ -4,7 +4,7 @@ Production system for **Poppyville**, an original children's 3D-cartoon brand fo
 (*"Every Day Has a Little Story!"*: vertical 9:16, 30-60 s, English, ages 2-8).
 
 **Current state (8 Dec 2026):** the story, validation, planning, storyboard, tracking, cost-estimation and publishing-gate
-tools work and are tested. **No video has been generated and nothing has been spent or uploaded.** Animation,
+tools work and are tested, and free timing-preview videos (animatics) can be rendered. **No episode video has been generated and nothing has been spent or uploaded.** Animation,
 voice, music, assembly and YouTube upload are not built yet and need owner decisions. See
 [`reports/progress-report-001.md`](reports/progress-report-001.md).
 
@@ -18,6 +18,9 @@ voice, music, assembly and YouTube upload are not built yet and need owner decis
 | Review look, story and safety rules | `bible/visual-style-guide.md`, `bible/storytelling-rules.md`, `bible/child-safety-rules.md` |
 | See animation options and costs | `docs/research/animation-services-2026-12.md` |
 | Approve the quality test | `docs/animation-test-plan.md` |
+| Set it up in Claude Code (free) | `docs/setup-claude-code.md` |
+| See the free production route | `docs/free-production-pipeline.md` |
+| What we took from your reference videos | `docs/research/reference-videos-2026-12.md` |
 | Read the original brief | `docs/master-instructions.md` |
 
 ## Commands
@@ -29,7 +32,9 @@ python -m poppyville storyboard episodes/episode-003-five-apples.json
 python -m poppyville estimate-cost episodes/episode-003-five-apples.json
 python -m poppyville status                # episode tracker
 python -m poppyville check-publish PV-003  # why a video can or cannot be queued
-python -m pytest                           # 117 tests
+python -m poppyville animatic episodes/episode-003-five-apples.json   # free timing preview
+python -m poppyville title-check --episode episodes/episode-003-five-apples.json
+python -m pytest                           # 136 tests
 ```
 
 Developed and tested on Python 3.13 (standard library only; should work on 3.10+ but that is untested) (the `anthropic` package is optional, for LLM script writing).
@@ -49,6 +54,9 @@ bible/      series, character (JSON + MD), neighbourhood, visual, story and safe
 episodes/   script JSON (source of truth), rendered MD/SRT, storyboards/
 stories/    story database, editorial rules, idea seeds, weekly plan
 src/poppyville/   the Python package (CLI: python -m poppyville)
+.claude/    Claude Code project skills (/pv-*) and permission settings
+.github/    CI checks, issue and pull-request templates
+scripts/    pinned third-party installer
 tests/      pytest suite
 config/     pricing table (dated, with sources)
 records/    episode log, production log, publishing log, publishing controls
