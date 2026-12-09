@@ -16,6 +16,7 @@ from ..quality_control.story_validator import validate_episode
 from ..story_generator.llm import LLMClient
 from ..story_generator.novelty import check_novelty
 from ..story_generator.ideas import history_digest
+from ..animation.spec import validate_animation_spec
 
 SCHEMA_DOC = """\
 Return ONE JSON object (no prose, no code fences) with these keys:
@@ -29,8 +30,8 @@ scenes: [{scene_no, beat (hook|situation|incident|resolution|payoff, in that ord
   start, end, location, transition_out, description,
   shots: [{shot_id "NNN-NN", start, end (seconds, contiguous), shot_type, camera, characters [ids], action,
     expressions {character_id: expression}, dialogue [{character, line, delivery}], sfx [strings], music,
-    on_screen_text (optional list), animation_prompt (self-contained; refer to characters as @id, e.g. @sophie)}]}]
-Timing rules: scenes and shots are contiguous from 0.0 to duration_seconds; each shot 1.2-6.0 s; hook ends by 3.5 s;
+    on_screen_text (optional list), animation_prompt (self-contained; refer to characters as @id, e.g. @sophie),\n    animation {mood, transition, camera {move}, actions [{character (optional), prop (optional), action, expression (optional), start, end}]}}]}]
+Animation rules: every shot must include an animation object. Give each shot one clear primary physical action and a readable reaction. Use only the animation vocabulary in the system-provided catalogue; character actions must belong to the shot cast. Event times are seconds relative to the shot start and must fit within the shot duration. Props should move only when story-relevant. Use camera moves sparingly; prefer reaction cuts and follow-action for reveals.\nTiming rules: scenes and shots are contiguous from 0.0 to duration_seconds; each shot 1.2-6.0 s; hook ends by 3.5 s;
 resolution starts after 55% of the runtime; last scene is the payoff.
 Dialogue rules: short natural lines (max 9 words, fewer for young children); at most ~2.6 words per second of shot;
 Max: at most 3 words; Charlie and Daisy never speak (use sounds). Grounded everyday life only: no magic or fantasy,
@@ -54,7 +55,9 @@ def build_script_prompt(brief: dict[str, Any], bible: dict[str, Any], locations:
         "You are the head writer for Poppyville, an original children's 3D cartoon for YouTube Shorts (ages 2-8). "
         "Write a production-ready episode script as strict JSON. Entertainment first, learning woven in naturally. "
         "Every story is a complete, self-contained mini-story: hook (0-3 s), situation, main incident, resolution, "
-        "emotional payoff. Do not copy any existing characters, stories, songs or brands."
+        "emotional payoff. Write for visible performance: setup -> physical action -> facial reaction -> payoff. "
+        "Avoid static talking-head shots and avoid making every character move simultaneously. Use the supported animation catalogue "
+        "from src/poppyville/animation/catalog.json; never invent action names. Do not copy any existing characters, stories, songs or brands."
     )
     user = (
         f"Brief:\n{json.dumps(brief, indent=2)}\n\n"
@@ -104,6 +107,8 @@ def generate_script(llm: LLMClient, brief: dict[str, Any], bible: dict[str, Any]
             last_ep, last_rep = None, None
             continue
         rep = validate_episode(ep, bible, locations, rules)
+        for issue in validate_animation_spec(ep):
+            rep.add(issue.severity, "animation_spec", issue.message, issue.path)
         for issue in check_novelty(ep, history, rules).issues:
             rep.add(issue.severity, issue.code, issue.message, issue.where)
         last_ep, last_rep = ep, rep
