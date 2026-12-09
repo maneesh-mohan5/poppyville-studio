@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Poppyville setup checker. Run from the project folder:  python scripts/doctor.py
+"""Poppyville setup checker (true stories, science and quizzes). Run from the project folder:  python scripts/doctor.py
 
 Checks this computer for everything the free pipeline needs and says what to fix, in plain words.
 It only reads; it installs nothing and changes nothing.
@@ -94,7 +94,7 @@ def main() -> int:
         add("Spending switches all OFF", safe, "ok ($0 mode)" if safe else "a paid switch is ON in config/paid-services.json")
     man = ROOT / "assets" / "audio" / "foley" / "manifest.json"
     n = len(json.loads(man.read_text(encoding="utf-8")).get("sounds", [])) if man.is_file() else 0
-    add("Foley sounds (dog, cat, laughter)", n > 0, f"{n} in library" if n else
+    add("Foley sounds (crowd, footsteps, rain)", n > 0, f"{n} in library" if n else
         "none yet: see assets/audio/foley/README.md", False)
 
     if shutil.which("git"):

@@ -1,14 +1,15 @@
 {
-  "status": "PROPOSED - the owner must listen to each voice and approve or swap it before any episode uses them",
-  "engine": "kokoro (local, Apache-2.0 weights; no cloning, no real children's voices)",
+  "status": "PROPOSED - the owner approves by listening to voice-audition samples",
+  "engine": "kokoro (local, Apache-2.0 weights; no voice cloning, no real person's voice)",
   "lang_code": "a",
-  "sample_rate": 24000,
   "characters": {
-    "oliver": {"voice": "am_michael", "speed": 1.0, "pitch": 1.0, "note": "warm adult male"},
-    "emma":   {"voice": "af_heart",   "speed": 1.0, "pitch": 1.0, "note": "warm adult female"},
-    "sophie": {"voice": "af_sky",     "speed": 1.05, "pitch": 1.12, "note": "adult voice lifted slightly to suggest a confident six-year-old"},
-    "leo":    {"voice": "am_puck",    "speed": 1.1, "pitch": 1.18, "note": "playful adult voice lifted to suggest an excited four-year-old"},
-    "max":    {"voice": "af_bella",   "speed": 0.95, "pitch": 1.25, "note": "soft adult voice lifted for a toddler; very short lines only"}
+    "narrator": {"voice": "am_michael", "speed": 1.05, "pitch": 1.0, "note": "the channel's voice: warm, clear, a little dry"},
+    "lead":     {"voice": "am_adam",    "speed": 1.0,  "pitch": 1.0, "note": "steady; switch to af_bella when the lead is a woman"},
+    "rival":    {"voice": "am_fenrir",  "speed": 1.05, "pitch": 1.0, "note": "confident, dismissive"},
+    "expert":   {"voice": "bf_emma",    "speed": 1.0,  "pitch": 1.0, "note": "precise"},
+    "sidekick": {"voice": "af_sky",     "speed": 1.08, "pitch": 1.0, "note": "quick and friendly"},
+    "crowd":    {"voice": "af_nicole",  "speed": 1.0,  "pitch": 1.0, "note": "one shared reaction line"}
   },
-  "never_speak": ["charlie", "daisy"]
+  "per_story_overrides": "a script may set story_cast.<role>.voice to another Kokoro voice id",
+  "never_speak": []
 }

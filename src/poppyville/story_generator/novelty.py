@@ -1,8 +1,8 @@
-"""Originality checks against the episode history (the 'story database').
+"""Originality checks against the story history.
 
-WORKING - covered by tests/test_novelty.py. Detects repeated locations, character combinations, lead
-characters, educational topics, endings, and near-duplicate jokes or conflicts. It compares wording, so
-it catches repeats but cannot judge whether two differently-worded gags are 'the same joke'.
+WORKING - covered by tests/test_story_validator.py. YouTube does not pay for videos that feel made from a template
+or repetitive when watched in a row, so this blocks repeated topics and hooks and rotates story structures, sets and
+categories. It compares wording: it catches repeats, but a human still judges whether two videos feel the same.
 """
 from __future__ import annotations
 
@@ -12,14 +12,15 @@ from typing import Any
 from ..quality_control.report import Report
 
 STOP = {
-    "a", "an", "the", "and", "or", "of", "to", "in", "on", "at", "his", "her", "their", "is", "are", "was",
-    "it", "its", "for", "with", "by", "as", "that", "this", "he", "she", "they", "into", "from", "up",
+    "a", "an", "the", "and", "or", "of", "to", "in", "on", "at", "his", "her", "their", "is", "are", "was", "were",
+    "it", "its", "for", "with", "by", "as", "that", "this", "he", "she", "they", "into", "from", "up", "how", "why",
+    "what", "who", "you", "your", "can", "did", "does",
 }
-TOKEN = re.compile(r"[a-z']+")
+TOKEN = re.compile(r"[a-z0-9']+")
 
 
 def tokens(text: str) -> set[str]:
-    return {t for t in TOKEN.findall(text.lower()) if t not in STOP and len(t) > 2}
+    return {t for t in TOKEN.findall((text or "").lower()) if t not in STOP and len(t) > 2}
 
 
 def jaccard(a: str, b: str) -> float:
@@ -29,85 +30,39 @@ def jaccard(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb)
 
 
-def lead_character(ep: dict[str, Any]) -> str:
-    """Character with the most dialogue words; falls back to the first listed character."""
-    words: dict[str, int] = {}
-    for sc in ep.get("scenes", []):
-        for sh in sc.get("shots", []):
-            for line in sh.get("dialogue", []) or []:
-                n = len(re.findall(r"[A-Za-z0-9']+", line.get("line", "")))
-                words[line["character"]] = words.get(line["character"], 0) + n
-    if words:
-        return max(words.items(), key=lambda kv: (kv[1], -list(words).index(kv[0])))[0]
-    return (ep.get("characters") or [""])[0]
-
-
 def fingerprint(ep: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "episode_id": ep.get("episode_id"),
-        "number": ep.get("number"),
-        "title": ep.get("title"),
-        "category": ep.get("category"),
-        "characters": list(ep.get("characters", [])),
-        "location": ep.get("location"),
-        "main_conflict": ep.get("main_conflict", ""),
-        "jokes": list(ep.get("jokes", [])),
-        "ending_type": ep.get("ending_type"),
-        "educational_topic": ep.get("educational_topic"),
-        "lead_character": lead_character(ep),
-    }
-
-
-def _recent(history: list[dict[str, Any]], window: int, exclude_id: str | None) -> list[dict[str, Any]]:
-    items = [h for h in sorted(history, key=lambda h: h.get("number", 0)) if h.get("episode_id") != exclude_id]
-    return items[-window:] if window else items
+    return {k: ep.get(k) for k in ("episode_id", "number", "title", "category", "structure", "format", "location",
+                                   "topic", "hook_line", "payoff")}
 
 
 def check_novelty(candidate: dict[str, Any], history: list[dict[str, Any]], rules: dict[str, Any]) -> Report:
-    """Compare a candidate (episode JSON or fingerprint) with prior episodes.
-
-    Episodes with a lower number than the candidate are 'prior'; the candidate itself is ignored if present.
-    """
-    fp = candidate if "lead_character" in candidate else fingerprint(candidate)
+    """Compare a candidate script (or fingerprint) with earlier stories (lower number)."""
+    fp = fingerprint(candidate)
     rep = Report(subject=f"novelty:{fp.get('episode_id') or fp.get('title')}")
-    cand_no = fp.get("number")
-    prior = [h for h in history if h.get("episode_id") != fp.get("episode_id")
-             and (cand_no is None or h.get("number", 0) < cand_no)]
-    cd = rules["cooldowns"]
+    no = fp.get("number")
+    prior = sorted((h for h in history if h.get("episode_id") != fp.get("episode_id")
+                    and (no is None or h.get("number", 0) < no)), key=lambda h: h.get("number", 0))
 
-    special = rules.get("special_categories", {}).get(fp.get("category"))
-    if special:
-        same = [h for h in history if h.get("category") == fp.get("category") and h.get("episode_id") != fp.get("episode_id")]
-        if len(same) >= special.get("max_count", 1):
-            rep.error("E_SPECIAL_LIMIT", f"'{fp.get('category')}' is limited to {special.get('max_count', 1)} "
-                      f"(already: {', '.join(h.get('episode_id', '?') for h in same)})", "category")
-
-    def cooldown(rule_name: str, label: str, value: Any, getter) -> None:
-        if value in (None, "", ()):
-            return
-        r = cd[rule_name]
-        recent = _recent(prior, r["window"], None)
-        count = sum(1 for h in recent if getter(h) == value)
+    for key, r in rules["cooldowns"].items():
+        value = fp.get(key)
+        if value in (None, ""):
+            continue
+        recent = prior[-r["window"]:]
+        count = sum(1 for h in recent if h.get(key) == value)
         if count >= r["max_in_window"]:
-            rep.add(r["severity"], f"{'E' if r['severity'] == 'error' else 'W'}_REPEAT_{rule_name.upper()}",
-                    f"{label} '{value}' already used {count}x in the last {r['window']} episodes "
-                    f"(allowed {r['max_in_window']})", rule_name)
-
-    cooldown("location", "location", fp.get("location"), lambda h: h.get("location"))
-    cooldown("ending_type", "ending type", fp.get("ending_type"), lambda h: h.get("ending_type"))
-    cooldown("educational_topic", "educational topic", fp.get("educational_topic"), lambda h: h.get("educational_topic"))
-    combo = tuple(sorted(fp.get("characters", [])))
-    cooldown("character_combo", "character combination", combo, lambda h: tuple(sorted(h.get("characters", []))))
-    cooldown("lead_character", "lead character", fp.get("lead_character"), lambda h: h.get("lead_character"))
+            code = ("E" if r["severity"] == "error" else "W") + f"_REPEAT_{key.upper()}"
+            rep.add(r["severity"], code, f"{key} '{value}' used {count}x in the last {r['window']} stories "
+                    f"(allowed {r['max_in_window'] - 1} before this one)", key)
 
     sim = rules["similarity"]
     for h in prior:
-        for cj in fp.get("jokes", []):
-            for hj in h.get("jokes", []):
-                s = jaccard(cj, hj)
-                if s >= sim["joke_jaccard"]:
-                    rep.error("E_REPEAT_JOKE", f"joke too similar ({s:.2f}) to {h['episode_id']}: '{hj}'", "jokes")
-        s = jaccard(fp.get("main_conflict", ""), h.get("main_conflict", ""))
-        if s >= sim["conflict_jaccard"]:
-            rep.error("E_REPEAT_CONFLICT", f"main conflict too similar ({s:.2f}) to {h['episode_id']}", "main_conflict")
+        s = jaccard(fp.get("topic", ""), h.get("topic", ""))
+        if s >= sim["topic_jaccard"]:
+            rep.error("E_REPEAT_TOPIC", f"topic too close ({s:.2f}) to {h.get('episode_id')}: '{h.get('topic')}'", "topic")
+        s = jaccard(fp.get("hook_line", ""), h.get("hook_line", ""))
+        if s >= sim["hook_jaccard"]:
+            rep.error("E_REPEAT_HOOK", f"hook too close ({s:.2f}) to {h.get('episode_id')}: '{h.get('hook_line')}'", "hook_line")
+        s = jaccard(fp.get("payoff", ""), h.get("payoff", ""))
+        if s >= sim["payoff_jaccard"]:
+            rep.warn("W_REPEAT_PAYOFF", f"payoff close ({s:.2f}) to {h.get('episode_id')}", "payoff")
     return rep

@@ -1,5 +1,4 @@
-"""Quality control. Story validation is WORKING; technical video QC (ffprobe checks, loudness, caption
-legibility, character-consistency review) is PROPOSED - see docs/animation-test-plan.md."""
+"""Quality control: script validation (WORKING). Media QC lives in production/qc.py."""
 from .report import Issue, Report
 from .story_validator import validate_episode
 

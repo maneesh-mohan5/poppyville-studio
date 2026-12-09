@@ -85,15 +85,15 @@ def test_elevenlabs_synth_returns_audio_when_allowed(tmp_path):
     assert rate == 24000 and len(samples) == 2400
 
 
-def test_audition_refuses_animals_and_writes_files(tmp_path):
+def test_audition_refuses_unknown_roles_and_writes_files(tmp_path):
     root = tmp_path
     (root / "config").mkdir()
     shutil.copy(ROOT / "config/voices.json", root / "config")
     with pytest.raises(VoiceUnavailable):
-        audition(root, "charlie", ["Woof"], tmp_path / "out", synth=lambda t, c: ([0.0], 24000))
-    files = audition(root, "oliver", ["Hello there"], tmp_path / "out", engine="elevenlabs",
+        audition(root, "ghost", ["Boo"], tmp_path / "out", synth=lambda t, c: ([0.0], 24000))
+    files = audition(root, "narrator", ["Hello there"], tmp_path / "out", engine="elevenlabs",
                      synth=lambda t, c: ([0.1 * math.sin(i / 10) for i in range(2400)], 24000))
-    assert files[0].is_file() and "oliver-elevenlabs-01" in files[0].name
+    assert files[0].is_file() and "narrator-elevenlabs-01" in files[0].name
 
 
 def test_production_refuses_elevenlabs_voices_for_real_videos(tmp_path):
@@ -103,7 +103,7 @@ def test_production_refuses_elevenlabs_voices_for_real_videos(tmp_path):
     vm = json.loads((root / "config/voices.json").read_text())
     vm["engine"] = "elevenlabs (audition)"
     (root / "config/voices.json").write_text(json.dumps(vm))
-    res = produce(root / "episodes/episode-003-five-apples.json", root)
+    res = produce(root / "episodes/episode-101-tube-map-too-radical.json", root)
     assert res["status"] == BLOCKED and "Kokoro" in res["reason"]
 
 
@@ -130,14 +130,14 @@ def test_only_cc0_or_owner_recorded_sounds_are_accepted(tmp_path):
 def test_foley_is_converted_recorded_and_used_in_the_sfx_track(tmp_path, ep2):
     src = tmp_path / "dog.wav"
     _tone(src)
-    e = add_sound(tmp_path, src, ["woof", "bark"], "CC0", "https://freesound.org/s/1/", "someone")
+    e = add_sound(tmp_path, src, ["crowd", "murmur"], "CC0", "https://freesound.org/s/1/", "someone")
     m = json.loads((tmp_path / "assets/audio/foley/manifest.json").read_text())
     assert m["sounds"][0]["licence"] == "CC0" and m["sounds"][0]["sha256"] == e["sha256"]
-    assert find(tmp_path, "excited woof") is not None and find(tmp_path, "mew") is None
+    assert find(tmp_path, "crowd murmur") is not None and find(tmp_path, "rain patter") is None
     sfx = sfx_track(ep2, tmp_path / "sfx.wav", root=tmp_path)
     used = [p for p in sfx["placed"] if p.get("foley")]
     assert used and used[0]["licence"] == "CC0"
-    assert all("woof" not in x["sfx"] for x in sfx["needs_foley"])
+    assert all("crowd" not in x["sfx"] for x in sfx["needs_foley"])
 
 
 @needs_ff
@@ -151,7 +151,7 @@ def test_tampered_foley_file_is_not_used(tmp_path):
 
 def test_foley_check_lists_needed_sounds(ep1, tmp_path):
     res = needed(tmp_path, [ep1])
-    assert "family laughter" in res["missing"] and not res["covered"]
+    assert "crowd murmur" in res["missing"] and not res["covered"]
 
 
 def test_installers_exist_and_never_buy_anything():

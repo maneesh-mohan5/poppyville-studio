@@ -1,4 +1,4 @@
-# Poppyville one-command setup for Windows (free tools only; nothing is bought, no account is created).
+# Poppyville (true stories, science and quizzes) one-command setup for Windows (free tools only; nothing is bought, no account is created).
 # Run in PowerShell from the project folder:
 #     powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
 # Safe to run again: anything already installed is skipped.
@@ -45,4 +45,4 @@ else { Write-Host "  .env already exists" }
 Step "7/7 Setup check"
 python scripts\doctor.py
 Write-Host "`nNext: open Claude Code in this folder (type: claude) and run /pv-session." -ForegroundColor Green
-Write-Host "Optional voice test:  python -m poppyville voice-audition sophie"
+Write-Host "Optional voice test:  python -m poppyville voice-audition narrator"

@@ -104,7 +104,7 @@ class EpisodeStore:
             "production_status": "scripted",
             "publishing_status": "unpublished",
             "publication_date": None,
-            "youtube_audience": "made_for_kids",
+            "youtube_audience": "not_made_for_kids",
             "video_file": None,
             "qc": {"passed": None, "report": None, "at": None},
             "approval": None,

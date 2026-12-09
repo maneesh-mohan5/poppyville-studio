@@ -1,9 +1,10 @@
 """Dialogue voices with local Kokoro TTS (IMPLEMENTED; the real engine is untested here because its model weights
 download from Hugging Face, which this workspace cannot reach. Tested with a stand-in synthesiser).
 
-Each dialogue line becomes one WAV with a deterministic name, placed at its caption time. Child characters use
-adult Kokoro voices with a gentle pitch lift (ffmpeg), never a cloned or real child's voice. The voice map in
-config/voices.json is a PROPOSAL until the owner approves it by listening.
+Each narration or dialogue line becomes one WAV with a deterministic name, placed at its caption time. Voices are
+stock Kokoro voices (optionally pitch-shifted with ffmpeg), never a cloned or real person's voice. A script may
+override a role's voice for one story (story_cast.<role>.voice). The voice map in config/voices.json is a
+PROPOSAL until the owner approves it by listening.
 """
 from __future__ import annotations
 
@@ -63,7 +64,7 @@ def _pitch(path: Path, factor: float, rate: int) -> None:
     if abs(factor - 1.0) < 1e-3:
         return
     if not shutil.which("ffmpeg"):
-        raise VoiceUnavailable("ffmpeg is needed for the children's pitch lift")
+        raise VoiceUnavailable("ffmpeg is needed for the pitch shift")
     tmp = path.with_suffix(".tmp.wav")
     af = f"asetrate={int(rate * factor)},aresample={rate},atempo={1 / factor:.6f}"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-af", af, str(tmp)], capture_output=True, text=True)
@@ -88,9 +89,13 @@ def synthesize_dialogue(ep: dict[str, Any], voice_map: dict[str, Any], out_dir: 
     def shot_at(t: float) -> str:
         return next((sh["shot_id"] for sh in shots if float(sh["start"]) <= t < float(sh["end"])), "?")
 
-    for i, c in enumerate(build_captions(ep)):
-        cap = {"character": c["speaker"], "line": " ".join(c["text"].split()), "start": c["start"], "end": c["end"],
-               "shot_id": shot_at(c["start"])}
+    caps = build_captions(ep)
+    line_end = {}
+    for c in caps:
+        line_end[c["line_no"]] = c["end"]
+    for i, c in enumerate(x for x in caps if x["part"] == 0):
+        cap = {"character": c["speaker"], "line": " ".join(c["line"].split()), "start": c["start"],
+               "end": line_end[c["line_no"]], "shot_id": shot_at(c["start"])}
         who = cap["character"]
         if who in voice_map.get("never_speak", []):
             problems.append(f"{cap['shot_id']}: {who} must never speak")
@@ -98,7 +103,10 @@ def synthesize_dialogue(ep: dict[str, Any], voice_map: dict[str, Any], out_dir: 
         if who not in chars:
             problems.append(f"{cap['shot_id']}: no voice assigned to '{who}'")
             continue
-        cfg = chars[who]
+        cfg = dict(chars[who])
+        override = ((ep.get("story_cast") or {}).get(who) or {}).get("voice")
+        if override:
+            cfg["voice"] = override
         samples, rate = synth(cap["line"], cfg)
         f = out_dir / f"{ep['episode_id']}_{i + 1:02d}_{cap['shot_id']}_{who}.wav"
         _write_wav(f, samples, rate)

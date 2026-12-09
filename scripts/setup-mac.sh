@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Poppyville one-command setup for macOS (free tools only). Run from the project folder: bash scripts/setup-mac.sh
+# Poppyville (true stories, science and quizzes) one-command setup for macOS (free tools only). Run from the project folder: bash scripts/setup-mac.sh
 set -u
 cd "$(dirname "$0")/.."
 command -v brew >/dev/null || { echo "Install Homebrew first: https://brew.sh"; exit 1; }

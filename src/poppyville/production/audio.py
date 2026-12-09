@@ -24,7 +24,8 @@ NOTE = {n: i for i, n in enumerate(["C", "C#", "D", "D#", "E", "F", "F#", "G", "
 PROGRESSION = [("C", "maj"), ("G", "maj"), ("A", "min"), ("F", "maj")]
 SCALE = ["C", "D", "E", "G", "A"]  # major pentatonic: every note sounds friendly over the loop
 FOLEY_WORDS = ("woof", "bark", "mew", "meow", "purr", "sneeze", "giggle", "laugh", "cheer", "gasp", "voice", "toddler",
-               "paw", "footstep", "steps", "skip", "pitter", "sniff", "lick", "chomp", "crunch", "whine", "pant", "chew", "clap")
+               "paw", "footstep", "steps", "skip", "pitter", "sniff", "lick", "chomp", "crunch", "whine", "pant", "chew", "clap",
+               "crowd", "murmur", "rain", "train", "engine", "printing press")
 
 
 def freq(name: str, octave: int) -> float:

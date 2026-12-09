@@ -1,15 +1,15 @@
 ---
 name: pv-session
-description: Start a Poppyville work session cheaply. Use at the start of any Poppyville session, or when the owner says "where are we", "status" or "continue".
+description: Start a Poppyville work session cheaply. Use at the start of any session, or when the owner says "where are we", "status" or "continue".
 ---
 
-# pv-session
+# Poppyville session start
 
-Claude Pro has usage limits, so start lean ("send the page, not the book").
-
-1. Read `CLAUDE.md` (already loaded) and only the **newest** file in `reports/`.
-2. Run `python -m poppyville status` and `python -m pytest -q` (one line of output is enough).
-3. Reply in at most 6 lines: what exists, what is waiting for the owner, the one next step.
-
-Do **not** open the bible, research or brief unless the task needs them. Open single files, not folders.
-If the owner has asked for the same multi-step thing twice, propose turning it into a skill in `.claude/skills/`.
+1. Read `CLAUDE.md` only if it is not already in context.
+2. Run, and read only the summaries:
+   - `python -m poppyville status`
+   - `python -m poppyville validate --all --novelty`
+   - `python -m poppyville topics --n 5`
+   - `git status -sb` and `git log --oneline -5`
+3. Reply in five lines or fewer: what exists, what is blocked (art, voices, sound, owner decisions), and the one
+   next step. Do not start new work until the owner picks it.

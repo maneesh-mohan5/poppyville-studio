@@ -1,158 +1,151 @@
-import copy
-
+"""Script validator, originality check, topic picker and Markdown renderer for the narrated format."""
 import pytest
 
 from poppyville.quality_control import validate_episode
+from poppyville.script_writer import render_markdown
+from poppyville.story_generator import check_novelty, fingerprint
+from poppyville.story_generator.topics import free_topics
 
 
-def run(ep, bible, locations, rules):
-    return validate_episode(ep, bible, locations, rules)
+def codes(ep, bible, locations, rules):
+    return validate_episode(ep, bible, locations, rules).codes()
 
 
-@pytest.mark.parametrize("fx", ["ep1", "ep2", "ep3"])
-def test_pilots_have_no_errors(fx, request, bible, locations, rules):
-    rep = run(request.getfixturevalue(fx), bible, locations, rules)
-    assert rep.ok, rep.format()
+def test_sample_story_passes_cleanly(story, bible, locations, rules):
+    rep = validate_episode(story, bible, locations, rules)
+    assert rep.ok and not rep.warnings, rep.format()
 
 
-def first_shot(ep):
-    return ep["scenes"][1]["shots"][1]  # a shot with dialogue (Sophie in ep1)
+@pytest.mark.parametrize("field", ["sources", "fact_claims", "hook_line", "story_cast", "structure"])
+def test_required_fields(story, bible, locations, rules, field):
+    del story[field]
+    assert "E_MISSING_FIELD" in codes(story, bible, locations, rules)
 
 
-def test_missing_required_field(ep1, bible, locations, rules):
-    del ep1["story_objective"]
-    assert "E_MISSING_FIELD" in run(ep1, bible, locations, rules).codes()
+def test_every_number_said_must_be_sourced(story, bible, locations, rules):
+    story["scenes"][4]["shots"][0]["dialogue"][0]["line"] = "Some 900,000 copies are printed in the first two months."
+    rep = validate_episode(story, bible, locations, rules)
+    assert any(i.code == "E_UNSOURCED_NUMBER" and "900000" in i.message for i in rep.issues)
 
 
-def test_educational_topic_requires_claims(ep2, bible, locations, rules):
-    ep2["educational_claims"] = []
-    assert "E_EDU_CLAIMS" in run(ep2, bible, locations, rules).codes()
+def test_numbers_on_screen_are_checked_too(story, bible, locations, rules):
+    story["scenes"][4]["shots"][2]["on_screen_text"] = ["1962"]
+    assert "E_UNSOURCED_NUMBER" in codes(story, bible, locations, rules)
 
 
-def test_duration_out_of_range(ep1, bible, locations, rules):
-    ep1["duration_seconds"] = 90
-    codes = run(ep1, bible, locations, rules).codes()
-    assert "E_DURATION_RANGE" in codes and "E_TIMING" in codes
+def test_claims_need_known_sources_and_two_publishers(story, bible, locations, rules):
+    story["fact_claims"][0]["source_ids"] = ["S9"]
+    assert "E_CLAIM" in codes(story, bible, locations, rules)
+    story["sources"] = story["sources"][:1]
+    assert "E_SOURCES_FEW" in codes(story, bible, locations, rules)
 
 
-def test_wrong_aspect_ratio(ep1, bible, locations, rules):
-    ep1["aspect_ratio"] = "16:9"
-    assert "E_ASPECT" in run(ep1, bible, locations, rules).codes()
+def test_source_needs_a_real_address(story, bible, locations, rules):
+    story["sources"][0]["url"] = "London Museum website"
+    assert "E_SOURCE" in codes(story, bible, locations, rules)
 
 
-def test_timing_gap_between_shots(ep1, bible, locations, rules):
-    ep1["scenes"][1]["shots"][1]["start"] += 0.5
-    assert "E_TIMING" in run(ep1, bible, locations, rules).codes()
+def test_hook_must_be_fast_and_say_something(story, bible, locations, rules):
+    story["scenes"][0]["shots"][0]["dialogue"] = []
+    story["scenes"][0]["shots"][0].pop("on_screen_text")
+    assert "E_HOOK" in codes(story, bible, locations, rules)
 
 
-def test_hook_too_long(ep1, bible, locations, rules):
-    ep1["scenes"][0]["end"] = 5.0
-    ep1["scenes"][0]["shots"][0]["end"] = 5.0
-    ep1["scenes"][1]["start"] = 5.0
-    ep1["scenes"][1]["shots"][0]["start"] = 5.0
-    assert "E_HOOK" in run(ep1, bible, locations, rules).codes()
+def test_beats_must_be_in_order(story, bible, locations, rules):
+    story["scenes"][1]["beat"], story["scenes"][2]["beat"] = "stakes", "setup"
+    assert "E_STRUCTURE" in codes(story, bible, locations, rules)
 
 
-def test_shot_too_long(ep1, bible, locations, rules):
-    ep1["scenes"][2]["shots"][0]["end"] = 17.0  # 10 -> 17 s
-    assert "E_SHOT_LONG" in run(ep1, bible, locations, rules).codes()
+def test_button_only_at_the_end(story, bible, locations, rules):
+    story["scenes"][4]["beat"] = "button"
+    assert "E_STRUCTURE" in codes(story, bible, locations, rules)
 
 
-def test_missing_beat_and_order(ep1, bible, locations, rules):
-    ep1["scenes"][3]["beat"] = "payoff"
-    codes = run(ep1, bible, locations, rules).codes()
-    assert "E_STRUCTURE" in codes
+def test_narrator_is_a_voice_only(story, bible, locations, rules):
+    story["scenes"][1]["shots"][0]["characters"].append("narrator")
+    assert "E_OFFSCREEN_ON_SCREEN" in codes(story, bible, locations, rules)
 
 
-def test_unknown_character_and_cast_mismatch(ep1, bible, locations, rules):
-    ep1["scenes"][1]["shots"][1]["characters"] = ["sophie", "ghostly_friend"]
-    codes = run(ep1, bible, locations, rules).codes()
-    assert "E_CHARACTER_UNKNOWN" in codes
-    ep = copy.deepcopy(ep1)
-    ep["characters"].remove("daisy")
-    assert "E_CAST_MISMATCH" in run(ep, bible, locations, rules).codes()
+def test_living_person_cannot_be_the_doubter(story, bible, locations, rules):
+    story["story_cast"]["rival"].update(real_person=True, living=True, plays="a named living critic")
+    c = codes(story, bible, locations, rules)
+    assert "E_LIVING_RIVAL" in c and "W_LIVING_PERSON" in c
 
 
-def test_unknown_location(ep1, bible, locations, rules):
-    ep1["location"] = "moon_base"
-    assert "E_LOCATION_UNKNOWN" in run(ep1, bible, locations, rules).codes()
+def test_real_person_needs_living_flag(story, bible, locations, rules):
+    del story["story_cast"]["lead"]["living"]
+    assert "E_REAL_PERSON" in codes(story, bible, locations, rules)
 
 
-def test_avi_dialogue_limit(ep1, bible, locations, rules):
-    for sc in ep1["scenes"]:
-        for sh in sc["shots"]:
-            for d in sh["dialogue"]:
-                if d["character"] == "max":
-                    d["line"] = "I would like some more bananas please"
-                    rep = run(ep1, bible, locations, rules)
-                    assert "E_TODDLER_COMPLEXITY" in rep.codes()
-                    return
-    pytest.fail("no Max line found")
+def test_every_on_screen_role_needs_a_story_cast_entry(story, bible, locations, rules):
+    del story["story_cast"]["crowd"]
+    assert "E_STORY_CAST" in codes(story, bible, locations, rules)
 
 
-def test_animals_never_speak(ep1, bible, locations, rules):
-    ep1["scenes"][0]["shots"][0]["dialogue"] = [{"character": "charlie", "line": "Woof", "delivery": "bark"}]
-    assert "E_ANIMAL_SPEECH" in run(ep1, bible, locations, rules).codes()
+def test_narration_speed_limits(story, bible, locations, rules):
+    story["scenes"][0]["shots"][0]["dialogue"][0]["line"] = ("This map was rejected as too radical by the people "
+                                                              "who ran the trains back then")
+    assert "E_DIALOGUE_SPEED" in codes(story, bible, locations, rules)
 
 
-def test_dialogue_too_fast(ep1, bible, locations, rules):
-    sh = ep1["scenes"][1]["shots"][1]
-    sh["dialogue"] = [{"character": "sophie", "line": "one two three four five six seven eight", "delivery": "fast"}] * 2
-    codes = run(ep1, bible, locations, rules).codes()
-    assert {"E_DIALOGUE_SPEED"} & codes
+def test_long_format_is_not_enabled_yet(story, bible, locations, rules):
+    story["format"], story["aspect_ratio"] = "long", "16:9"
+    assert "E_FORMAT_DISABLED" in codes(story, bible, locations, rules)
 
 
-def test_banned_word_detected(ep1, bible, locations, rules):
-    ep1["scenes"][1]["shots"][1]["dialogue"][0]["line"] = "That is stupid!"
-    assert "E_BANNED_WORD" in run(ep1, bible, locations, rules).codes()
+def test_danger_words_need_safety_notes(story, bible, locations, rules):
+    story["scenes"][1]["shots"][1]["action"] += " A small fire starts in the bin."
+    assert "E_SAFETY_NOTES" in codes(story, bible, locations, rules)
+    story["safety_notes"] = ["The fire is put out at once; nothing to copy."]
+    c = codes(story, bible, locations, rules)
+    assert "E_SAFETY_NOTES" not in c and "W_SAFETY_REVIEW" in c
 
 
-def test_banned_word_uses_word_boundaries(ep1, bible, locations, rules):
-    ep1["scenes"][1]["shots"][1]["dialogue"][0]["line"] = "Diet pancakes, please!"  # contains 'die' inside 'diet'
-    assert "E_BANNED_WORD" not in run(ep1, bible, locations, rules).codes()
+def test_sensitive_and_absolute_words_are_flagged(story, bible, locations, rules):
+    story["scenes"][5]["shots"][0]["dialogue"][0]["line"] = "Nobody could invest in a better map."
+    c = codes(story, bible, locations, rules)
+    assert {"W_SENSITIVE_TOPIC", "W_ABSOLUTE"} <= c
 
 
-def test_fantasy_rejected(ep1, bible, locations, rules):
-    ep1["scenes"][2]["shots"][0]["action"] += " A magic fairy appears."
-    assert "E_FANTASY" in run(ep1, bible, locations, rules).codes()
+def test_quiz_and_puzzle_structures_are_known(story, bible, locations, rules):
+    for s in ("quiz_guess", "find_it"):
+        story["structure"] = s
+        assert "E_STRUCTURE_TYPE" not in codes(story, bible, locations, rules)
 
 
-def test_hazards_need_safety_notes(ep1, bible, locations, rules):
-    ep1["safety_notes"] = []
-    assert "E_SAFETY_NOTES" in run(ep1, bible, locations, rules).codes()
+# ---- originality ---------------------------------------------------------------------------------------------------
+def test_same_topic_or_hook_again_is_refused(story, ep1, rules):
+    history = [fingerprint(ep1)]
+    story["number"] = 2
+    c = check_novelty(story, history, rules).codes()
+    assert {"E_REPEAT_TOPIC", "E_REPEAT_HOOK"} <= c
 
 
-def test_hazard_with_notes_is_flagged_for_human_review(ep1, bible, locations, rules):
-    rep = run(ep1, bible, locations, rules)
-    assert "W_SAFETY_REVIEW" in rep.codes() and rep.ok
+def test_structure_cooldown_forces_variety(story, ep1, rules):
+    old = fingerprint(ep1)
+    old.update(topic="Something else entirely", hook_line="A different opening", payoff="Another ending")
+    story["number"] = 2
+    assert "E_REPEAT_STRUCTURE" in check_novelty(story, [old], rules).codes()
+    old["structure"] = "myth_busted"
+    assert check_novelty(story, [old], rules).ok
 
 
-def test_prompt_tokens_must_be_known(ep1, bible, locations, rules):
-    ep1["scenes"][1]["shots"][1]["animation_prompt"] += " @nobody waves."
-    assert "E_PROMPT_TOKEN" in run(ep1, bible, locations, rules).codes()
+# ---- topics and rendering ------------------------------------------------------------------------------------------
+def test_free_topics_respect_history_and_rotate(rules):
+    bank = [{"id": f"T{i}", "category": c, "structure": s, "topic": t, "status": "open"} for i, (c, s, t) in enumerate([
+        ("science", "myth_busted", "Lightning and the same place twice"),
+        ("science", "myth_busted", "Goldfish memory"),
+        ("space", "quiz_guess", "Hammer and feather on the Moon"),
+        ("history", "unlikely_origin", "Why ships say SOS"),
+    ])]
+    history = [{"number": 1, "topic": "Why ships say SOS today", "structure": "unlikely_origin", "category": "history"}]
+    picks = free_topics(bank, history, rules, 3)
+    assert "T3" not in [p["id"] for p in picks]
+    assert all(a["structure"] != b["structure"] for a, b in zip(picks, picks[1:]))
 
 
-def test_music_required(ep1, bible, locations, rules):
-    ep1["music"] = {"overall": "", "cues": []}
-    assert "E_MUSIC" in run(ep1, bible, locations, rules).codes() or "E_MISSING_FIELD" in run(ep1, bible, locations, rules).codes()
-
-
-def test_duplicate_shot_ids(ep1, bible, locations, rules):
-    ep1["scenes"][1]["shots"][1]["shot_id"] = ep1["scenes"][1]["shots"][0]["shot_id"]
-    assert "E_DUP_ID" in run(ep1, bible, locations, rules).codes()
-
-
-def test_unknown_category(ep1, bible, locations, rules):
-    ep1["category"] = "gaming_videos"
-    assert "E_CATEGORY" in run(ep1, bible, locations, rules).codes()
-
-
-def test_empty_scenes_returns_early(ep1, bible, locations, rules):
-    ep1["scenes"] = []
-    assert not run(ep1, bible, locations, rules).ok
-
-
-def test_safety_review_warning_names_the_shots_and_words(ep1, bible, locations, rules):
-    rep = run(ep1, bible, locations, rules)
-    msg = next(i.message for i in rep.warnings if i.code == "W_SAFETY_REVIEW")
-    assert ":" in msg and "001-" in msg  # e.g. '001-05:stove' tells the reviewer exactly where to look
+def test_markdown_lists_claims_sources_and_no_viewer_facing_ids(story, bible, locations, rules):
+    md = render_markdown(story, bible, locations, rules["category_labels"])
+    assert md.startswith("# The Tube map")
+    assert "## Fact claims" in md and "https://www.londonmuseum.org.uk" in md
+    assert "plays Harry Beck" in md and "Episode" not in md.splitlines()[0]

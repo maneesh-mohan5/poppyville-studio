@@ -19,9 +19,11 @@ from typing import Any
 from ..editing import build_captions
 
 W, H = 1080, 1920
-COLOURS = {"oliver": "#1F7A7A", "emma": "#E8503A", "sophie": "#A98BE0", "leo": "#5BB8E8", "max": "#FFC83D",
-           "charlie": "#C8963E", "daisy": "#2B2B2B"}
-ANIMALS = {"charlie", "daisy"}
+ANIMALS: set[str] = set()  # roles drawn with the four-legged placeholder (none in the current cast)
+
+
+def role_colours(bible: dict[str, Any]) -> dict[str, str]:
+    return {k: c.get("colour", "#888888") for k, c in bible["characters"].items()}
 BACKDROPS = {  # (top colour, bottom colour, horizon fraction)
     "indoor": ("#FFF4E0", "#C9A27E", 0.66),
     "outdoor": ("#BFE6FA", "#7CC36F", 0.62),
@@ -45,10 +47,9 @@ def _local_lines(ep: dict[str, Any], sh: dict[str, Any]) -> list[dict[str, Any]]
 
 
 def _puppet_html(cid: str, name: str, x: float, height_pct: int, idx: int, prefix: str, art: Path | None,
-                 scale: float = 1.0) -> str:
+                 scale: float = 1.0, col: str = "#888888") -> str:
     h = (300 + 520 * height_pct / 100 if cid not in ANIMALS else 200 + 160 * height_pct / 27) * scale
     w = h * (0.55 if cid not in ANIMALS else 1.3)
-    col = COLOURS.get(cid, "#888")
     base = f"left:{x - w / 2:.0f}px;bottom:560px;width:{w:.0f}px;height:{h:.0f}px"
     if art is not None:
         return (f'<div id="{prefix}-{cid}" class="pv-char" style="{base}">'
@@ -97,6 +98,7 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
     chars = list(sh.get("characters") or [])
     names = {k: c["name"] for k, c in bible["characters"].items()}
     heights = {k: c.get("relative_height_pct", 50) for k, c in bible["characters"].items()}
+    cols = role_colours(bible)
     all_approved = True
     puppets = []
     scale = min(1.0, (3 / max(1, len(chars))) ** 0.6)
@@ -105,7 +107,7 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
         x = left + (right - left) * (i + 1) / (len(chars) + 1)
         art = approved_puppet(root, cid)
         all_approved &= art is not None
-        puppets.append(_puppet_html(cid, names.get(cid, cid), x, heights.get(cid, 50), i, sid, art, scale))
+        puppets.append(_puppet_html(cid, names.get(cid, cid), x, heights.get(cid, 50), i, sid, art, scale, cols.get(cid, "#888888")))
     lines = _local_lines(ep, sh)
     ost = sh.get("on_screen_text")
     ost_text = "  ".join(str(x).split(" (")[0] for x in ost) if isinstance(ost, list) else (str(ost).split(" (")[0] if ost else "")
@@ -122,9 +124,9 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
   <div id="{sid}-sky" class="pv-sky" style="height:{horizon * 100:.0f}%;background:{top}"></div>
   <div id="{sid}-ground" class="pv-ground" style="height:{(1 - horizon) * 100:.0f}%;background:{bottom}"></div>
   <div id="{sid}-cam" style="position:absolute;inset:0">{''.join(puppets)}</div>
-  {f'<div id="{sid}-ost" class="pv-ost" style="color:{COLOURS.get(chars[0], "#E8503A") if chars else "#E8503A"}">{_esc(ost_text)}</div>' if ost_text else ''}
+  {f'<div id="{sid}-ost" class="pv-ost" style="color:{cols.get(chars[0], "#FF6B3D") if chars else "#FF6B3D"}">{_esc(ost_text)}</div>' if ost_text else ''}
   {caps}
-  <div id="{sid}-mark" class="pv-mark" data-layout-ignore>{'' if all_approved else 'TECH TEST · PLACEHOLDER ART · NOT AN EPISODE'}</div>
+  <div id="{sid}-mark" class="pv-mark" data-layout-ignore>{'' if all_approved else 'TECH TEST · PLACEHOLDER ART · NOT A FINAL VIDEO'}</div>
   <div id="{sid}-shot" class="pv-shot" data-layout-ignore>{_esc(sh["shot_id"])} · {loc_name} · {_esc(sh.get("shot_type", ""))}</div>
 </div>
 <script>

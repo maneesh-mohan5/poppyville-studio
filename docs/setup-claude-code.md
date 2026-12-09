@@ -90,10 +90,6 @@ Sign in through the browser window if asked. Never paste a password or token int
 | You type | What happens |
 |---|---|
 | `/pv-session` | Short status, the one next step |
-| `/pv-plan-week` | Next episodes planned against the content mix |
-| `/pv-episode` | One new script: validated, storyboarded, animatic rendered, title checked; you approve |
-| `/pv-animatic` | A timing preview video of any script |
-| `/pv-style-test` | Prompts to try one character in several styles; you choose the look |
-| `/pv-review-package` | Everything for your final review; you say yes or no |
+| `/pv-story` | One new sourced script: validated, title checked, timing preview rendered; you approve |
 
 Work in short sessions; Pro limits reset over a few hours.

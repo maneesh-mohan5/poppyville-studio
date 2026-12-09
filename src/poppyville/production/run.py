@@ -77,7 +77,7 @@ def produce(script: Path, root: Path, tech_test: bool = False, synth=None, rende
         return blocked("script fails validation")
     title = check_title(ep["title"], "", [c["name"] for c in bible["characters"].values()])
     if not stage("title", title.ok, title.format()):
-        return blocked("title fails the kid-safe title check")
+        return blocked("title fails the honest-title check")
 
     work.mkdir(parents=True, exist_ok=True)
     srt = work / "captions.srt"

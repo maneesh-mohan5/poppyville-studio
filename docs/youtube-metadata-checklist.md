@@ -4,19 +4,19 @@ Complete this checklist for each episode before any upload request.
 
 ## Content
 - [ ] Title accurately describes the episode and is not misleading.
-- [ ] Description is age-appropriate and contains no requests for children's personal information.
+- [ ] Description lists the sources and asks for no personal information.
 - [ ] English language and captions are correct.
 - [ ] Thumbnail is original, accurate and approved.
 - [ ] Music, voices, artwork and sound effects have documented rights for the intended use.
 
 ## Audience and platform settings
-- [ ] Made for Kids audience designation reviewed and set correctly for the channel/video.
-- [ ] No comments, external links or engagement prompts are used to solicit information from children.
+- [ ] Audience set to "No, it's not made for kids" for the channel and the video (general audience).
+- [ ] No bait, fake urgency or incentive-based engagement requests ("comment to get...").
 - [ ] No unsafe imitation, dangerous challenge or inappropriate commercial pressure.
 
 ## Release controls
 - [ ] Final video passed technical QC.
-- [ ] Human creative and child-safety review completed.
+- [ ] Owner checked every fact claim against its source, plus a creative and safety review.
 - [ ] Exact final file checksum recorded.
 - [ ] Owner approved the exact final video and metadata.
 - [ ] Upload defaults to private.

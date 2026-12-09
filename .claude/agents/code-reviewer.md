@@ -14,7 +14,7 @@ Check:
 - regressions and backward compatibility
 - unsafe file, shell, network or publishing behavior
 - secrets, credentials and personal data exposure
-- child safety and Made for Kids requirements
+- fact sourcing, honest titles, safety words and the general-audience (not Made for Kids) setting
 - bypasses of explicit owner approval
 - hidden paid API calls, credit usage or subscriptions
 - error handling, logging and test coverage

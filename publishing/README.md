@@ -7,7 +7,7 @@ This directory will contain the metadata updater, upload client, validation rule
 - Update metadata on existing channel videos when explicitly requested.
 - Dry-run metadata and upload operations before external changes.
 - Upload the exact approved asset through the official YouTube Data API.
-- Private visibility by default; verify processing and Made for Kids audience settings.
+- Private visibility by default; verify processing and the audience setting (not Made for Kids).
 - Duplicate protection, resumable upload, bounded retries, structured logs and audit records.
 - Separate public-release/scheduling approval from private upload approval.
 

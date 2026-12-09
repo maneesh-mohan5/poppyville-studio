@@ -12,7 +12,7 @@ Your job is to advise, not implement. Inspect the existing repository and releva
 Evaluate:
 - architecture and module boundaries
 - maintainability and simplicity
-- child-safety and Made for Kids implications
+- fact-sourcing, originality (YouTube repetitive-content rules) and audience-setting implications
 - privacy and secret handling
 - reliability, observability and failure recovery
 - cost implications and unnecessary paid dependencies

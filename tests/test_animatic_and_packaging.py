@@ -3,28 +3,28 @@ import shutil
 import pytest
 
 from poppyville.editing.animatic import probe_duration, render_animatic, shot_cards
-from poppyville.packaging import STYLES, build_style_sheet, check_title
+from poppyville.packaging import check_title
 from poppyville.tracker import EpisodeStore, TrackerError
 
-NAMES = ["Oliver", "Emma", "Sophie", "Leo", "Max", "Charlie", "Daisy"]
 
 
 # ---- animatic --------------------------------------------------------------------------------
 def test_shot_cards_cover_every_shot_with_exact_timing(ep3, bible):
     cards = shot_cards(ep3, bible)
-    assert len(cards) == 14 and cards[0]["start"] == 0
+    assert len(cards) == sum(len(sc["shots"]) for sc in ep3["scenes"]) and cards[0]["start"] == 0
     assert sum(c["duration"] for c in cards) == pytest.approx(ep3["duration_seconds"])
     assert all(c["header"].startswith(c["shot_id"]) for c in cards)
 
 
 def test_production_notes_are_stripped_from_on_screen_text(ep3, bible):
+    ep3["scenes"][0]["shots"][0]["on_screen_text"] = ["1 (pop in)", "2 (pop in)", "3"]
     first = shot_cards(ep3, bible)[0]
-    assert "(" not in first["on_screen"] and first["on_screen"].split() == ["1", "2", "3", "4", "5"]
+    assert "(" not in first["on_screen"] and first["on_screen"].split() == ["1", "2", "3"]
 
 
 def test_card_colour_follows_the_speaker(ep1, bible):
-    card = next(c for c in shot_cards(ep1, bible) if 'Oliver: "' in c["dialogue"])
-    assert card["lead_colour"] == "#1F7A7A"  # Oliver's teal
+    card = next(c for c in shot_cards(ep1, bible) if c["dialogue"].startswith('Rival: "'))
+    assert card["lead_colour"] == bible["characters"]["rival"]["colour"]
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
@@ -49,56 +49,50 @@ def test_tracker_refuses_an_animatic_as_the_episode_video(tmp_path, ep1):
 
 
 # ---- title check -----------------------------------------------------------------------------
-def test_good_kids_title_passes():
-    rep = check_title("Sophie Counts Five Apples", "Where's number 5?", NAMES)
+def test_honest_curious_title_passes():
+    rep = check_title("The Tube map that was rejected as too radical", "Handed back")
     assert rep.ok and not rep.warnings
 
 
 @pytest.mark.parametrize("title,code", [
-    ("You won't believe what Charlie did", "E_CLICKBAIT"),
-    ("Charlie prank gone wrong", "E_CLICKBAIT"),
-    ("Subscribe for more Charlie", "E_CLICKBAIT"),
-    ("CHARLIE is HERE", "E_SHOUTING"),
-    ("Where is Charlie??", "E_PUNCTUATION"),
-    ("Charlie 🐶🐾", "E_EMOJI"),
-    ("x" * 61, "E_TITLE_LONG"),
+    ("You won't believe this bridge", "E_CLICKBAIT"),
+    ("Only 1% can solve this quiz", "E_CLICKBAIT"),
+    ("Subscribe for more facts", "E_CLICKBAIT"),
+    ("Doctors hate this trick", "E_CLICKBAIT"),
+    ("THE BRIDGE THAT FELL", "E_SHOUTING"),
+    ("Can you find it??", "E_PUNCTUATION"),
+    ("Space facts 🚀🌍", "E_EMOJI"),
+    ("x" * 71, "E_TITLE_LONG"),
     ("", "E_TITLE_EMPTY"),
 ])
-def test_clickbait_and_hype_are_errors(title, code):
-    assert code in check_title(title, "", NAMES).codes()
+def test_bait_and_hype_are_errors(title, code):
+    assert code in check_title(title).codes()
 
 
-def test_clickbait_words_match_whole_words_only():
-    assert "E_CLICKBAIT" not in check_title("Sophie's Freedom Kite", "", NAMES).codes()  # 'free' inside 'freedom'
+def test_one_capitalised_word_is_allowed():
+    assert "E_SHOUTING" not in check_title("The map they said was TOO strange").codes()
+
+
+def test_bait_words_match_whole_words_only():
+    assert "E_CLICKBAIT" not in check_title("Why Omgang Bridge stands").codes()
 
 
 def test_thumbnail_rules():
-    assert "E_THUMB_WORDS" in check_title("Charlie's Muddy Day", "one two three four", NAMES).codes()
-    assert "W_THUMB_REPEATS" in check_title("Charlie's Muddy Day", "Muddy Charlie", NAMES).codes()
+    assert "E_THUMB_WORDS" in check_title("Why the tower stopped leaning", "one two three four five").codes()
+    assert "W_THUMB_REPEATS" in check_title("Why the tower stopped leaning", "Tower leaning").codes()
 
 
-def test_mobile_length_and_character_warnings():
-    codes = check_title("A very long but otherwise friendly title for kids", "", NAMES).codes()
-    assert {"W_TITLE_MOBILE", "W_NO_CHARACTER"} <= codes
+def test_mobile_length_warning():
+    assert "W_TITLE_MOBILE" in check_title("A rather long title about a bridge and the engineer behind it").codes()
 
 
-# ---- style sheet -----------------------------------------------------------------------------
-def test_style_sheet_keeps_character_fixed_and_flags_owner_decision(bible):
-    md = build_style_sheet(bible, "sophie")
-    tag = bible["characters"]["sophie"]["prompt_tag"]
-    usable = [s for s in STYLES if s[3] != "avoid"]
-    assert md.count(tag) == len(usable)
-    assert "Owner decision needed" in md and "Toy bricks" in md
-    assert "## 10. Toy bricks" not in md  # brand-adjacent style is listed as avoid, with no prompt
-
-
-@pytest.mark.parametrize("title", ["Episode 4: Charlie's Bath", "Max's Big Day Part 2", "Season 1 Apples", "Sophie #3"])
-def test_sitcom_format_rejects_episode_labels(title):
-    assert "E_EPISODE_LANGUAGE" in check_title(title, "", NAMES).codes()
+@pytest.mark.parametrize("title", ["Episode 4: The Bridge", "Tube Map Part 2", "Season 1 Facts", "Space facts #3"])
+def test_standalone_videos_reject_episode_labels(title):
+    assert "E_EPISODE_LANGUAGE" in check_title(title).codes()
 
 
 def test_long_on_screen_text_is_wrapped_to_fit(ep3, bible):
-    ep3["scenes"][-1]["shots"][-1]["on_screen_text"] = ["Poppyville", "Every Day Has a Little Story!"]
+    ep3["scenes"][-1]["shots"][-1]["on_screen_text"] = ["Poppyville", "Every Tube Map Has His Name!"]
     last = shot_cards(ep3, bible)[-1]
-    assert "Every Day Has" in last["on_screen"]
+    assert "Every Tube Map" in last["on_screen"]
     assert all(len(line) <= 16 for line in last["on_screen"].splitlines())

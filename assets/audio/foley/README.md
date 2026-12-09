@@ -12,4 +12,4 @@ Real dog, cat and people sounds (woof, mew, giggle, laughter, footsteps) that co
 3. `python -m poppyville foley-check` shows which sounds the scripts still need.
 
 Audio files stay out of git; `manifest.json` (licence, source, checksum) is committed. Only CC0 and owner-recorded
-sounds are accepted. Never record or use a real child's voice.
+sounds are accepted. Never record or use anyone's voice without their permission.
