@@ -36,6 +36,8 @@ def validate_animation_spec(episode: dict[str, Any], catalog: dict[str, Any] | N
     expressions = set(catalog.get("expressions", {}))
     camera_moves = set(catalog.get("camera_moves", {}))
     props = set(catalog.get("props", []))
+    moods = set(catalog.get("moods", []))
+    transitions = set(catalog.get("transitions", []))
     characters = _ids(episode.get("characters", []))
     issues: list[AnimationIssue] = []
     # Canonical scripts store shots under scenes; a flat shots array is also supported for unit tests/tools.
@@ -108,9 +110,10 @@ def validate_animation_spec(episode: dict[str, Any], catalog: dict[str, Any] | N
                 if move and move not in camera_moves:
                     issues.append(AnimationIssue(base + ".animation.camera.move", f"unknown camera move {move!r}"))
 
-        for key in ("mood", "transition"):
-            if key in spec and not isinstance(spec[key], str):
-                issues.append(AnimationIssue(base + ".animation." + key, "must be a string"))
+        if "mood" in spec and spec["mood"] not in moods:
+            issues.append(AnimationIssue(base + ".animation.mood", f"unknown mood {spec['mood']!r}"))
+        if "transition" in spec and spec["transition"] not in transitions:
+            issues.append(AnimationIssue(base + ".animation.transition", f"unknown transition {spec['transition']!r}"))
 
     return issues
 
@@ -124,7 +127,10 @@ def normalize_animation_spec(episode: dict[str, Any], catalog: dict[str, Any] | 
         raise ValueError("Invalid animation specification: " + json.dumps(errors, ensure_ascii=False))
 
     result = json.loads(json.dumps(episode))
-    for shot in result.get("shots", []):
+    shots = result.get("shots", [])
+    if not shots:
+        shots = [shot for scene in result.get("scenes", []) for shot in scene.get("shots", [])]
+    for shot in shots:
         animation = shot.setdefault("animation", {})
         animation.setdefault("actions", [])
         animation.setdefault("beats", [])
