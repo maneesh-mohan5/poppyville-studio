@@ -1,0 +1,272 @@
+{
+  "episode_id": "PV-003",
+  "script": "episodes/episode-003-five-apples.json",
+  "note": "Assembly manifest. Put each media file at the listed path (media/ is kept out of Git), adjust voice 'start' times to the recorded takes if needed, then run: python -m poppyville assemble <this file>. Add sound effects to 'sfx' as {file, start, volume}. Set music.file to a licensed or original track.",
+  "duration": 44.0,
+  "clips": [
+    {
+      "clip_id": "C01",
+      "shot_ids": [
+        "003-01"
+      ],
+      "start": 0.0,
+      "duration": 3.0,
+      "file": "media/PV-003/clips/C01.mp4"
+    },
+    {
+      "clip_id": "C02",
+      "shot_ids": [
+        "003-02"
+      ],
+      "start": 3.0,
+      "duration": 3.5,
+      "file": "media/PV-003/clips/C02.mp4"
+    },
+    {
+      "clip_id": "C03",
+      "shot_ids": [
+        "003-03"
+      ],
+      "start": 6.5,
+      "duration": 3.0,
+      "file": "media/PV-003/clips/C03.mp4"
+    },
+    {
+      "clip_id": "C04",
+      "shot_ids": [
+        "003-04"
+      ],
+      "start": 9.5,
+      "duration": 2.0,
+      "file": "media/PV-003/clips/C04.mp4"
+    },
+    {
+      "clip_id": "C05",
+      "shot_ids": [
+        "003-05"
+      ],
+      "start": 11.5,
+      "duration": 3.0,
+      "file": "media/PV-003/clips/C05.mp4"
+    },
+    {
+      "clip_id": "C06",
+      "shot_ids": [
+        "003-06"
+      ],
+      "start": 14.5,
+      "duration": 3.5,
+      "file": "media/PV-003/clips/C06.mp4"
+    },
+    {
+      "clip_id": "C07",
+      "shot_ids": [
+        "003-07"
+      ],
+      "start": 18.0,
+      "duration": 3.0,
+      "file": "media/PV-003/clips/C07.mp4"
+    },
+    {
+      "clip_id": "C08",
+      "shot_ids": [
+        "003-08"
+      ],
+      "start": 21.0,
+      "duration": 3.5,
+      "file": "media/PV-003/clips/C08.mp4"
+    },
+    {
+      "clip_id": "C09",
+      "shot_ids": [
+        "003-09"
+      ],
+      "start": 24.5,
+      "duration": 3.0,
+      "file": "media/PV-003/clips/C09.mp4"
+    },
+    {
+      "clip_id": "C10",
+      "shot_ids": [
+        "003-10"
+      ],
+      "start": 27.5,
+      "duration": 3.0,
+      "file": "media/PV-003/clips/C10.mp4"
+    },
+    {
+      "clip_id": "C11",
+      "shot_ids": [
+        "003-11"
+      ],
+      "start": 30.5,
+      "duration": 3.5,
+      "file": "media/PV-003/clips/C11.mp4"
+    },
+    {
+      "clip_id": "C12",
+      "shot_ids": [
+        "003-12"
+      ],
+      "start": 34.0,
+      "duration": 4.0,
+      "file": "media/PV-003/clips/C12.mp4"
+    },
+    {
+      "clip_id": "C13",
+      "shot_ids": [
+        "003-13"
+      ],
+      "start": 38.0,
+      "duration": 3.5,
+      "file": "media/PV-003/clips/C13.mp4"
+    },
+    {
+      "clip_id": "C14",
+      "shot_ids": [
+        "003-14"
+      ],
+      "start": 41.5,
+      "duration": 2.5,
+      "file": "media/PV-003/clips/C14.mp4"
+    }
+  ],
+  "voice": [
+    {
+      "shot_id": "003-02",
+      "character": "emma",
+      "line": "We need five apples. Please count them!",
+      "start": 3.2,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-02-1.wav"
+    },
+    {
+      "shot_id": "003-03",
+      "character": "sophie",
+      "line": "One, two, three, four, five!",
+      "start": 6.7,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-03-1.wav"
+    },
+    {
+      "shot_id": "003-03",
+      "character": "emma",
+      "line": "Perfect!",
+      "start": 8.725,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-03-2.wav"
+    },
+    {
+      "shot_id": "003-04",
+      "character": "emma",
+      "line": "Back in a minute!",
+      "start": 9.7,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-04-1.wav"
+    },
+    {
+      "shot_id": "003-06",
+      "character": "leo",
+      "line": "One, two, three, four!",
+      "start": 14.7,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-06-1.wav"
+    },
+    {
+      "shot_id": "003-06",
+      "character": "leo",
+      "line": "Only four apples!",
+      "start": 16.478,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-06-2.wav"
+    },
+    {
+      "shot_id": "003-07",
+      "character": "sophie",
+      "line": "Four? Where did the fifth apple go?",
+      "start": 18.2,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-07-1.wav"
+    },
+    {
+      "shot_id": "003-08",
+      "character": "leo",
+      "line": "Not here!",
+      "start": 21.2,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-08-1.wav"
+    },
+    {
+      "shot_id": "003-08",
+      "character": "sophie",
+      "line": "Not here!",
+      "start": 22.8,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-08-2.wav"
+    },
+    {
+      "shot_id": "003-09",
+      "character": "sophie",
+      "line": "That's not an apple, Charlie!",
+      "start": 24.7,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-09-1.wav"
+    },
+    {
+      "shot_id": "003-10",
+      "character": "leo",
+      "line": "Daisy, did you see it?",
+      "start": 27.7,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-10-1.wav"
+    },
+    {
+      "shot_id": "003-11",
+      "character": "max",
+      "line": "Apple!",
+      "start": 30.7,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-11-1.wav"
+    },
+    {
+      "shot_id": "003-11",
+      "character": "sophie",
+      "line": "Found it!",
+      "start": 31.98,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-11-2.wav"
+    },
+    {
+      "shot_id": "003-12",
+      "character": "sophie",
+      "line": "One, two, three, four, five!",
+      "start": 34.2,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-12-1.wav"
+    },
+    {
+      "shot_id": "003-12",
+      "character": "max",
+      "line": "Five!",
+      "start": 36.975,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-12-2.wav"
+    },
+    {
+      "shot_id": "003-13",
+      "character": "emma",
+      "line": "Five apples! Great counting, everyone!",
+      "start": 38.2,
+      "volume": 1.0,
+      "file": "media/PV-003/voice/003-13-1.wav"
+    }
+  ],
+  "sfx": [],
+  "music": {
+    "file": null,
+    "volume": 0.35,
+    "duck_under_voice": true
+  },
+  "thumbnail_time": null,
+  "output": "renders/PV-003/episode-003-five-apples-final.mp4"
+}

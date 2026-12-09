@@ -49,7 +49,7 @@ def _run(cmd: list[str], cwd: Path, timeout: int) -> subprocess.CompletedProcess
 
 
 def produce(script: Path, root: Path, tech_test: bool = False, synth=None, renderer: list[str] | None = None,
-            render_timeout: int = 3600) -> dict[str, Any]:
+            render_timeout: int = 3600, burn_captions: bool = False) -> dict[str, Any]:
     ep = config.load_episode(script)
     bible, locs, rules = config.load_character_bible(root), config.load_locations(root), config.load_rules(root)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -135,6 +135,18 @@ def produce(script: Path, root: Path, tech_test: bool = False, synth=None, rende
     raw.unlink(missing_ok=True)
     if not qc["passed"]:
         return blocked("media QC failed: " + ", ".join(c["check"] for c in qc["checks"] if not c["ok"]))
+
+    if burn_captions:
+        from ..editing.assemble import AssemblyError, burn_in_captions
+        from ..editing.ffmpeg_tools import FFmpegError
+        cap = final.with_name(final.stem + "-captioned.mp4")
+        try:
+            burn_in_captions(final, srt, cap)
+            stage("burn_captions", True, str(cap))
+            result["captioned_mp4"] = str(cap)
+        except (AssemblyError, FFmpegError) as exc:
+            stage("burn_captions", False, str(exc))
+            return blocked("burning captions failed")
 
     real = art_ok and bool(voices) and not tech_test
     result.update(status=READY if real else TECH, final_mp4=str(final), qc_passed=True,

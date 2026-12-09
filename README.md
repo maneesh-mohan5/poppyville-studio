@@ -70,6 +70,8 @@ Install once, inside the folder: `python -m pip install -e ".[test]"`, then chec
 | What we took from your reference videos | `docs/research/reference-videos-2026-12.md` |
 | Read the draft pilot scripts | `episodes/episode-00*.md` |
 | Preview a script's timing | `python -m poppyville animatic episodes/episode-003-five-apples.json` |
+| Make clips on an AI video website instead | `python -m poppyville prompt-pack <script>`, then follow `episodes/prompt-packs/<script>-prompts.md` and run `python -m poppyville assemble episodes/assembly/<script>-assembly.json` |
+| Get an Instagram copy with captions in the picture | add `--burn-captions` to `produce` or `assemble` |
 
 In Claude Code, type `/pv-session` to begin.
 

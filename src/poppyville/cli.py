@@ -248,14 +248,105 @@ def cmd_style_prompts(args: argparse.Namespace) -> int:
     return 0
 
 
+def _video_format(args: argparse.Namespace):
+    from .editing.ffmpeg_tools import VideoFormat
+    return VideoFormat(args.width, args.height, args.fps)
+
+
+
+def cmd_init_assembly(args: argparse.Namespace) -> int:
+    from .editing.assemble import init_assembly_manifest
+    bible, locs = config.load_character_bible(), config.load_locations()
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    sb = build_storyboard(ep, bible, locs, max_clip_seconds=args.max_clip)
+    rel = src.resolve().relative_to(_root()).as_posix() if src.resolve().is_relative_to(_root()) else str(src)
+    manifest = init_assembly_manifest(ep, sb, rel)
+    out = Path(args.out) if args.out else _root() / "episodes/assembly" / f"{src.stem}-assembly.json"
+    if out.exists() and not args.force:
+        print(f"{out} already exists; use --force to overwrite it")
+        return 1
+    save_json(out, manifest)
+    print(f"wrote {out}: {len(manifest['clips'])} clips and {len(manifest['voice'])} voice lines expected under "
+          f"media/{ep['episode_id']}/")
+    return 0
+
+
+def cmd_prompt_pack(args: argparse.Namespace) -> int:
+    from .editing.assemble import init_assembly_manifest
+    from .storyboard.prompt_pack import render_prompt_pack
+    bible, locs = config.load_character_bible(), config.load_locations()
+    src = _resolve(args.file)
+    ep = config.load_episode(src)
+    sb = build_storyboard(ep, bible, locs, max_clip_seconds=args.max_clip)
+    rel = src.resolve().relative_to(_root()).as_posix() if src.resolve().is_relative_to(_root()) else str(src)
+    manifest = init_assembly_manifest(ep, sb, rel)
+    man_path = _root() / "episodes/assembly" / f"{src.stem}-assembly.json"
+    if man_path.exists() and not args.force:
+        existing = load_json(man_path)
+        if [c["clip_id"] for c in existing["clips"]] != [c["clip_id"] for c in manifest["clips"]] or \
+                [c["shot_ids"] for c in existing["clips"]] != [c["shot_ids"] for c in manifest["clips"]]:
+            print(f"{man_path} exists with a different clip layout; use --force to replace it "
+                  f"(or the same --max-clip it was made with)")
+            return 1
+        manifest = existing
+    else:
+        save_json(man_path, manifest)
+        print(f"wrote {man_path}")
+    out = Path(args.out) if args.out else _root() / "episodes/prompt-packs" / f"{src.stem}-prompts.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_prompt_pack(ep, sb, bible, manifest), encoding="utf-8")
+    (_root() / "media" / ep["episode_id"] / "clips").mkdir(parents=True, exist_ok=True)
+    (_root() / "media" / ep["episode_id"] / "voice").mkdir(parents=True, exist_ok=True)
+    print(f"wrote {out}: {len(sb['clips'])} clip prompts; save clips in media/{ep['episode_id']}/clips/")
+    return 0
+
+
+def cmd_assemble(args: argparse.Namespace) -> int:
+    from .editing.assemble import AssemblyError, assemble
+    from .editing.ffmpeg_tools import FFmpegError
+    man_path = _resolve(args.manifest)
+    manifest = load_json(man_path)
+    ep = config.load_episode(_resolve(manifest["script"]))
+    try:
+        res = assemble(manifest, _root(), ep, config.load_character_bible(), _video_format(args),
+                       allow_placeholders=args.allow_placeholders, keep_work=args.keep_work,
+                       burn_captions=args.burn_captions)
+    except (AssemblyError, FFmpegError) as exc:
+        print(f"assembly failed: {exc}")
+        return 1
+    print(f"wrote {res['output']} ({res['duration']} s, {res['voice_lines']} voice lines, {res['sfx']} sfx, "
+          f"music={'yes' if res['music'] else 'no'})")
+    print(f"wrote {res['captions']} and thumbnail {res['thumbnail']} (at {res['thumbnail_time']} s)")
+    if res["draft"]:
+        print(f"DRAFT: placeholder cards for clips {', '.join(res['placeholder_clips']) or 'none'}; "
+              f"{len(res['skipped_audio'])} audio file(s) missing. A draft never passes video QC.")
+    if res["draft"]:
+        return 0
+    from .production.qc import MediaError, media_qc
+    try:
+        qc = media_qc(Path(res["output"]), ep, fps=args.fps, srt=Path(res["captions"]))
+    except MediaError as exc:
+        print(f"QC could not run: {exc}")
+        return 1
+    Path(str(res["output"]) + ".qc.json").write_text(json.dumps(qc, indent=2), encoding="utf-8")
+    for c in qc["checks"]:
+        print(f"  {'ok ' if c['ok'] else 'NO '} {c['check']}: {c['detail']}")
+    print("QC passed (technical only; the owner still reviews and approves)" if qc["passed"] else "QC FAILED")
+    return 0 if qc["passed"] else 1
+
+
+
 def cmd_produce(args: argparse.Namespace) -> int:
     from .production import BLOCKED, produce
-    res = produce(_resolve(args.file), _root(), tech_test=args.tech_test)
+    res = produce(_resolve(args.file), _root(), tech_test=args.tech_test, burn_captions=args.burn_captions)
     print(f"{res['episode_id']}: {res['status']}" + (f" - {res.get('reason')}" if res.get("reason") else ""))
     for st in res["stages"]:
         print(f"  {'ok ' if st['ok'] else 'NO '} {st['stage']}")
     if res.get("final_mp4"):
         print(f"  file: {res['final_mp4']}")
+    if res.get("captioned_mp4"):
+        print(f"  captioned copy (Instagram): {res['captioned_mp4']}")
     print(f"  report: {res['work_dir']}/run-report.json  (nothing was approved, uploaded or published)")
     return 1 if res["status"] == BLOCKED else 0
 
@@ -339,7 +430,37 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("file")
     s.add_argument("--tech-test", action="store_true",
                    help="allow placeholder art and missing voices to prove the pipeline; output is never an episode")
+    s.add_argument("--burn-captions", action="store_true",
+                   help="also write a copy with captions drawn into the picture, for Instagram Reels")
     s.set_defaults(fn=cmd_produce)
+
+    s = sub.add_parser("init-assembly", help="write an assembly manifest listing the media files a script needs")
+    s.add_argument("file")
+    s.add_argument("--out")
+    s.add_argument("--max-clip", type=float, default=8.0)
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_init_assembly)
+
+    s = sub.add_parser("prompt-pack", help="prompts to paste into an AI video website by hand, plus the matching assembly manifest")
+    s.add_argument("file")
+    s.add_argument("--out")
+    s.add_argument("--max-clip", type=float, default=0.0,
+                   help="seconds per clip; 0 (default) = one clip per shot, best for tools without multi-shot")
+    s.add_argument("--force", action="store_true", help="replace an existing assembly manifest")
+    s.set_defaults(fn=cmd_prompt_pack)
+
+    s = sub.add_parser("assemble", help="assemble clips, voices, sfx and music into the finished video (needs ffmpeg)")
+    s.add_argument("manifest")
+    s.add_argument("--allow-placeholders", action="store_true",
+                   help="fill missing clips with placeholder cards and skip missing audio; output is a DRAFT")
+    s.add_argument("--burn-captions", action="store_true",
+                   help="draw the captions into the picture (for Instagram Reels); writes *-captioned.mp4")
+    s.add_argument("--keep-work", action="store_true")
+    s.add_argument("--width", type=int, default=1080)
+    s.add_argument("--height", type=int, default=1920)
+    s.add_argument("--fps", type=int, default=24)
+    s.set_defaults(fn=cmd_assemble)
+
 
     sub.add_parser("render-bible", help="render bible/character-bible.md from the JSON").set_defaults(fn=cmd_render_bible)
     sub.add_parser("controls", help="show publishing controls").set_defaults(fn=cmd_controls)

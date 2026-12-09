@@ -29,6 +29,7 @@ coverage/
 *.m4a
 *.webm
 renders/
+media/
 generated/
 tmp/
 temp/
