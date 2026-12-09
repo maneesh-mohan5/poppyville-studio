@@ -1,0 +1,124 @@
+"""Validation and normalization for Poppyville's reusable 2D/2.5D animation instructions.
+
+This module deliberately does not render media. It converts a creative shot brief into a
+strict, renderer-friendly contract and fails closed on unknown actions or unsafe timings.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, asdict
+from typing import Any, Iterable
+import json
+from pathlib import Path
+
+CATALOG_PATH = Path(__file__).with_name("catalog.json")
+
+
+@dataclass(frozen=True)
+class AnimationIssue:
+    path: str
+    message: str
+    severity: str = "error"
+
+
+def load_catalog(path: Path | None = None) -> dict[str, Any]:
+    source = path or CATALOG_PATH
+    return json.loads(source.read_text(encoding="utf-8"))
+
+
+def _ids(items: Iterable[Any]) -> set[str]:
+    return {str(x) for x in items if isinstance(x, (str, int))}
+
+
+def validate_animation_spec(episode: dict[str, Any], catalog: dict[str, Any] | None = None) -> list[AnimationIssue]:
+    """Validate optional shot.animation blocks; legacy scripts remain valid with no blocks."""
+    catalog = catalog or load_catalog()
+    actions = set(catalog.get("actions", {}))
+    expressions = set(catalog.get("expressions", {}))
+    camera_moves = set(catalog.get("camera_moves", {}))
+    props = set(catalog.get("props", []))
+    characters = _ids(episode.get("characters", []))
+    issues: list[AnimationIssue] = []
+    shots = episode.get("shots", [])
+
+    if not isinstance(shots, list):
+        return [AnimationIssue("shots", "must be an array")]
+
+    for si, shot in enumerate(shots):
+        base = f"shots[{si}]"
+        if not isinstance(shot, dict):
+            issues.append(AnimationIssue(base, "must be an object"))
+            continue
+        spec = shot.get("animation", {})
+        if spec is None:
+            continue
+        if not isinstance(spec, dict):
+            issues.append(AnimationIssue(base + ".animation", "must be an object"))
+            continue
+
+        cast = _ids(shot.get("characters", [])) or characters
+        for field in ("actions", "beats"):
+            entries = spec.get(field, [])
+            if not isinstance(entries, list):
+                issues.append(AnimationIssue(f"{base}.animation.{field}", "must be an array"))
+                continue
+            for ai, entry in enumerate(entries):
+                p = f"{base}.animation.{field}[{ai}]"
+                if not isinstance(entry, dict):
+                    issues.append(AnimationIssue(p, "must be an object"))
+                    continue
+                actor = entry.get("character")
+                if actor and actor not in cast:
+                    issues.append(AnimationIssue(p + ".character", f"{actor!r} is not in this shot's cast"))
+                action = entry.get("action")
+                if action and action not in actions:
+                    issues.append(AnimationIssue(p + ".action", f"unknown action {action!r}"))
+                expression = entry.get("expression")
+                if expression and expression not in expressions:
+                    issues.append(AnimationIssue(p + ".expression", f"unknown expression {expression!r}"))
+                prop = entry.get("prop")
+                if prop and prop not in props:
+                    issues.append(AnimationIssue(p + ".prop", f"unknown prop {prop!r}"))
+                start, end = entry.get("start"), entry.get("end")
+                if start is not None and (not isinstance(start, (int, float)) or start < 0):
+                    issues.append(AnimationIssue(p + ".start", "must be a non-negative number"))
+                if end is not None and (not isinstance(end, (int, float)) or end <= 0):
+                    issues.append(AnimationIssue(p + ".end", "must be a positive number"))
+                if start is not None and end is not None and end <= start:
+                    issues.append(AnimationIssue(p, "end must be greater than start"))
+                duration = shot.get("duration_seconds")
+                if duration is not None and end is not None and end > duration + 0.001:
+                    issues.append(AnimationIssue(p + ".end", "animation event extends beyond shot duration"))
+
+        camera = spec.get("camera", {})
+        if camera:
+            if not isinstance(camera, dict):
+                issues.append(AnimationIssue(base + ".animation.camera", "must be an object"))
+            else:
+                move = camera.get("move")
+                if move and move not in camera_moves:
+                    issues.append(AnimationIssue(base + ".animation.camera.move", f"unknown camera move {move!r}"))
+
+        for key in ("mood", "transition"):
+            if key in spec and not isinstance(spec[key], str):
+                issues.append(AnimationIssue(base + ".animation." + key, "must be a string"))
+
+    return issues
+
+
+def normalize_animation_spec(episode: dict[str, Any], catalog: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Return a copy with predictable animation defaults for downstream renderers."""
+    catalog = catalog or load_catalog()
+    issues = validate_animation_spec(episode, catalog)
+    errors = [asdict(i) for i in issues if i.severity == "error"]
+    if errors:
+        raise ValueError("Invalid animation specification: " + json.dumps(errors, ensure_ascii=False))
+
+    result = json.loads(json.dumps(episode))
+    for shot in result.get("shots", []):
+        animation = shot.setdefault("animation", {})
+        animation.setdefault("actions", [])
+        animation.setdefault("beats", [])
+        animation.setdefault("camera", {"move": "static"})
+        animation.setdefault("mood", "warm_playful")
+        animation.setdefault("transition", "cut")
+    return result
