@@ -715,33 +715,45 @@ def animate(rig, cam):
     key(cam, "location", 0, (0.3, -2.15, 0.95))
     key(cam, "location", end, (0.12, -1.75, 0.92))
 
-    for i in range(9):
-        t = i * 0.5
-        pose(ao, "pelvis", t, (Y, 0.02 if i % 4 < 2 else -0.02))
-        pose(ao, "chest", t, (X, -0.025 if i % 2 else 0.0))
-    for s in ("L", "R"):
-        pose(ao, f"upperarm.{s}", 0, (Y, 0.0))
-    for t, a in ((0, 0.0), (0.5, 0.07), (0.95, -2.45), (1.1, -2.28), (2.6, -2.34), (3.3, -0.06), (3.55, 0.02), (end, 0.0)):
-        pose(ao, "upperarm.R", t, (Y, a), (X, 0.25 if 0.9 < t < 3.0 else 0.0))
-    pose(ao, "forearm.R", 0, (Y, 0.0))
-    pose(ao, "forearm.R", 0.95, (Y, 0.35))
-    t, sign = 1.1, 1
-    while t < 2.6:
-        pose(ao, "forearm.R", t, (Y, 0.48 * sign))
-        t += 0.22
-        sign = -sign
-    pose(ao, "forearm.R", 3.05, (Y, -0.22))
-    pose(ao, "forearm.R", 3.6, (Y, 0.0))
-    for t, a in ((0, 0.0), (1.0, 0.12), (2.6, 0.22), (3.2, -0.18), (end, 0.0)):
-        pose(ao, "hand.R", t, (Y, a))
-    for t, a, b in ((0, 0.0, 0.0), (1.0, 0.1, 0.2), (3.0, 0.06, 0.12), (end, 0.0, 0.0)):
-        pose(ao, "upperarm.L", t, (Y, a), (X, b))
-    pose(ao, "forearm.L", 0, (X, 0.0))
-    pose(ao, "forearm.L", 1.0, (X, 0.4))
-    pose(ao, "forearm.L", end, (X, 0.0))
+    # body: breathing plus a small lean into the wave and a hip shift the other way
+    for t, lean, breathe, hip in ((0, 0, 0, 0), (0.5, -0.01, -0.02, 0.01), (0.9, 0.045, 0, -0.025), (1.5, 0.05, -0.02, -0.03),
+                                  (2.1, 0.045, 0, -0.025), (2.7, 0.05, -0.02, -0.03), (3.3, 0.01, 0, -0.01), (end, 0, -0.015, 0)):
+        pose(ao, "chest", t, (Y, lean), (X, breathe))
+        pose(ao, "pelvis", t, (Y, hip))
 
-    for t, rx, ry, rz in ((0, 0, 0, 0), (0.6, 0.05, 0, 0.05), (1.2, 0, -0.12, 0.04), (1.9, 0.07, -0.09, 0),
-                          (2.4, 0, -0.1, 0), (3.1, 0.05, 0.05, -0.04), (end, 0, 0.03, 0)):
+    # right arm wave: anticipation dip -> elbow up to shoulder height with the forearm upright (overshoot, settle)
+    # -> hand swings side to side from the elbow, wrist trailing -> arm lowers and settles
+    UP, FWD = -1.72, -0.32                                   # upper arm raised out to the side, a little forward
+    BENT = -1.3                                              # forearm bent up from the elbow
+    for t, ua, fw in ((0, 0, 0), (0.35, 0.08, 0), (0.75, UP - 0.12, FWD), (0.95, UP, FWD), (2.85, UP, FWD),
+                      (3.3, -0.35, -0.1), (3.6, 0.05, 0), (end, 0, 0)):
+        pose(ao, "upperarm.R", t, (Y, ua), (Z, fw))
+    for t, fa in ((0, 0), (0.35, -0.15), (0.75, BENT - 0.25), (0.95, BENT)):
+        pose(ao, "forearm.R", t, (Y, fa))
+    t, sign, k = 1.08, 1, 0
+    while t < 2.75:
+        amp = 0.36 if 0 < k < 8 else 0.24                    # ease in and out of the waving
+        pose(ao, "forearm.R", t, (Y, BENT + amp * sign))
+        pose(ao, "hand.R", t + 0.06, (Y, -0.28 * sign))      # wrist lags behind the forearm (follow-through)
+        t += 0.18
+        sign, k = -sign, k + 1
+    pose(ao, "forearm.R", 2.95, (Y, BENT))
+    pose(ao, "forearm.R", 3.3, (Y, -0.45))
+    pose(ao, "forearm.R", 3.65, (Y, 0.05))
+    pose(ao, "forearm.R", end, (Y, 0))
+    pose(ao, "hand.R", 0, (Y, 0))
+    pose(ao, "hand.R", 0.95, (Y, 0.15))
+    pose(ao, "hand.R", 3.0, (Y, 0.1))
+    pose(ao, "hand.R", 3.45, (Y, -0.2))
+    pose(ao, "hand.R", end, (Y, 0))
+    # left arm stays relaxed, slight bend, small counter-swing
+    for t, a, bend in ((0, 0.0, 0.0), (0.9, 0.12, 0.25), (2.0, 0.1, 0.3), (3.3, 0.05, 0.15), (end, 0.0, 0.05)):
+        pose(ao, "upperarm.L", t, (Y, a), (X, -0.08 * bend))
+        pose(ao, "forearm.L", t, (X, -bend))
+
+    # head: tilts toward the waving hand, small happy bobs in time with the wave
+    for t, rx, ry, rz in ((0, 0, 0, 0), (0.45, 0.03, 0.0, 0.0), (0.95, -0.03, 0.11, 0.06), (1.44, 0.02, 0.13, 0.05),
+                          (1.98, -0.03, 0.1, 0.07), (2.52, 0.02, 0.13, 0.05), (3.1, 0.0, 0.04, 0.02), (end, 0, 0, 0)):
         pose(ao, "head", t, (X, rx), (Y, ry), (Z, rz))
 
     for t0 in (0.35, 2.75):
