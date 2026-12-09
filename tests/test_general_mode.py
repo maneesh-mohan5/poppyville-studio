@@ -219,3 +219,15 @@ def test_validate_explainer_command(tmp_repo, capsys):
     (d / "script.json").write_text(json.dumps(bad))
     assert main(["validate-explainer", str(d / "script.json")]) == 1
     assert "E_AUDIENCE" in capsys.readouterr().out
+
+
+def test_accented_names_count_as_one_word():
+    from poppyville.general.explainer import _words
+    assert _words("Patented by László Bíró in 1938, it's tiny.") == 8
+
+
+def test_the_ballpoint_pen_prototype_script_passes():
+    d = ROOT / "explainers/GX-0001-ballpoint-pen"
+    rep = validate_script(json.loads((d / "script.json").read_text(encoding="utf-8")), ROOT,
+                          json.loads((d / "research.json").read_text(encoding="utf-8")))
+    assert rep.ok, rep.format()

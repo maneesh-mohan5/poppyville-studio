@@ -21,7 +21,7 @@ from typing import Any
 from ..quality_control import Report
 from .research import claim_ids, validate_research
 
-WORD = re.compile(r"[A-Za-z0-9']+")
+WORD = re.compile(r"[^\W_]+(?:'[^\W_]+)*")   # counts accented names like "Bíró" as one word
 
 
 def _words(text: str) -> int:
