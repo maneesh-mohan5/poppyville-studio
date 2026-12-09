@@ -38,13 +38,21 @@ def validate_animation_spec(episode: dict[str, Any], catalog: dict[str, Any] | N
     props = set(catalog.get("props", []))
     characters = _ids(episode.get("characters", []))
     issues: list[AnimationIssue] = []
-    shots = episode.get("shots", [])
+    # Canonical scripts store shots under scenes; a flat shots array is also supported for unit tests/tools.
+    shot_records: list[tuple[str, dict[str, Any]]] = []
+    if isinstance(episode.get("shots"), list):
+        shot_records.extend((f"shots[{i}]", sh) for i, sh in enumerate(episode["shots"]))
+    elif isinstance(episode.get("scenes"), list):
+        for scene_index, scene in enumerate(episode["scenes"]):
+            if not isinstance(scene, dict) or not isinstance(scene.get("shots", []), list):
+                issues.append(AnimationIssue(f"scenes[{scene_index}].shots", "must be an array"))
+                continue
+            shot_records.extend((f"scenes[{scene_index}].shots[{i}]", sh)
+                                for i, sh in enumerate(scene.get("shots", [])))
+    else:
+        return [AnimationIssue("scenes", "must be an array")]
 
-    if not isinstance(shots, list):
-        return [AnimationIssue("shots", "must be an array")]
-
-    for si, shot in enumerate(shots):
-        base = f"shots[{si}]"
+    for base, shot in shot_records:
         if not isinstance(shot, dict):
             issues.append(AnimationIssue(base, "must be an object"))
             continue
@@ -86,6 +94,8 @@ def validate_animation_spec(episode: dict[str, Any], catalog: dict[str, Any] | N
                 if start is not None and end is not None and end <= start:
                     issues.append(AnimationIssue(p, "end must be greater than start"))
                 duration = shot.get("duration_seconds")
+                if duration is None and shot.get("start") is not None and shot.get("end") is not None:
+                    duration = float(shot["end"]) - float(shot["start"])
                 if duration is not None and end is not None and end > duration + 0.001:
                     issues.append(AnimationIssue(p + ".end", "animation event extends beyond shot duration"))
 
