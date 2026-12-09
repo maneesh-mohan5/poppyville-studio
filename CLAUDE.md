@@ -134,6 +134,7 @@ The three pilot scripts (PV-001 to PV-003) are drafts, not selected for producti
 ### Commands (from repo root; install once with `python -m pip install -e ".[test]"`)
 ```
 python -m poppyville validate --all [--novelty]
+python -m poppyville validate-explainer [files]     # general-audience mode: explainers/*/script.json + research sources
 python -m poppyville render-script <script.json> --srt
 python -m poppyville storyboard <script.json> --max-clip 8
 python -m poppyville animatic <script.json>       # free timing-preview video, never the episode

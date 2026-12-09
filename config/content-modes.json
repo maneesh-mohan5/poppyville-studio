@@ -1,0 +1,36 @@
+{
+  "description": "Content modes. Each video belongs to exactly one mode. The kids_family mode is the original Poppyville show and is unchanged; general_explainer is the additive general-audience mode (docs/general-audience-mode-spec.md). Modes are never mixed in one publishing batch.",
+  "default_mode": "kids_family",
+  "modes": {
+    "kids_family": {
+      "label": "Poppyville children's family sitcom",
+      "audience": "kids",
+      "script_folder": "episodes",
+      "validator": "story_validator"
+    },
+    "general_explainer": {
+      "label": "General-audience animated explainers, true stories and quizzes",
+      "audience": "general",
+      "made_for_kids_review": "required",
+      "script_folder": "explainers",
+      "validator": "explainer_validator",
+      "uses_kids_cast": false,
+      "network_providers_enabled": false,
+      "formats": {
+        "how_it_works": {"label": "How it works", "required_roles": ["hook", "object", "mechanism", "proof", "takeaway"]},
+        "true_story": {"label": "True story", "required_roles": ["hook", "context", "turning_point", "consequence", "close"]},
+        "science_fact": {"label": "Science or surprising fact", "required_roles": ["hook", "context", "explanation", "evidence", "payoff"]},
+        "quiz": {"label": "Quiz, puzzle or riddle", "required_roles": ["question", "countdown", "answer", "explanation"]},
+        "practical": {"label": "Everyday explainer (money, psychology, technology)", "required_roles": ["hook", "problem", "explanation", "example", "takeaway"]}
+      },
+      "optional_roles": ["rules", "extra", "transition", "recap", "call_to_think"],
+      "video_specs": {
+        "short": {"aspect": "9:16", "resolution": [1080, 1920], "fps": 30, "min_seconds": 25, "max_seconds": 60},
+        "long": {"aspect": "16:9", "resolution": [1920, 1080], "fps": 30, "min_seconds": 300, "max_seconds": 600}
+      },
+      "narration": {"max_words_per_second": 3.3, "comfortable_words_per_second": 2.9},
+      "on_screen_text_max_words": 8,
+      "quiz_min_thinking_seconds": 3
+    }
+  }
+}
