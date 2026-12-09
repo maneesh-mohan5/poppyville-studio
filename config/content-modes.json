@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "default_mode": "kids_family",
+  "modes": {
+    "kids_family": {
+      "enabled": true,
+      "audience": "children",
+      "made_for_kids_review": "required",
+      "description": "Existing Poppyville family content. Existing canon, validators and publishing controls remain authoritative."
+    },
+    "general_explainer": {
+      "enabled": true,
+      "audience": "general",
+      "made_for_kids_review": "required",
+      "default_language": "en",
+      "formats": [
+        "true_story",
+        "history",
+        "how_it_works",
+        "science_fact",
+        "quiz",
+        "practical_explainer"
+      ],
+      "shorts": {
+        "aspect_ratio": "9:16",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "target_duration_seconds": 30,
+        "min_duration_seconds": 25,
+        "max_duration_seconds": 60
+      },
+      "editorial_requirements": {
+        "factual_claims_require_sources": true,
+        "source_manifest_required": true,
+        "human_fact_check_required": true,
+        "human_final_review_required": true,
+        "original_characters_and_assets_only": true,
+        "reuse_kids_family_characters_by_default": false
+      },
+      "providers": {
+        "remote_image_generation": false,
+        "remote_video_generation": false,
+        "paid_voice": false,
+        "cloud_rendering": false
+      },
+      "publishing": {
+        "automatic_upload": false,
+        "automatic_scheduling": false,
+        "owner_approval_required": true
+      }
+    }
+  }
+}
