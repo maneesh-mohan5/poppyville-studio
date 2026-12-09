@@ -58,11 +58,11 @@ def mat(name, colour, rough=0.5, sss=0.0, coat=0.0, emit=0.0, sheen=0.0, bump=0.
 
 def face_mat(name):
     """Skin with fine texture, soft cheek blush and pinker lips (masks in the head's own unit coordinates)."""
-    m = mat(name, "#E7B994", rough=0.45, sss=0.32, bump=0.025, bump_scale=900)
+    m = mat(name, "#EBC1A0", rough=0.42, sss=0.35, bump=0.006, bump_scale=900)
     nt = m.node_tree
     b = nt.nodes.get("Principled BSDF")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    colour = lin("#E7B994")
+    colour = lin("#EBC1A0")
 
     def spot(centre, radius, squash=(1, 1, 1)):
         mp = nt.nodes.new("ShaderNodeVectorMath")
@@ -141,30 +141,9 @@ def iris_mat(name):
     return m
 
 
-def strand_mat(name):
-    """Material for strand hair: darker roots, slightly lighter warm tips, per-strand variation."""
-    m = bpy.data.materials.new(name)
-    nt = m.node_tree
-    b = nt.nodes.get("Principled BSDF")
-    _bsdf_inputs(b, {"Roughness": 0.36, "Coat Weight": 0.15, "Sheen Weight": 0.2})
-    info = nt.nodes.new("ShaderNodeHairInfo")
-    add = nt.nodes.new("ShaderNodeMath")
-    add.operation = "MULTIPLY_ADD"
-    add.inputs[1].default_value = 0.25
-    nt.links.new(info.outputs["Random"], add.inputs[0])
-    nt.links.new(info.outputs["Intercept"], add.inputs[2])
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    els = ramp.color_ramp.elements
-    els[0].color = lin("#1B110C")
-    els[1].position, els[1].color = 1.1, lin("#5A3826")
-    nt.links.new(add.outputs[0], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
-    return m
-
-
 def hair_mat(name, colour):
     """Hair: glossy with fine strand grooves (wave bands used as a bump) and subtle lighter streaks."""
-    m = mat(name, colour, rough=0.38, coat=0.25, sheen=0.3)
+    m = mat(name, colour, rough=0.32, coat=0.45, sheen=0.25)
     nt = m.node_tree
     b = nt.nodes.get("Principled BSDF")
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -175,13 +154,13 @@ def hair_mat(name, colour):
     w.inputs["Distortion"].default_value = 2
     w.inputs["Detail"].default_value = 3
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.12
+    bp.inputs["Strength"].default_value = 0.05
     nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
     nt.links.new(w.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].color = lin(colour)
-    ramp.color_ramp.elements[1].color = lin("#5E3D2A")
+    ramp.color_ramp.elements[1].color = lin("#6A4530")
     nt.links.new(w.outputs["Fac"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
     return m
@@ -350,15 +329,15 @@ def attach(obj, ao, bone):
 # ----------------------------------------------------------------------------- body skeleton
 # A 6-year-old about 1.16 m tall, ~3.5 heads: stylised but natural proportions.
 JOINTS = {
-    "pelvis": ((0, 0, 0.47), (0.124, 0.096)), "spine": ((0, 0, 0.6), (0.11, 0.086)),
-    "chest": ((0, 0, 0.72), (0.118, 0.09)), "neck": ((0, 0, 0.82), (0.036, 0.036)),
+    "pelvis": ((0, 0, 0.47), (0.132, 0.1)), "spine": ((0, 0, 0.6), (0.118, 0.092)),
+    "chest": ((0, 0, 0.72), (0.124, 0.094)), "neck": ((0, 0, 0.82), (0.036, 0.036)),
 }
 for _sx, _s in ((-1, "L"), (1, "R")):
     JOINTS.update({
-        f"sh{_s}": ((_sx * 0.13, 0, 0.75), (0.049, 0.049)), f"el{_s}": ((_sx * 0.172, 0, 0.6), (0.037, 0.037)),
-        f"wr{_s}": ((_sx * 0.184, 0, 0.47), (0.031, 0.028)), f"ha{_s}": ((_sx * 0.188, -0.004, 0.415), (0.04, 0.028)),
-        f"hp{_s}": ((_sx * 0.064, 0, 0.44), (0.064, 0.064)), f"kn{_s}": ((_sx * 0.068, 0, 0.25), (0.046, 0.046)),
-        f"an{_s}": ((_sx * 0.07, 0, 0.075), (0.037, 0.037)),
+        f"sh{_s}": ((_sx * 0.13, 0, 0.75), (0.054, 0.054)), f"el{_s}": ((_sx * 0.172, 0, 0.6), (0.041, 0.041)),
+        f"wr{_s}": ((_sx * 0.184, 0, 0.47), (0.034, 0.031)), f"ha{_s}": ((_sx * 0.188, -0.004, 0.415), (0.04, 0.028)),
+        f"hp{_s}": ((_sx * 0.064, 0, 0.44), (0.072, 0.072)), f"kn{_s}": ((_sx * 0.068, 0, 0.25), (0.053, 0.053)),
+        f"an{_s}": ((_sx * 0.07, 0, 0.075), (0.042, 0.042)),
     })
 EDGES = [("pelvis", "spine"), ("spine", "chest"), ("chest", "neck")]
 for _s in ("L", "R"):
@@ -487,22 +466,19 @@ def build_armature():
 
 
 # ----------------------------------------------------------------------------- head
+# Animated-feature child proportions: a big, round head with full cheeks, a small chin and large clear eyes.
 H = Vector((0, 0, 0.975))
-RX, RY, RZ = 0.148, 0.145, 0.165
+RX, RY, RZ = 0.16, 0.152, 0.158
+LID_OPEN = -0.3            # upper-lid rotation when the eye is open (1.3 = closed)
+MOUTH_REST = 0.45          # mouth opening at rest: a small happy smile showing the top teeth
 
 
-# Face sculpt in unit-sphere coordinates (x right, z up, front = -y): (x, z, width, height, amount)
+# Gentle face sculpt in unit-sphere coordinates (x right, z up, front = -y): (x, z, width, height, amount)
 FACE = [
-    (0.0, -0.2, 0.09, 0.12, 0.17),       # nose tip
-    (0.0, 0.0, 0.06, 0.2, 0.045),       # nose bridge
-    (-0.1, -0.25, 0.055, 0.05, 0.025), (0.1, -0.25, 0.055, 0.05, 0.025),     # nostril wings
-    (-0.37, 0.04, 0.17, 0.13, -0.05), (0.37, 0.04, 0.17, 0.13, -0.05),       # eye sockets
-    (-0.36, 0.33, 0.2, 0.07, 0.02), (0.36, 0.33, 0.2, 0.07, 0.02),           # brow ridge
-    (-0.48, -0.3, 0.18, 0.18, 0.045), (0.48, -0.3, 0.18, 0.18, 0.045),       # round cheeks
-    (0.0, -0.41, 0.15, 0.05, 0.024),    # upper lip
-    (0.0, -0.56, 0.12, 0.05, 0.03),     # lower lip
-    (-0.2, -0.48, 0.05, 0.05, -0.014), (0.2, -0.48, 0.05, 0.05, -0.014),     # mouth corners
-    (0.0, -0.8, 0.18, 0.12, 0.035),     # chin
+    (0.0, -0.17, 0.11, 0.1, 0.13),       # small rounded button nose
+    (0.0, 0.0, 0.07, 0.18, 0.012),       # soft bridge
+    (-0.5, -0.3, 0.24, 0.22, 0.05), (0.5, -0.3, 0.24, 0.22, 0.05),         # full round cheeks
+    (0.0, -0.78, 0.2, 0.12, 0.02),       # small soft chin
 ]
 
 
@@ -513,20 +489,20 @@ def face_disp(x, y, z):
 
 
 def jaw(co):
-    """Unit-sphere deform: softer narrower chin, then the sculpted features."""
+    """Unit-sphere deform: a slightly narrower, short rounded chin, then the soft features."""
     x, y, z = co
     d = 1 + face_disp(x, y, z)
     if z < 0:
-        x *= 1 - 0.24 * (-z) ** 1.5
-        y *= 1 - 0.06 * (-z) ** 2
+        x *= 1 - 0.13 * (-z) ** 2
+        y *= 1 - 0.05 * (-z) ** 2
     return Vector((x * d, y * d, z * d))
 
 
 def surf(x, z, off=0.0):
     """Front surface y of the (sculpted) head at world (x, z), pushed out by off."""
     uz = (z - H.z) / RZ
-    f = 1 - 0.24 * (-uz) ** 1.5 if uz < 0 else 1.0
-    g = 1 - 0.06 * uz ** 2 if uz < 0 else 1.0
+    f = 1 - 0.13 * uz ** 2 if uz < 0 else 1.0
+    g = 1 - 0.05 * uz ** 2 if uz < 0 else 1.0
     ux = x / (RX * f)
     r = max(0.0, 1 - ux * ux - uz * uz)
     uy = -math.sqrt(r)
@@ -538,44 +514,44 @@ def build_head(parent_name, P):
     rig = {"head": head}
     sphere("headm", tuple(H), (RX, RY, RZ), P["face"], head, seg=192, deform=jaw)
     for sx in (-1, 1):
-        sphere(f"ear{sx}", (sx * (RX - 0.004), 0.01, H.z - 0.01), (0.018, 0.026, 0.034), P["skin"], head)
-    # eyes with real upper lids that blink
+        sphere(f"ear{sx}", (sx * (RX - 0.006), 0.012, H.z - 0.012), (0.017, 0.024, 0.032), P["skin"], head)
+    # big clear eyes with skin-coloured upper lids that blink
     for sx in (-1, 1):
-        ex, ez = sx * 0.055, H.z + 0.004
-        ey = surf(ex, ez) + 0.025
+        ex, ez = sx * 0.064, H.z - 0.004
+        ey = surf(ex, ez) + 0.033
+        r = 0.042
         eye = empty(f"eye{sx}", (ex, ey, ez), head)
         rig[f"eye{sx}"] = eye
-        sphere(f"ball{sx}", (ex, ey, ez), (0.038, 0.038, 0.038), P["white"], eye, seg=48)
-        sphere(f"iris{sx}", (ex, ey - 0.035, ez - 0.002), (0.025, 0.0075, 0.026), P["iris"], eye)
-        sphere(f"pupil{sx}", (ex, ey - 0.0405, ez - 0.002), (0.0125, 0.0045, 0.013), P["pupil"], eye)
-        sphere(f"spark{sx}", (ex + 0.008, ey - 0.0435, ez + 0.01), (0.0055, 0.002, 0.0055), P["spark"], eye, seg=16)
-        sphere(f"spark2{sx}", (ex - 0.009, ey - 0.0425, ez - 0.011), (0.0025, 0.0015, 0.0025), P["spark"], eye, seg=12)
-        lid = sphere(f"lid{sx}", (ex, ey, ez), (0.0402, 0.0402, 0.0402), P["lid"], eye, seg=48,
+        sphere(f"ball{sx}", (ex, ey, ez), (r, r, r), P["white"], eye, seg=64)
+        sphere(f"iris{sx}", (ex, ey - r * 0.9, ez - 0.002), (0.03, 0.009, 0.031), P["iris"], eye, seg=64)
+        sphere(f"pupil{sx}", (ex, ey - r * 0.9 - 0.0062, ez - 0.002), (0.0135, 0.004, 0.014), P["pupil"], eye)
+        sphere(f"spark{sx}", (ex + 0.011, ey - r - 0.006, ez + 0.012), (0.0075, 0.002, 0.0075), P["spark"], eye, seg=24)
+        sphere(f"spark2{sx}", (ex - 0.011, ey - r - 0.005, ez - 0.012), (0.0032, 0.0015, 0.0032), P["spark"], eye, seg=16)
+        lid = sphere(f"lid{sx}", (ex, ey, ez), (r + 0.0015, r + 0.0015, r + 0.0015), P["skin"], eye, seg=64,
                      keep=lambda c: c.z > 0.3, thick=0.0015)
-        lid.rotation_euler.x = -0.15
+        lid.rotation_euler.x = LID_OPEN
         rig[f"lid{sx}"] = lid
-        # lash line along the lid edge (lid local frame, unit radius, so it rotates with the lid)
-        lash_pts = [(math.sin(a) * 0.96, -math.cos(a) * 0.96 * 0.954, 0.3 + 0.02) for a in (-1.1, -0.5, 0.0, 0.5, 1.15)]
-        lash = tube(f"lash{sx}", [(p[0] * sx, p[1], p[2]) for p in lash_pts], 0.06, P["lash"],
-                    radii=[0.4, 0.9, 1.0, 1.1, 1.3])
+        # lashes along the lid edge with a little flick at the outer corner (lid local frame, so they blink with it)
+        lash_pts = [(math.sin(a) * 0.97, -math.cos(a) * 0.97 * 0.954, 0.31) for a in (-1.1, -0.5, 0.0, 0.55, 1.1)]
+        lash_pts.append((1.12, -0.3, 0.5))
+        lash = tube(f"lash{sx}", [(p[0] * sx, p[1], p[2]) for p in lash_pts], 0.07, P["lash"],
+                    radii=[0.35, 0.8, 1.0, 1.1, 1.2, 0.5])
         lash.parent = lid
         brow_pts = []
-        for k, dz in ((0.022, 0.054), (0.05, 0.064), (0.078, 0.056)):
+        for k, dz in ((0.028, 0.068), (0.06, 0.08), (0.092, 0.07)):
             x, z = sx * k, H.z + dz
-            brow_pts.append((x, surf(x, z) - 0.002, z))
-        rig[f"brow{sx}"] = tube(f"brow{sx}", brow_pts, 0.0034, P["brow"], radii=[0.7, 1.0, 0.6], parent=head)
-    # mouth: soft smile line and an inner mouth that opens for speech
-    lip = []
-    for x, dz in ((-0.032, -0.07), (-0.016, -0.079), (0.0, -0.082), (0.016, -0.079), (0.032, -0.07)):
-        z = H.z + dz
-        lip.append((x, surf(x, z) - 0.001, z))
-    rig["smile"] = tube("smile", lip, 0.0032, P["lip"], radii=[0.5, 1.0, 1.0, 1.0, 0.5], parent=head)
-    mz = H.z - 0.088
-    mouth = empty("mouth", (0, surf(0, mz) + 0.004, mz), head)
+            brow_pts.append((x, surf(x, z) - 0.001, z))
+        rig[f"brow{sx}"] = tube(f"brow{sx}", brow_pts, 0.0045, P["brow"], radii=[0.8, 1.0, 0.55], parent=head)
+    # mouth: a happy D-shaped smile (dark interior, tongue, top teeth) that opens and closes for speech
+    mz = H.z - 0.068
+    my = surf(0, mz)
+    mouth = empty("mouth", (0, my, mz), head)
     rig["mouth"] = mouth
-    sphere("mouthm", (0, surf(0, mz) + 0.004, mz), (0.022, 0.006, 0.004), P["mouth"], mouth)
-    sphere("teeth", (0, surf(0, mz) + 0.002, mz + 0.002), (0.014, 0.004, 0.0018), P["white"], mouth)
-    mouth.scale = (1, 1, 0.001)   # closed at rest; set after the children are parented
+    sphere("mouthm", (0, my + 0.003, mz), (0.03, 0.008, 0.024), P["mouth"], mouth, seg=64,
+           keep=lambda c: c.z < 0.05)
+    sphere("tongue", (0, my - 0.001, mz - 0.017), (0.017, 0.006, 0.007), P["tongue"], mouth)
+    sphere("teeth", (0, my - 0.0035, mz - 0.003), (0.021, 0.004, 0.0045), P["white"], mouth)
+    mouth.scale = (1, 1, MOUTH_REST)
     build_hair(head, P)
     return rig
 
@@ -586,91 +562,95 @@ def _push_out(p, c, rad):
     return c + q / e if e < 1 else p
 
 
-def _collide(p):
-    p = _push_out(p, H, (RX + 0.007, RY + 0.007, RZ + 0.007))
-    p = _push_out(p, Vector((0, 0, 0.73)), (0.205, 0.125, 0.065))      # shoulders
-    p = _push_out(p, Vector((0, 0.0, 0.63)), (0.14, 0.11, 0.2))         # upper back / chest
+def _collide(p, pad=0.0):
+    p = _push_out(p, H, (RX + 0.02 + pad, RY + 0.02 + pad, RZ + 0.02 + pad))
+    p = _push_out(p, Vector((0, 0, 0.73)), (0.2 + pad, 0.12 + pad, 0.06 + pad))      # shoulders
+    p = _push_out(p, Vector((0, 0.0, 0.63)), (0.135 + pad, 0.1 + pad, 0.2 + pad))     # upper back / chest
     return p
 
 
-def strand_hair(head, material, guides=260, children=24, n=16):
-    """~6000 hair strands: guide strands flow away from a middle part over the head, collide with head and shoulders,
-    then fall in soft waves; child strands clump around each guide and taper together at the tips."""
-    rng = random.Random(11)
-    to_cap = Quaternion((1, 0, 0), 0.72)
+def _hair_path(root, outward, length, pad, n, phase=0.0, wave=0.0, curl=0.0):
+    """A path that leaves the scalp, drapes over the head and shoulders and falls, optionally waving and curling."""
+    seg = length / (n - 1)
+    side = Vector((-outward.y, outward.x, 0)).normalized()
+    p, pts = root.copy(), [root.copy()]
+    for k in range(1, n):
+        t = k / (n - 1)
+        d = Vector((0, 0, -1)) + outward * (0.3 * (1 - t) ** 2)
+        p = p + d.normalized() * seg
+        p += side * wave * (math.sin(phase + k * 0.7) - math.sin(phase + (k - 1) * 0.7))
+        if curl and t > 0.7:                               # rounded curl at the tip
+            a = (t - 0.7) / 0.3 * 4.0
+            p += (outward * math.sin(a) - Vector((0, 0, 1)) * (1 - math.cos(a)) * 0.4) * curl * 0.35
+        p = _collide(p, pad)
+        pts.append(p.copy())
+    return pts
 
-    def scalp_dir():
-        while True:
-            u = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
-            if (to_cap @ u).z > 0.03:
-                return u
 
-    def on_head(u, off=0.004):
-        return H + Vector((u.x * (RX + off), u.y * (RY + off), u.z * (RZ + off)))
-
-    def grow(root, sx, length, phase, amp):
-        seg = length / (n - 1)
-        p, pts = root.copy(), [root.copy()]
-        for k in range(1, n):
-            top = max(0.0, (p.z - (H.z + 0.02)) / RZ)
-            if p.y < -0.03:                                   # in front: sweep sideways and back, off the face
-                d = Vector((sx * 1.2, 0.55, -0.6))
-            else:
-                d = Vector((sx * (0.9 * top + 0.12), 0.12, -1.0))
-            p = p + d.normalized() * seg
-            if p.z < H.z - 0.02:                              # soft waves below the crown
-                w = amp * (math.sin(phase + k * 0.95) - math.sin(phase + (k - 1) * 0.95))
-                p += Vector((w * 0.7 * sx, w * 0.5, 0))
-            p = _collide(p)
-            pts.append(p.copy())
-        return pts
-
-    curves = []
-    for _ in range(guides):
-        u = scalp_dir()
-        sx = 1 if u.x >= 0 else -1
-        back = max(0.0, u.y)
-        length = 0.34 + 0.12 * back + rng.uniform(0, 0.05)
-        g = grow(on_head(u), sx, length, rng.uniform(0, 6.3), rng.uniform(0.008, 0.016))
-        curves.append(g)
-        for _c in range(children):
-            v = (u + Vector((rng.gauss(0, 0.05), rng.gauss(0, 0.05), rng.gauss(0, 0.05)))).normalized()
-            if (to_cap @ v).z < 0.0 or (1 if v.x >= 0 else -1) != sx:
-                continue
-            off = on_head(v) - g[0]
-            jit = Vector((rng.gauss(0, 0.002), rng.gauss(0, 0.002), rng.gauss(0, 0.002)))
-            keep = n - rng.choice((0, 0, 0, 1, 2, 3))
-            curves.append([_collide(g[k] + off * (1 - 0.7 * k / (n - 1)) + jit * (k / (n - 1)))
-                           for k in range(keep)])
-    hc = bpy.data.hair_curves.new("hair")
-    hc.add_curves([len(c) for c in curves])
-    flat, radius = [], []
-    for c in curves:
-        for k, p in enumerate(c):
-            flat.extend(p)
-            radius.append(0.00075 * (1 - 0.65 * k / (len(c) - 1)))
-    hc.attributes["position"].data.foreach_set("vector", flat)
-    if "radius" not in hc.attributes:
-        hc.attributes.new("radius", "FLOAT", "POINT")
-    hc.attributes["radius"].data.foreach_set("value", radius)
-    o = bpy.data.objects.new("hair", hc)
+def hair_shell(head, material, cols=72, n=22, span=1.95):
+    """The solid body of the long hair: one smooth sheet that falls from under the hair cap around the sides and
+    back to below the shoulders, with a softly scalloped, slightly flipped hem. Solid, so there are never gaps."""
+    rows = []
+    for i in range(cols + 1):
+        a = -span + 2 * span * i / cols                    # 0 = back of the head
+        outward = Vector((math.sin(a), math.cos(a), 0))
+        root = H + Vector((outward.x * (RX + 0.01), outward.y * (RY + 0.01), 0.03))
+        front = max(0.0, -outward.y)
+        length = 0.36 + 0.06 * max(0.0, outward.y) - 0.08 * front + 0.012 * math.sin(a * 9)
+        rows.append(_hair_path(root, outward, length, 0.004, n, phase=a * 3, wave=0.004))
+    me = bpy.data.meshes.new("hairshell")
+    verts = [p for r in rows for p in r]
+    faces = [(i * n + k, i * n + k + 1, (i + 1) * n + k + 1, (i + 1) * n + k) for i in range(cols) for k in range(n - 1)]
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    o = bpy.data.objects.new("hairshell", me)
     bpy.context.scene.collection.objects.link(o)
-    o.data.materials.append(material)
+    so = o.modifiers.new("solid", "SOLIDIFY")
+    so.thickness = 0.012
+    so.offset = 1.0
+    sub = o.modifiers.new("sub", "SUBSURF")
+    sub.levels = sub.render_levels = 2
+    for poly in me.polygons:
+        poly.use_smooth = True
+    me.materials.append(material)
     _parent(o, head)
-    print(f"strand hair: {len(curves)} strands")
     return o
 
 
-def build_hair(head, P):
-    """Long wavy hair with a middle part: a scalp layer plus ~27 tapered locks, and a headband."""
-    hair = P["hair"]
-    # a cap cut along one latitude ring (perfectly smooth edge), tilted back: high hairline in front, nape at the back
-    sphere("scalp", tuple(H + Vector((0, 0.006, 0.004))), (RX + 0.012, 0.163, 0.174), hair, head, seg=96,
-           rot=(-0.72, 0, 0), keep=lambda c: c.z > -0.02, thick=0.008)
+def hair_locks(head, material, count=26):
+    """Defined, glossy locks lying on the hair sheet: they give the hair its clumps and soft curled ends."""
+    rng = random.Random(5)
+    for i in range(count):
+        a = -1.75 + 3.5 * (i + rng.uniform(0.2, 0.8)) / count
+        outward = Vector((math.sin(a), math.cos(a), 0))
+        root = H + Vector((outward.x * (RX + 0.012), outward.y * (RY + 0.012), 0.04 + rng.uniform(-0.01, 0.02)))
+        front = max(0.0, -outward.y)
+        length = 0.33 + 0.06 * max(0.0, outward.y) - 0.08 * front + rng.uniform(-0.02, 0.01)
+        pts = _hair_path(root, outward, length, 0.012, 18, rng.uniform(0, 6.3), 0.004, 0.025 + rng.uniform(0, 0.01))
+        o = tube("lock", pts, 0.017 + rng.uniform(0, 0.004), material,
+                 radii=[max(0.4, 1 - 0.7 * (k / 17) ** 1.3) for k in range(18)], parent=head)
+        o.data.bevel_resolution = 3
+        o.data.resolution_u = 8
 
-    strand_hair(head, P["strands"])
-    bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.06, major_segments=96, minor_segments=16,
-                                     location=tuple(H + Vector((0, 0.035, 0.0))), rotation=(math.radians(72), 0, 0))
+
+def _hair_part(co):
+    """Unit-sphere deform for the hair cap: a soft middle-part groove running from the hairline over the top."""
+    x, y, z = co
+    if z > -0.2:
+        k = 1 - 0.05 * math.exp(-(x / 0.09) ** 2) * min(1.0, (z + 0.2) / 0.5)
+        return Vector((x * (1 + 0.04 * max(0.0, -z + 0.2)), y, z)) * k
+    return Vector(co)
+
+
+def build_hair(head, P):
+    """Long wavy hair with a middle part: a smooth hair cap, a solid hair sheet, defined locks, a headband and bow."""
+    hair = P["hair"]
+    # the cap: cut along one latitude ring for a clean hairline, tilted back, with a soft middle part
+    sphere("scalp", tuple(H + Vector((0, 0.006, 0.006))), (RX + 0.018, RY + 0.018, RZ + 0.018), hair, head, seg=128,
+           rot=(-0.74, 0, 0), keep=lambda c: c.z > -0.05, deform=_hair_part)
+    hair_shell(head, hair)
+    hair_locks(head, hair)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.07, major_segments=96, minor_segments=16,
+                                     location=tuple(H + Vector((0, 0.03, 0.012))), rotation=(math.radians(72), 0, 0))
     band = bpy.context.active_object
     band.name = "headband"
     bm = bmesh.new()
@@ -678,29 +658,35 @@ def build_hair(head, P):
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < 0.15], context="VERTS")
     bm.to_mesh(band.data)
     bm.free()
-    band.scale = (RX + 0.022, RZ + 0.024, 0.16)
+    band.scale = (RX + 0.03, RZ + 0.032, 0.17)
     bpy.ops.object.shade_smooth()
     band.data.materials.append(P["band"])
     _parent(band, head)
+    # a bow on the headband
+    bx, bz = 0.085, 0.148
+    by = 0.0
+    for sx in (-1, 1):
+        sphere(f"bow{sx}", tuple(H + Vector((bx + sx * 0.03, by, bz))), (0.032, 0.012, 0.022), P["band"],
+               head, rot=(0.25, sx * 0.3, -0.5))
+    sphere("bowknot", tuple(H + Vector((bx, by - 0.004, bz))), (0.012, 0.012, 0.013), P["band"], head, rot=(0.25, 0, -0.5))
 
 
 # ----------------------------------------------------------------------------- character
 def build_sophie():
     P = {
-        "skin": mat("skin", "#E7B994", rough=0.42, sss=0.3),
-        "lid": mat("lid", "#DFAE88", rough=0.45, sss=0.25),
+        "skin": mat("skin", "#EBC1A0", rough=0.42, sss=0.35),
         "blush": mat("blush", "#E8AC95", rough=0.5, sss=0.3),
-        "hair": hair_mat("hair", "#2A1A12"),
-        "brow": mat("brow", "#3A261A", rough=0.7),
+        "hair": hair_mat("hair", "#3A2215"),
+        "brow": mat("brow", "#3A2418", rough=0.6),
         "lash": mat("lash", "#140D0A", rough=0.5),
         "white": mat("eyewhite", "#F7F3EE", rough=0.08, coat=0.5),
         "iris": iris_mat("iris"),
         "face": face_mat("face"),
-        "strands": strand_mat("strands"),
         "pupil": mat("pupil", "#0E0A08", rough=0.05, coat=1.0),
         "spark": mat("spark", "#FFFFFF", emit=8.0),
         "lip": mat("lip", "#A4524E", rough=0.4),
-        "mouth": mat("mouth", "#5A1E22", rough=0.5),
+        "mouth": mat("mouth", "#4A1418", rough=0.5),
+        "tongue": mat("tongue", "#D9707A", rough=0.35, sss=0.3),
         "band": mat("band", "#9B7FE0", rough=0.45, coat=0.3),
         "shoe": mat("shoe", "#F5F2EC", rough=0.55, bump=0.08),
         "sole": mat("sole", "#E9E2D6", rough=0.6),
@@ -712,7 +698,7 @@ def build_sophie():
     rig["arm"] = ao
     body = body_mesh(layered_material(
         "body",
-        {"Base Color": lin("#E7B994"), "Roughness": 0.42, "Subsurface Weight": 0.3, "Subsurface Scale": 0.02,
+        {"Base Color": lin("#EBC1A0"), "Roughness": 0.42, "Subsurface Weight": 0.35, "Subsurface Scale": 0.02,
          "Subsurface Radius": (0.7, 0.3, 0.18)},
         {"Base Color": lin("#A88EEB"), "Roughness": 0.85, "Sheen Weight": 0.5},
         {"Base Color": lin("#3F6AA8"), "Roughness": 0.8, "Sheen Weight": 0.3}))
@@ -738,7 +724,7 @@ def build_sophie():
             sphere(f"sole_{s}", (x, -0.035, 0.013), (0.054, 0.092, 0.014), P["sole"]),
             sphere(f"stripe_{s}", (x + sx * 0.042, -0.025, 0.045), (0.012, 0.05, 0.014), P["accent"]),
         ]
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.036, minor_radius=0.008, location=(x, 0, 0.11))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.042, minor_radius=0.009, location=(x, 0, 0.11))
         cuff = bpy.context.active_object
         bpy.ops.object.shade_smooth()
         cuff.data.materials.append(mat(f"cuff_{s}", "#5A84BF", rough=0.8, sheen=0.3))
@@ -920,8 +906,8 @@ def animate(rig, cam):
 
     # right arm wave: anticipation dip -> elbow up to shoulder height with the forearm upright (overshoot, settle)
     # -> hand swings side to side from the elbow, wrist trailing -> arm lowers and settles
-    UP, FWD = -1.72, -0.32                                   # upper arm raised out to the side, a little forward
-    BENT = -1.3                                              # forearm bent up from the elbow
+    UP, FWD = -1.35, -0.3                                    # upper arm raised out to the side, a little forward
+    BENT = -1.2                                              # forearm bent up from the elbow
     for t, ua, fw in ((0, 0, 0), (0.35, 0.08, 0), (0.75, UP - 0.12, FWD), (0.95, UP, FWD), (2.85, UP, FWD),
                       (3.3, -0.35, -0.1), (3.6, 0.05, 0), (end, 0, 0)):
         pose(ao, "upperarm.R", t, (Y, ua), (Z, fw))
@@ -956,9 +942,9 @@ def animate(rig, cam):
     for t0 in (0.35, 2.75):
         for sx in (-1, 1):
             lid = rig[f"lid{sx}"]
-            key(lid, "rotation_euler", t0, (-0.15, 0, 0))
+            key(lid, "rotation_euler", t0, (LID_OPEN, 0, 0))
             key(lid, "rotation_euler", t0 + 0.07, (1.3, 0, 0))
-            key(lid, "rotation_euler", t0 + 0.18, (-0.15, 0, 0))
+            key(lid, "rotation_euler", t0 + 0.18, (LID_OPEN, 0, 0))
     for sx in (-1, 1):
         b = rig[f"brow{sx}"]
         key(b, "location", 0, (0, 0, 0))
@@ -967,13 +953,13 @@ def animate(rig, cam):
         key(b, "location", end, (0, 0, 0))
 
     m = rig["mouth"]
-    key(m, "scale", 0, (1, 1, 0.001))
+    key(m, "scale", 0, (1, 1, MOUTH_REST))
     t, i = 0.9, 0
     while t < 2.9:
-        key(m, "scale", t, (0.9, 1, 3.6 if i % 3 != 2 else 2.4) if i % 2 == 0 else (1, 1, 0.9))
+        key(m, "scale", t, (0.92, 1, 1.0 if i % 3 != 2 else 0.75) if i % 2 == 0 else (1, 1, 0.3))
         t += 0.12
         i += 1
-    key(m, "scale", 3.0, (1, 1, 0.001))
+    key(m, "scale", 3.0, (1, 1, MOUTH_REST))
 
 
 def setup_render(out_dir, percent):
