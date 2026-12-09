@@ -1,19 +1,22 @@
-"""Blender 3D test scene: one code-built character in a living room, animated smoothly.
+"""Blender 3D test scene (cinematic look): Sophie in a cosy living room, animated smoothly.
 
 Run inside Blender (free, local):
-    blender -b --python src/poppyville/blender3d/test_scene.py -- <out_dir> [still|anim] [percent]
+    blender -b --factory-startup --python src/poppyville/blender3d/test_scene.py -- <out_dir> [still|face|anim] [percent]
 
 Everything is generated from code: no downloaded models, no paid services.
 """
 import math
 import os
+import random
 import sys
 
+import bmesh
 import bpy
 from mathutils import Quaternion, Vector
 
 FPS = 30
 DUR = 4.0
+RNG = random.Random(7)
 
 
 def F(t: float) -> int:
@@ -27,35 +30,109 @@ def lin(h: str) -> tuple:
     return (*c, 1.0)
 
 
-def mat(name, colour, rough=0.5, sss=0.0, coat=0.0, emit=0.0, sheen=0.0):
-    m = bpy.data.materials.new(name)
-    try:
-        m.use_nodes = True
-    except Exception:
-        pass
-    b = m.node_tree.nodes.get("Principled BSDF")
+# ----------------------------------------------------------------------------- materials
+def _bsdf_inputs(b, spec):
+    for k, v in spec.items():
+        if k in b.inputs:
+            b.inputs[k].default_value = v
 
-    def setin(n, v):
-        if n in b.inputs:
-            b.inputs[n].default_value = v
-    setin("Base Color", lin(colour))
-    setin("Roughness", rough)
-    setin("Subsurface Weight", sss)
-    setin("Subsurface Radius", (0.6, 0.25, 0.15))
-    setin("Subsurface Scale", 0.03)
-    setin("Coat Weight", coat)
-    setin("Sheen Weight", sheen)
+
+def mat(name, colour, rough=0.5, sss=0.0, coat=0.0, emit=0.0, sheen=0.0, bump=0.0, bump_scale=300.0):
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    _bsdf_inputs(b, {"Base Color": lin(colour), "Roughness": rough, "Subsurface Weight": sss,
+                     "Subsurface Radius": (0.7, 0.3, 0.18), "Subsurface Scale": 0.02, "Coat Weight": coat,
+                     "Sheen Weight": sheen})
     if emit:
-        setin("Emission Color", lin(colour))
-        setin("Emission Strength", emit)
+        _bsdf_inputs(b, {"Emission Color": lin(colour), "Emission Strength": emit})
+    if bump:
+        n = nt.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = bump_scale
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = bump
+        nt.links.new(n.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
+def hair_mat(name, colour):
+    """Hair: glossy with fine strand grooves (wave bands used as a bump) and subtle lighter streaks."""
+    m = mat(name, colour, rough=0.38, coat=0.25, sheen=0.3)
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    w = nt.nodes.new("ShaderNodeTexWave")
+    w.wave_type = "BANDS"
+    w.bands_direction = "X"
+    w.inputs["Scale"].default_value = 420
+    w.inputs["Distortion"].default_value = 2
+    w.inputs["Detail"].default_value = 3
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.12
+    nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
+    nt.links.new(w.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = lin(colour)
+    ramp.color_ramp.elements[1].color = lin("#5E3D2A")
+    nt.links.new(w.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def pattern_mat(name, kind, c1, c2, c3=None, scale=4.0, rough=0.5):
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    b.inputs["Roughness"].default_value = rough
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    if kind == "planks":
+        t = nt.nodes.new("ShaderNodeTexBrick")
+        t.offset = 0.5
+        t.inputs["Color1"].default_value = lin(c1)
+        t.inputs["Color2"].default_value = lin(c2)
+        t.inputs["Mortar"].default_value = lin(c3 or "#5A3B26")
+        t.inputs["Scale"].default_value = scale
+        t.inputs["Mortar Size"].default_value = 0.004
+        t.inputs["Brick Width"].default_value = 1.6
+        t.inputs["Row Height"].default_value = 0.18
+        nt.links.new(tc.outputs["Object"], t.inputs["Vector"])
+        nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = 0.2
+        nt.links.new(t.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    else:  # rings (rug) / stripes (cushion)
+        t = nt.nodes.new("ShaderNodeTexWave")
+        t.wave_type = "RINGS" if kind == "rings" else "BANDS"
+        t.inputs["Scale"].default_value = scale
+        t.inputs["Distortion"].default_value = 0.0
+        nt.links.new(tc.outputs["Object"], t.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "CONSTANT"
+        ramp.color_ramp.elements[0].color = lin(c1)
+        ramp.color_ramp.elements[1].position = 0.55
+        ramp.color_ramp.elements[1].color = lin(c2)
+        nt.links.new(t.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        b.inputs["Sheen Weight"].default_value = 0.6
+    return m
+
+
+# ----------------------------------------------------------------------------- object helpers
 def _parent(o, parent):
     if parent is not None:
         bpy.context.view_layer.update()
         o.parent = parent
         o.matrix_parent_inverse = parent.matrix_world.inverted()
+
+
+def _select_only(*objs, active=None):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = active or objs[-1]
 
 
 def empty(name, loc, parent=None):
@@ -67,79 +144,124 @@ def empty(name, loc, parent=None):
     return o
 
 
-def sphere(name, loc, scale, material, parent=None, seg=40, rot=(0, 0, 0)):
+def sphere(name, loc, scale, material, parent=None, seg=40, rot=(0, 0, 0), keep=None, deform=None, thick=0.0):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=1, location=loc, rotation=rot)
     o = bpy.context.active_object
     o.name = name
+    if keep or deform:
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        if deform:
+            for v in bm.verts:
+                v.co = deform(v.co)
+        if keep:
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if not keep(v.co)], context="VERTS")
+        bm.to_mesh(o.data)
+        bm.free()
     o.scale = scale
+    if thick:
+        s = o.modifiers.new("solid", "SOLIDIFY")
+        s.thickness = thick
     bpy.ops.object.shade_smooth()
     o.data.materials.append(material)
     _parent(o, parent)
     return o
 
 
-def box(name, loc, dims, material, bevel=0.06):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+def box(name, loc, dims, material, bevel=0.02, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     o = bpy.context.active_object
     o.name = name
     o.scale = dims
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    m = o.modifiers.new("bevel", "BEVEL")
-    m.width = bevel
-    m.segments = 5
+    if bevel:
+        m = o.modifiers.new("bevel", "BEVEL")
+        m.width = bevel
+        m.segments = 4
     try:
-        bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
+        bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
     except Exception:
         bpy.ops.object.shade_smooth()
     o.data.materials.append(material)
     return o
 
 
-def cyl(name, loc, r, depth, material, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=r, depth=depth, location=loc, rotation=rot)
+def cyl(name, loc, r, depth, material, rot=(0, 0, 0), r2=None):
+    if r2 is None:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=r, depth=depth, location=loc, rotation=rot)
+    else:
+        bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=r, radius2=r2, depth=depth, location=loc, rotation=rot)
     o = bpy.context.active_object
     o.name = name
     try:
-        bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
+        bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
     except Exception:
         bpy.ops.object.shade_smooth()
     o.data.materials.append(material)
     return o
 
 
-def key(o, path, t, value, index=-1):
-    setattr_path = path.split(".")
+def tube(name, pts, radius, material, radii=None, parent=None):
+    """A smooth tapered tube along points (hair locks, brows, lips, lashes)."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 4
+    cu.resolution_u = 16
+    cu.use_fill_caps = True
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(pts) - 1)
+    for i, (bp, p) in enumerate(zip(sp.bezier_points, pts)):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+        bp.radius = radii[i] if radii else 1.0
+    o = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(material)
+    _parent(o, parent)
+    return o
+
+
+def key(o, path, t, value):
     target = o
-    for p in setattr_path[:-1]:
+    parts = path.split(".")
+    for p in parts[:-1]:
         target = getattr(target, p)
-    attr = setattr_path[-1]
-    if index >= 0:
-        getattr(target, attr)[index] = value
-    else:
-        setattr(target, attr, value)
-    o.keyframe_insert(data_path=path, index=index, frame=F(t))
+    setattr(target, parts[-1], value)
+    o.keyframe_insert(data_path=path, frame=F(t))
 
 
-# ----------------------------------------------------------------------------- character
-JOINTS = {  # name: (position, (radius_x, radius_y)) - a kid about 1.2 m tall, big head
-    "pelvis": ((0, 0, 0.45), (0.15, 0.12)), "spine": ((0, 0, 0.6), (0.135, 0.105)),
-    "chest": ((0, 0, 0.74), (0.145, 0.11)), "neck": ((0, 0, 0.84), (0.045, 0.045)),
+def attach(obj, ao, bone):
+    bpy.context.view_layer.update()
+    mw = obj.matrix_world.copy()
+    obj.parent = ao
+    obj.parent_type = "BONE"
+    obj.parent_bone = bone
+    bpy.context.view_layer.update()
+    obj.matrix_world = mw
+
+
+# ----------------------------------------------------------------------------- body skeleton
+# A 6-year-old about 1.16 m tall, ~3.5 heads: stylised but natural proportions.
+JOINTS = {
+    "pelvis": ((0, 0, 0.47), (0.124, 0.096)), "spine": ((0, 0, 0.6), (0.11, 0.086)),
+    "chest": ((0, 0, 0.72), (0.118, 0.09)), "neck": ((0, 0, 0.82), (0.036, 0.036)),
 }
 for _sx, _s in ((-1, "L"), (1, "R")):
     JOINTS.update({
-        f"sh{_s}": ((_sx * 0.15, 0, 0.765), (0.056, 0.056)), f"el{_s}": ((_sx * 0.205, 0, 0.605), (0.041, 0.041)),
-        f"wr{_s}": ((_sx * 0.222, 0, 0.475), (0.034, 0.031)), f"ha{_s}": ((_sx * 0.228, -0.005, 0.41), (0.044, 0.032)),
-        f"hp{_s}": ((_sx * 0.075, 0, 0.42), (0.062, 0.062)), f"kn{_s}": ((_sx * 0.08, 0, 0.25), (0.044, 0.044)),
-        f"an{_s}": ((_sx * 0.08, 0, 0.075), (0.037, 0.037)),
+        f"sh{_s}": ((_sx * 0.13, 0, 0.75), (0.049, 0.049)), f"el{_s}": ((_sx * 0.172, 0, 0.6), (0.037, 0.037)),
+        f"wr{_s}": ((_sx * 0.184, 0, 0.47), (0.031, 0.028)), f"ha{_s}": ((_sx * 0.188, -0.004, 0.415), (0.04, 0.028)),
+        f"hp{_s}": ((_sx * 0.064, 0, 0.44), (0.064, 0.064)), f"kn{_s}": ((_sx * 0.068, 0, 0.25), (0.046, 0.046)),
+        f"an{_s}": ((_sx * 0.07, 0, 0.075), (0.037, 0.037)),
     })
 EDGES = [("pelvis", "spine"), ("spine", "chest"), ("chest", "neck")]
 for _s in ("L", "R"):
     EDGES += [("chest", f"sh{_s}"), (f"sh{_s}", f"el{_s}"), (f"el{_s}", f"wr{_s}"), (f"wr{_s}", f"ha{_s}"),
               ("pelvis", f"hp{_s}"), (f"hp{_s}", f"kn{_s}"), (f"kn{_s}", f"an{_s}")]
-BONES = [  # name, head joint, tail joint, parent
-    ("pelvis", (0, 0, 0.42), (0, 0, 0.55), None), ("spine", (0, 0, 0.55), (0, 0, 0.7), "pelvis"),
-    ("chest", (0, 0, 0.7), (0, 0, 0.8), "spine"), ("neck", (0, 0, 0.8), (0, 0, 0.86), "chest"),
-    ("head", (0, 0, 0.86), (0, 0, 1.1), "neck"),
+BONES = [
+    ("pelvis", (0, 0, 0.43), (0, 0, 0.57), None), ("spine", (0, 0, 0.57), (0, 0, 0.7), "pelvis"),
+    ("chest", (0, 0, 0.7), (0, 0, 0.79), "spine"), ("neck", (0, 0, 0.79), (0, 0, 0.845), "chest"),
+    ("head", (0, 0, 0.845), (0, 0, 1.08), "neck"),
 ]
 for _s in ("L", "R"):
     BONES += [(f"upperarm.{_s}", f"sh{_s}", f"el{_s}", "chest"), (f"forearm.{_s}", f"el{_s}", f"wr{_s}", f"upperarm.{_s}"),
@@ -151,25 +273,23 @@ def _pos(j):
     return JOINTS[j][0] if isinstance(j, str) else j
 
 
-def _select_only(*objs, active=None):
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in objs:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = active or objs[-1]
-
-
-def layered_material(name, skin, top, shorts):
-    """Skin, top and shorts BSDFs mixed by the per-vertex clothing fields."""
+def layered_material(name, skin, top, bottom):
+    """Skin, top and bottom (jeans) mixed by per-vertex clothing fields: clean hem lines, fabric bump on clothes."""
     m = bpy.data.materials.new(name)
     nt = m.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 500
+    fab = nt.nodes.new("ShaderNodeBump")
+    fab.inputs["Strength"].default_value = 0.12
+    nt.links.new(noise.outputs["Fac"], fab.inputs["Height"])
 
-    def bsdf(spec):
+    def bsdf(spec, cloth):
         b = nt.nodes.new("ShaderNodeBsdfPrincipled")
-        for k, v in spec.items():
-            if k in b.inputs:
-                b.inputs[k].default_value = v
+        _bsdf_inputs(b, spec)
+        if cloth:
+            nt.links.new(fab.outputs["Normal"], b.inputs["Normal"])
         return b
 
     def mask(attr):
@@ -183,18 +303,17 @@ def layered_material(name, skin, top, shorts):
 
     mix1 = nt.nodes.new("ShaderNodeMixShader")
     nt.links.new(mask("top"), mix1.inputs[0])
-    nt.links.new(bsdf(skin).outputs[0], mix1.inputs[1])
-    nt.links.new(bsdf(top).outputs[0], mix1.inputs[2])
+    nt.links.new(bsdf(skin, False).outputs[0], mix1.inputs[1])
+    nt.links.new(bsdf(top, True).outputs[0], mix1.inputs[2])
     mix2 = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(mask("shorts"), mix2.inputs[0])
+    nt.links.new(mask("bottom"), mix2.inputs[0])
     nt.links.new(mix1.outputs[0], mix2.inputs[1])
-    nt.links.new(bsdf(shorts).outputs[0], mix2.inputs[2])
+    nt.links.new(bsdf(bottom, True).outputs[0], mix2.inputs[2])
     nt.links.new(mix2.outputs[0], out.inputs["Surface"])
     return m
 
 
-def body_mesh(materials):
-    """One continuous body from a joint skeleton (Skin modifier), smoothed, colour-blocked into clothes."""
+def body_mesh(material):
     names = list(JOINTS)
     me = bpy.data.meshes.new("body")
     me.from_pydata([JOINTS[n][0] for n in names], [(names.index(a), names.index(b)) for a, b in EDGES], [])
@@ -202,19 +321,18 @@ def body_mesh(materials):
     bpy.context.scene.collection.objects.link(o)
     sk = o.modifiers.new("skin", "SKIN")
     sk.use_smooth_shade = True
-    sk.branch_smoothing = 0.6
+    sk.branch_smoothing = 0.7
     for i, n in enumerate(names):
         v = me.skin_vertices[0].data[i]
         v.radius = JOINTS[n][1]
         v.use_root = n == "pelvis"
     sub = o.modifiers.new("sub", "SUBSURF")
-    sub.levels = sub.render_levels = 2
+    sub.levels = sub.render_levels = 3
     _select_only(o)
     bpy.ops.object.modifier_apply(modifier="skin")
     bpy.ops.object.modifier_apply(modifier="sub")
-    # Clothing as smooth fields stored per vertex (positive = covered); the shader cuts at 0, so hems are clean lines.
     top_a = o.data.attributes.new("top", "FLOAT", "POINT")
-    shorts_a = o.data.attributes.new("shorts", "FLOAT", "POINT")
+    bot_a = o.data.attributes.new("bottom", "FLOAT", "POINT")
     segs = [(a, b, Vector(_pos(a)), Vector(_pos(b))) for a, b in EDGES]
     for i, v in enumerate(o.data.vertices):
         p = v.co
@@ -222,22 +340,24 @@ def body_mesh(materials):
         for a, b, pa, pb in segs:
             ab = pb - pa
             t = max(0.0, min(1.0, (p - pa).dot(ab) / ab.length_squared))
-            dist = (p - (pa + ab * t)).length
-            if best is None or dist < best[0]:
-                best = (dist, a, b, t)
+            d = (p - (pa + ab * t)).length / max(0.02, JOINTS[a][1][0] * (1 - t) + JOINTS[b][1][0] * t)
+            if best is None or d < best[0]:
+                best = (d, a, b, t)
         _, a, b, t = best
         z = p.z
-        if b.startswith("el"):                        # upper arm: short sleeve to 45% of the way to the elbow
-            top, shorts = 0.45 - t, -1.0
-        elif b.startswith("kn"):                      # thigh: shorts to 40% of the way to the knee
-            top, shorts = -1.0, 0.4 - t
+        if b.startswith("el"):
+            top, bot = 0.5 - t, -1.0                         # short sleeve
+        elif b.startswith("kn"):
+            top, bot = -1.0, 1.0                             # jeans: whole thigh
+        elif b.startswith("an"):
+            top, bot = -1.0, 0.86 - t                        # jeans to a rolled cuff above the ankle
         elif a in ("pelvis", "spine", "chest") and not b.startswith("wr"):
-            top, shorts = min(z - 0.5, 0.815 - z), min(0.5 - z, 1.0)
+            top, bot = min(z - 0.515, 0.805 - z), 0.515 - z  # T-shirt over the jeans waistband
         else:
-            top, shorts = -1.0, -1.0
+            top, bot = -1.0, -1.0
         top_a.data[i].value = top
-        shorts_a.data[i].value = shorts
-    o.data.materials.append(materials)
+        bot_a.data[i].value = bot
+    o.data.materials.append(material)
     for f in o.data.polygons:
         f.use_smooth = True
     return o
@@ -260,131 +380,284 @@ def build_armature():
     return ao
 
 
-def attach(obj, ao, bone):
-    bpy.context.view_layer.update()
-    mw = obj.matrix_world.copy()
-    obj.parent = ao
-    obj.parent_type = "BONE"
-    obj.parent_bone = bone
-    bpy.context.view_layer.update()
-    obj.matrix_world = mw
+# ----------------------------------------------------------------------------- head
+H = Vector((0, 0, 0.975))
+RX, RY, RZ = 0.148, 0.145, 0.165
 
 
-def build_sophie(origin=(0, 0, 0)):
-    SKIN = mat("skin", "#E2B28C", rough=0.45, sss=0.25)
-    SKIN_D = mat("skin_d", "#D29E79", rough=0.5, sss=0.2)
-    CHEEK = mat("cheek", "#EE9C93", rough=0.6)
-    HAIR = mat("hair", "#2E1F18", rough=0.32, coat=0.3)
-    SHOE = mat("shoe", "#F6F3EE", rough=0.4)
-    SOLE = mat("sole", "#EE7C96", rough=0.5)
-    WHITE = mat("eyewhite", "#FBFAF7", rough=0.15)
-    IRIS = mat("iris", "#5B3A22", rough=0.1, coat=0.6)
-    BLACK = mat("pupil", "#141010", rough=0.1)
-    SPARK = mat("spark", "#FFFFFF", emit=6.0)
-    MOUTH = mat("mouth", "#7E2F33", rough=0.4)
-    RIBBON = mat("ribbon", "#F38BA8", rough=0.55, sheen=0.3)
+def jaw(co):
+    """Unit-sphere deform: taper the lower face toward a softer, narrower chin."""
+    x, y, z = co
+    if z < 0:
+        x *= 1 - 0.24 * (-z) ** 1.5
+        y *= 1 - 0.06 * (-z) ** 2
+    return Vector((x, y, z))
 
+
+def surf(x, z, off=0.0):
+    """Front surface y of the head at world (x, z), pushed out by off."""
+    uz = (z - H.z) / RZ
+    f = 1 - 0.24 * (-uz) ** 1.5 if uz < 0 else 1.0
+    g = 1 - 0.06 * uz ** 2 if uz < 0 else 1.0
+    ux = x / (RX * f)
+    r = max(0.0, 1 - ux * ux - uz * uz)
+    return -(RY * g * math.sqrt(r)) - off
+
+
+def build_head(parent_name, P):
+    head = empty(parent_name, (0, 0, 0.845))
+    rig = {"head": head}
+    sphere("headm", tuple(H), (RX, RY, RZ), P["skin"], head, seg=96, deform=jaw)
+    sphere("nose", (0, surf(0, H.z - 0.03) + 0.004, H.z - 0.03), (0.016, 0.012, 0.013), P["skin"], head)
+    for sx in (-1, 1):
+        x, z = sx * 0.086, H.z - 0.04
+        sphere(f"ear{sx}", (sx * (RX - 0.004), 0.01, H.z - 0.01), (0.018, 0.026, 0.034), P["skin"], head)
+    # eyes with real upper lids that blink
+    for sx in (-1, 1):
+        ex, ez = sx * 0.055, H.z + 0.004
+        ey = surf(ex, ez) + 0.025
+        eye = empty(f"eye{sx}", (ex, ey, ez), head)
+        rig[f"eye{sx}"] = eye
+        sphere(f"ball{sx}", (ex, ey, ez), (0.038, 0.038, 0.038), P["white"], eye, seg=48)
+        sphere(f"iris{sx}", (ex, ey - 0.035, ez - 0.002), (0.025, 0.0075, 0.026), P["iris"], eye)
+        sphere(f"pupil{sx}", (ex, ey - 0.0405, ez - 0.002), (0.0125, 0.0045, 0.013), P["pupil"], eye)
+        sphere(f"spark{sx}", (ex + 0.008, ey - 0.0435, ez + 0.01), (0.0055, 0.002, 0.0055), P["spark"], eye, seg=16)
+        sphere(f"spark2{sx}", (ex - 0.009, ey - 0.0425, ez - 0.011), (0.0025, 0.0015, 0.0025), P["spark"], eye, seg=12)
+        lid = sphere(f"lid{sx}", (ex, ey, ez), (0.0402, 0.0402, 0.0402), P["lid"], eye, seg=48,
+                     keep=lambda c: c.z > 0.3, thick=0.0015)
+        lid.rotation_euler.x = -0.15
+        rig[f"lid{sx}"] = lid
+        # lash line along the lid edge (lid local frame, unit radius, so it rotates with the lid)
+        lash_pts = [(math.sin(a) * 0.96, -math.cos(a) * 0.96 * 0.954, 0.3 + 0.02) for a in (-1.1, -0.5, 0.0, 0.5, 1.15)]
+        lash = tube(f"lash{sx}", [(p[0] * sx, p[1], p[2]) for p in lash_pts], 0.06, P["lash"],
+                    radii=[0.4, 0.9, 1.0, 1.1, 1.3])
+        lash.parent = lid
+        brow_pts = []
+        for k, dz in ((0.022, 0.054), (0.05, 0.064), (0.078, 0.056)):
+            x, z = sx * k, H.z + dz
+            brow_pts.append((x, surf(x, z) - 0.002, z))
+        rig[f"brow{sx}"] = tube(f"brow{sx}", brow_pts, 0.0042, P["brow"], radii=[0.7, 1.0, 0.6], parent=head)
+    # mouth: soft smile line and an inner mouth that opens for speech
+    lip = []
+    for x, dz in ((-0.032, -0.07), (-0.016, -0.079), (0.0, -0.082), (0.016, -0.079), (0.032, -0.07)):
+        z = H.z + dz
+        lip.append((x, surf(x, z) - 0.001, z))
+    rig["smile"] = tube("smile", lip, 0.0032, P["lip"], radii=[0.5, 1.0, 1.0, 1.0, 0.5], parent=head)
+    mz = H.z - 0.088
+    mouth = empty("mouth", (0, surf(0, mz) + 0.004, mz), head)
+    rig["mouth"] = mouth
+    sphere("mouthm", (0, surf(0, mz) + 0.004, mz), (0.022, 0.006, 0.004), P["mouth"], mouth)
+    sphere("teeth", (0, surf(0, mz) + 0.002, mz + 0.002), (0.014, 0.004, 0.0018), P["white"], mouth)
+    mouth.scale = (1, 1, 0.001)   # closed at rest; set after the children are parented
+    build_hair(head, P)
+    return rig
+
+
+def build_hair(head, P):
+    """Long wavy hair with a middle part: a scalp layer plus ~27 tapered locks, and a headband."""
+    hair = P["hair"]
+    # a cap cut along one latitude ring (perfectly smooth edge), tilted back: high hairline in front, nape at the back
+    sphere("scalp", tuple(H + Vector((0, 0.006, 0.004))), (RX + 0.012, 0.163, 0.174), hair, head, seg=96,
+           rot=(-0.72, 0, 0), keep=lambda c: c.z > -0.02, thick=0.008)
+
+    for i, a in enumerate(range(78, 284, 8)):
+        ar = math.radians(a)
+        d = Vector((math.sin(ar), -math.cos(ar), 0))
+        perp = Vector((-d.y, d.x, 0))
+        phase = RNG.uniform(0, 6.28)
+        pts, radii = [], []
+        for k in range(7):
+            z = H.z + 0.06 - k * 0.055
+            out = 0.97 + 0.02 * k + (0.03 if k > 1 else 0)
+            wv = 0.014 * math.sin(k * 1.5 + phase)
+            p = Vector((0, 0, z)) + Vector((d.x * RX * out, d.y * RY * out, 0)) + perp * wv
+            pts.append(tuple(p))
+            radii.append((0.9, 1.1, 1.1, 1.0, 0.85, 0.6, 0.25)[k])
+        tube(f"lock{i}", pts, 0.034 + RNG.uniform(-0.004, 0.004), hair, radii, head)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.06, major_segments=96, minor_segments=16,
+                                     location=tuple(H + Vector((0, 0.035, 0.0))), rotation=(math.radians(72), 0, 0))
+    band = bpy.context.active_object
+    band.name = "headband"
+    bm = bmesh.new()
+    bm.from_mesh(band.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < 0.15], context="VERTS")
+    bm.to_mesh(band.data)
+    bm.free()
+    band.scale = (RX + 0.022, RZ + 0.024, 0.16)
+    bpy.ops.object.shade_smooth()
+    band.data.materials.append(P["band"])
+    _parent(band, head)
+
+
+# ----------------------------------------------------------------------------- character
+def build_sophie():
+    P = {
+        "skin": mat("skin", "#E7B994", rough=0.42, sss=0.3),
+        "lid": mat("lid", "#DFAE88", rough=0.45, sss=0.25),
+        "blush": mat("blush", "#E8AC95", rough=0.5, sss=0.3),
+        "hair": hair_mat("hair", "#2A1A12"),
+        "brow": mat("brow", "#2E1D14", rough=0.6),
+        "lash": mat("lash", "#140D0A", rough=0.5),
+        "white": mat("eyewhite", "#F7F3EE", rough=0.08, coat=0.5),
+        "iris": mat("iris", "#6A4226", rough=0.05, coat=1.0),
+        "pupil": mat("pupil", "#0E0A08", rough=0.05, coat=1.0),
+        "spark": mat("spark", "#FFFFFF", emit=8.0),
+        "lip": mat("lip", "#A4524E", rough=0.4),
+        "mouth": mat("mouth", "#5A1E22", rough=0.5),
+        "band": mat("band", "#9B7FE0", rough=0.45, coat=0.3),
+        "shoe": mat("shoe", "#F5F2EC", rough=0.55, bump=0.08),
+        "sole": mat("sole", "#E9E2D6", rough=0.6),
+        "accent": mat("accent", "#9B7FE0", rough=0.5),
+        "collar": mat("collar", "#9F86E6", rough=0.85, sheen=0.5, bump=0.1),
+    }
     rig = {}
     ao = build_armature()
     rig["arm"] = ao
     body = body_mesh(layered_material(
         "body",
-        {"Base Color": lin("#E2B28C"), "Roughness": 0.45, "Subsurface Weight": 0.25, "Subsurface Scale": 0.03,
-         "Subsurface Radius": (0.6, 0.25, 0.15)},
-        {"Base Color": lin("#A98DEB"), "Roughness": 0.8, "Sheen Weight": 0.4},
-        {"Base Color": lin("#4F7DC8"), "Roughness": 0.75, "Sheen Weight": 0.2}))
+        {"Base Color": lin("#E7B994"), "Roughness": 0.42, "Subsurface Weight": 0.3, "Subsurface Scale": 0.02,
+         "Subsurface Radius": (0.7, 0.3, 0.18)},
+        {"Base Color": lin("#A88EEB"), "Roughness": 0.85, "Sheen Weight": 0.5},
+        {"Base Color": lin("#3F6AA8"), "Roughness": 0.8, "Sheen Weight": 0.3}))
     _select_only(body, ao, active=ao)
     bpy.ops.object.parent_set(type="ARMATURE_AUTO")
 
-    head = empty("head", (0, 0, 0.86))
-    rig["head"] = head
-    sphere("headm", (0, 0, 0.99), (0.2, 0.19, 0.2), SKIN, head, seg=64)
-    for sx in (-1, 1):
-        sphere(f"ear{sx}", (sx * 0.195, 0, 0.975), (0.03, 0.02, 0.042), SKIN_D, head)
-        sphere(f"cheek{sx}", (sx * 0.112, -0.138, 0.93), (0.034, 0.012, 0.024), CHEEK, head)
-        ex, ez = sx * 0.072, 1.0
-        eye = empty(f"eye{sx}", (ex, -0.15, ez), head)
-        rig[f"eye{sx}"] = eye
-        sphere(f"white{sx}", (ex, -0.15, ez), (0.058, 0.04, 0.066), WHITE, eye)
-        sphere(f"iris{sx}", (ex, -0.184, ez - 0.006), (0.037, 0.012, 0.042), IRIS, eye)
-        sphere(f"pupil{sx}", (ex, -0.192, ez - 0.006), (0.02, 0.008, 0.023), BLACK, eye)
-        sphere(f"spark{sx}", (ex + 0.013, -0.2, ez + 0.012), (0.009, 0.005, 0.009), SPARK, eye, seg=16)
-        brow = empty(f"brow{sx}", (ex, -0.158, 1.088), head)
-        rig[f"brow{sx}"] = brow
-        sphere(f"browm{sx}", (ex, -0.158, 1.088), (0.038, 0.01, 0.009), HAIR, brow, rot=(0, sx * -0.12, 0))
-    sphere("nose", (0, -0.188, 0.952), (0.022, 0.014, 0.016), SKIN_D, head)
-    mouth = empty("mouth", (0, -0.166, 0.893), head)
-    rig["mouth"] = mouth
-    sphere("mouthm", (0, -0.166, 0.893), (0.042, 0.008, 0.011), MOUTH, mouth)
-    sphere("haircap", (0, 0.045, 1.04), (0.213, 0.2, 0.19), HAIR, head, seg=64)
-    sphere("fringe", (0, -0.1, 1.14), (0.17, 0.08, 0.055), HAIR, head, rot=(0.35, 0, 0))
-    for sx in (-1, 1):
-        sphere(f"side{sx}", (sx * 0.17, 0.03, 1.03), (0.055, 0.12, 0.12), HAIR, head)
-        tail = empty(f"tail{sx}", (sx * 0.21, 0.04, 1.0), head)
-        rig[f"tail{sx}"] = tail
-        sphere(f"tailm{sx}", (sx * 0.255, 0.05, 0.93), (0.06, 0.06, 0.085), HAIR, tail)
-        sphere(f"tailend{sx}", (sx * 0.27, 0.05, 0.84), (0.04, 0.04, 0.05), HAIR, tail)
-        sphere(f"ribbon{sx}", (sx * 0.225, 0.04, 1.0), (0.04, 0.025, 0.03), RIBBON, tail)
-    attach(head, ao, "head")
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.006, location=(0, 0.006, 0.79),
+                                     rotation=(math.radians(-8), 0, 0))
+    collar = bpy.context.active_object
+    collar.scale = (1.15, 1.0, 1.0)
+    bpy.ops.object.shade_smooth()
+    collar.data.materials.append(P["collar"])
+    attach(collar, ao, "chest")
+
+    hr = build_head("head", P)
+    rig.update(hr)
+    attach(hr["head"], ao, "head")
     for sx, s in ((-1, "L"), (1, "R")):
-        x = sx * 0.08
-        shoe = sphere(f"shoe_{s}", (x, -0.03, 0.045), (0.062, 0.095, 0.045), SHOE)
-        sole = sphere(f"sole_{s}", (x, -0.03, 0.018), (0.064, 0.098, 0.018), SOLE)
-        sock = sphere(f"cuff_{s}", (x, 0, 0.09), (0.042, 0.042, 0.02), SHOE)
-        for o in (shoe, sole, sock):
+        x = sx * 0.066
+        parts = [
+            sphere(f"shoe_{s}", (x, -0.03, 0.042), (0.05, 0.085, 0.042), P["shoe"]),
+            sphere(f"toe_{s}", (x, -0.085, 0.03), (0.044, 0.04, 0.03), P["shoe"]),
+            sphere(f"sole_{s}", (x, -0.035, 0.013), (0.054, 0.092, 0.014), P["sole"]),
+            sphere(f"stripe_{s}", (x + sx * 0.042, -0.025, 0.045), (0.012, 0.05, 0.014), P["accent"]),
+        ]
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.036, minor_radius=0.008, location=(x, 0, 0.11))
+        cuff = bpy.context.active_object
+        bpy.ops.object.shade_smooth()
+        cuff.data.materials.append(mat(f"cuff_{s}", "#5A84BF", rough=0.8, sheen=0.3))
+        parts.append(cuff)
+        for o in parts:
             attach(o, ao, f"shin.{s}")
+        hx = sx * 0.19
+        hand = [sphere(f"palm_{s}", (hx, -0.004, 0.405), (0.03, 0.02, 0.04), P["skin"]),
+                sphere(f"thumb_{s}", (hx - sx * 0.022, -0.016, 0.42), (0.011, 0.011, 0.022), P["skin"], rot=(0, sx * 0.5, 0))]
+        for o in hand:
+            attach(o, ao, f"hand.{s}")
     return rig
 
 
 # ----------------------------------------------------------------------------- set
 def build_room():
-    floor = mat("floor", "#C99D72", rough=0.55)
-    wall = mat("wall", "#F4E6CF", rough=0.9)
-    wall2 = mat("wall2", "#EBD7BB", rough=0.9)
-    sky = mat("window", "#FFF3D6", emit=4.0)
-    frame = mat("frame", "#FFFFFF", rough=0.5)
-    sofa = mat("sofa", "#7FAFA6", rough=0.85, sheen=0.5)
-    cushion = mat("cushion", "#F2C46B", rough=0.85, sheen=0.5)
-    rug = mat("rug", "#E9A985", rough=0.95, sheen=0.4)
-    pot = mat("pot", "#D9764F", rough=0.6)
-    leaf = mat("leaf", "#5FA35A", rough=0.5)
-    wood = mat("wood", "#9B6B45", rough=0.5)
+    floor = pattern_mat("floor", "planks", "#9A6A44", "#A97A50", "#5E3E28", scale=2.2, rough=0.35)
+    wall = mat("wall", "#EEDFC9", rough=0.9, bump=0.05, bump_scale=80)
+    wall2 = mat("wall2", "#E6D3B8", rough=0.9, bump=0.05, bump_scale=80)
+    trim = mat("trim", "#FBF8F2", rough=0.45)
+    sky = mat("sky", "#FFF6E2", emit=6.0)
+    wood = mat("wood", "#8C5E3C", rough=0.45, bump=0.05)
+    sofa = mat("sofa", "#D9C7AE", rough=0.9, sheen=0.6, bump=0.15)
+    rug = pattern_mat("rug", "rings", "#B9735A", "#E3C3A1", scale=1.1, rough=0.95)
+    pot = mat("pot", "#C96F4E", rough=0.55)
+    leaf = mat("leaf", "#4E8F4A", rough=0.45, sss=0.1)
+    curtain = mat("curtain", "#F3E6CF", rough=0.9, sheen=0.5, sss=0.2)
+    lampshade = mat("lampshade", "#F2E2C4", rough=0.8, emit=0.4)
+    metal = mat("metal", "#3B3430", rough=0.3)
 
-    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=14, location=(0, 0, 0))
     bpy.context.active_object.data.materials.append(floor)
-    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 1.7, 3), rotation=(math.pi / 2, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=14, location=(0, 1.75, 3), rotation=(math.pi / 2, 0, 0))
     bpy.context.active_object.data.materials.append(wall)
-    bpy.ops.mesh.primitive_plane_add(size=12, location=(-2.2, 0, 3), rotation=(math.pi / 2, 0, math.pi / 2))
+    bpy.ops.mesh.primitive_plane_add(size=14, location=(-2.3, 0, 3), rotation=(math.pi / 2, 0, math.pi / 2))
     bpy.context.active_object.data.materials.append(wall2)
+    box("baseboard", (0, 1.73, 0.06), (14, 0.03, 0.12), trim, 0.005)
+    box("baseboard2", (-2.28, 0, 0.06), (0.03, 14, 0.12), trim, 0.005)
 
-    box("winframe", (-0.95, 1.68, 1.55), (1.0, 0.06, 1.1), frame, 0.02)
-    box("winglass", (-0.95, 1.64, 1.55), (0.86, 0.02, 0.96), sky, 0.005)
-    box("winbar", (-0.95, 1.62, 1.55), (0.04, 0.02, 0.96), frame, 0.005)
-    box("sofa_base", (0.75, 1.2, 0.24), (1.7, 0.75, 0.42), sofa, 0.1)
-    box("sofa_back", (0.75, 1.5, 0.6), (1.7, 0.22, 0.75), sofa, 0.1)
-    for x in (-0.12, 1.62):
-        box(f"sofa_arm{x}", (x, 1.2, 0.48), (0.2, 0.75, 0.5), sofa, 0.09)
-    sphere("cushion1", (0.35, 1.32, 0.62), (0.22, 0.08, 0.18), cushion, rot=(0.2, 0, 0.1))
-    sphere("cushion2", (1.2, 1.32, 0.6), (0.2, 0.08, 0.17), mat("cushion2", "#E88A8A", rough=0.85), rot=(0.2, 0, -0.1))
-    cyl("rug", (0, 0.15, 0.006), 0.85, 0.012, rug)
-    cyl("pot", (-1.6, 1.25, 0.22), 0.17, 0.44, pot)
-    for i, (dx, dz, s) in enumerate(((0, 0.62, 0.22), (-0.12, 0.78, 0.17), (0.12, 0.8, 0.16), (0, 0.95, 0.14))):
-        sphere(f"leaf{i}", (-1.6 + dx, 1.25, dz), (s, s * 0.9, s), leaf)
-    cyl("tableleg", (-1.25, -0.2, 0.22), 0.04, 0.44, wood)
-    cyl("tabletop", (-1.25, -0.2, 0.45), 0.32, 0.04, wood)
+    box("win_frame", (-1.05, 1.72, 1.45), (1.1, 0.07, 1.25), trim, 0.01)
+    box("win_glass", (-1.05, 1.69, 1.45), (0.96, 0.02, 1.1), sky, 0.0)
+    box("win_mullion", (-1.05, 1.67, 1.45), (0.035, 0.03, 1.1), trim, 0.004)
+    box("win_transom", (-1.05, 1.67, 1.6), (0.96, 0.03, 0.035), trim, 0.004)
+    box("win_sill", (-1.05, 1.64, 0.82), (1.25, 0.12, 0.04), trim, 0.008)
+    for side in (-1, 1):
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=60, y_subdivisions=2, size=1,
+                                        location=(-1.05 + side * 0.68, 1.62, 1.35), rotation=(math.pi / 2, 0, 0))
+        c = bpy.context.active_object
+        for v in c.data.vertices:
+            v.co.z += 0.035 * math.sin(v.co.x * 38)
+        c.scale = (0.38, 1.7, 1)
+        c.modifiers.new("solid", "SOLIDIFY").thickness = 0.01
+        bpy.ops.object.shade_smooth()
+        c.data.materials.append(curtain)
+    cyl("rod", (-1.05, 1.62, 2.2), 0.015, 1.9, metal, rot=(0, math.pi / 2, 0))
+
+    box("sofa_base", (0.55, 1.28, 0.24), (1.75, 0.78, 0.4), sofa, 0.09)
+    box("sofa_seat", (0.55, 1.22, 0.47), (1.6, 0.66, 0.12), sofa, 0.06)
+    box("sofa_back", (0.55, 1.6, 0.66), (1.75, 0.22, 0.62), sofa, 0.1)
+    for x in (-0.36, 1.46):
+        box(f"sofa_arm{x}", (x, 1.28, 0.5), (0.2, 0.78, 0.36), sofa, 0.09)
+    sphere("cushion1", (0.08, 1.42, 0.68), (0.2, 0.07, 0.17), mat("cushion1", "#D9944F", rough=0.85, sheen=0.5),
+           rot=(0.25, 0, 0.12))
+    sphere("cushion2", (1.08, 1.42, 0.67), (0.19, 0.07, 0.16),
+           pattern_mat("cushion2", "stripes", "#7FA79B", "#F2E8D8", scale=6), rot=(0.25, 0, -0.1))
+    box("throw", (1.2, 1.1, 0.535), (0.45, 0.55, 0.02), mat("throw", "#B5655A", rough=0.9, sheen=0.6, bump=0.2), 0.01)
+
+    sx0, sy0 = 1.55, 1.55
+    for name, loc, dims in (("shelf_l", (sx0 - 0.42, sy0, 0.85), (0.03, 0.32, 1.7)),
+                            ("shelf_r", (sx0 + 0.42, sy0, 0.85), (0.03, 0.32, 1.7)),
+                            ("shelf_back", (sx0, sy0 + 0.15, 0.85), (0.84, 0.02, 1.7))):
+        box(name, loc, dims, wood, 0.005)
+    book_cols = ["#B5493E", "#3E6C8F", "#E0B44C", "#6E8F5A", "#8A5A8F", "#D98B5F", "#2F4A5E", "#EFE4CF"]
+    for k, z in enumerate((0.05, 0.45, 0.85, 1.25, 1.68)):
+        box(f"shelf{k}", (sx0, sy0, z), (0.84, 0.32, 0.025), wood, 0.004)
+        if k < 4:
+            x = sx0 - 0.38
+            while x < sx0 + 0.3:
+                w, h = RNG.uniform(0.025, 0.05), RNG.uniform(0.22, 0.32)
+                box(f"book{k}_{x:.2f}", (x + w / 2, sy0 - 0.02, z + 0.0125 + h / 2), (w, 0.22, h),
+                    mat(f"bk{k}{x:.2f}", RNG.choice(book_cols), rough=0.6), 0.003, rot=(0, RNG.uniform(-0.03, 0.03), 0))
+                x += w + 0.004
+    sphere("vase", (sx0 + 0.25, sy0 - 0.02, 1.38), (0.06, 0.06, 0.11), mat("vase", "#6F9DB0", rough=0.2, coat=0.6))
+    for i, (x, z, w, h, c) in enumerate(((0.25, 1.55, 0.38, 0.3, "#E7B07A"), (0.75, 1.62, 0.28, 0.36, "#8DB6C9"),
+                                         (0.5, 1.2, 0.22, 0.16, "#C98E9E"))):
+        box(f"frame{i}", (x, 1.735, z), (w, 0.025, h), wood, 0.006)
+        box(f"art{i}", (x, 1.72, z), (w - 0.05, 0.01, h - 0.05), mat(f"art{i}", c, rough=0.7), 0.0)
+    lx, ly = -0.15, 1.45
+    cyl("lamp_base", (lx, ly, 0.015), 0.14, 0.03, metal)
+    cyl("lamp_pole", (lx, ly, 0.75), 0.012, 1.5, metal)
+    cyl("lamp_shade", (lx, ly, 1.5), 0.2, 0.28, lampshade, r2=0.13)
+    pl = bpy.data.lights.new("lamp_light", "POINT")
+    pl.energy = 35
+    pl.color = lin("#FFC98A")[:3]
+    po = bpy.data.objects.new("lamp_light", pl)
+    bpy.context.scene.collection.objects.link(po)
+    po.location = (lx, ly, 1.45)
+    cyl("table_top", (-1.55, 0.95, 0.5), 0.26, 0.035, wood)
+    cyl("table_leg", (-1.55, 0.95, 0.25), 0.03, 0.5, wood)
+    cyl("mug", (-1.45, 0.9, 0.56), 0.035, 0.08, mat("mug", "#E9DCC6", rough=0.3, coat=0.5))
+    cyl("pot", (-1.85, 1.35, 0.2), 0.17, 0.4, pot, r2=0.2)
+    for i in range(14):
+        a = i * 2.4
+        h = 0.45 + RNG.uniform(0, 0.55)
+        loc = (-1.85 + 0.12 * math.cos(a), 1.35 + 0.12 * math.sin(a), h)
+        sphere(f"leaf{i}", loc, (0.12, 0.035, 0.07), leaf, rot=(RNG.uniform(-0.6, 0.6), RNG.uniform(-0.5, 0.5), a))
+    cyl("rug", (0.05, 0.25, 0.004), 1.1, 0.008, rug)
 
 
 def lights_camera():
     scene = bpy.context.scene
     world = bpy.data.worlds.new("world")
     scene.world = world
-    try:
-        world.use_nodes = True
-    except Exception:
-        pass
     bg = world.node_tree.nodes.get("Background")
-    bg.inputs["Color"].default_value = lin("#F3E2CB")
-    bg.inputs["Strength"].default_value = 0.45
+    bg.inputs["Color"].default_value = lin("#E9D7BF")
+    bg.inputs["Strength"].default_value = 0.35
 
     def light(name, kind, loc, energy, colour, size=1.0, target=(0, 0, 0.8)):
         d = bpy.data.lights.new(name, kind)
@@ -400,31 +673,34 @@ def lights_camera():
         c.target = t
         return o
 
-    sun = light("sun", "SUN", (-1.5, 3.0, 3.5), 3.5, "#FFE1B5")
-    sun.data.angle = math.radians(8)
-    light("key", "AREA", (-1.6, -2.2, 2.4), 260, "#FFF1E0", size=2.5)
-    light("fill", "AREA", (2.0, -1.6, 1.3), 70, "#DCE8FF", size=2.0)
-    light("rim", "AREA", (1.2, 1.4, 2.0), 160, "#FFE6C8", size=1.0)
+    sun = light("sun", "SUN", (-1.4, 4.0, 3.0), 4.5, "#FFD7A3", target=(0.2, 0, 0.6))   # warm light through the window
+    sun.data.angle = math.radians(4)
+    light("key", "AREA", (-1.3, -1.8, 1.9), 200, "#FFE4C4", size=1.4, target=(0, 0, 0.9))
+    light("fill", "AREA", (1.6, -1.4, 1.2), 35, "#D9E4FF", size=2.0, target=(0, 0, 0.8))
+    light("rim", "AREA", (0.9, 1.0, 1.6), 90, "#FFD9A8", size=0.8, target=(0, 0, 0.95))
+    light("bounce", "AREA", (0, -0.6, 0.02), 25, "#F0C9A0", size=1.5, target=(0, 0, 1.0))
 
     cam_d = bpy.data.cameras.new("cam")
-    cam_d.lens = 42
+    cam_d.lens = 50
     cam = bpy.data.objects.new("cam", cam_d)
     scene.collection.objects.link(cam)
     scene.camera = cam
-    target = empty("cam_target", (0, 0, 0.74))
+    target = empty("cam_target", (0, 0, 0.78))
     c = cam.constraints.new("TRACK_TO")
     c.target = target
+    focus = empty("focus", (0, -0.1, 0.95))
     cam_d.dof.use_dof = True
-    cam_d.dof.focus_object = target
-    cam_d.dof.aperture_fstop = 2.8
+    cam_d.dof.focus_object = focus
+    cam_d.dof.aperture_fstop = 2.0
     return cam
 
 
 # ----------------------------------------------------------------------------- acting
+X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
 
 def pose(ao, bone, t, *rots):
-    """Key a bone rotation given as (world_axis, angle) pairs measured in the rest pose; eased by Bezier keys."""
+    """Key a bone rotation given as (world_axis, angle) pairs in the rest pose; Bezier keys give eased motion."""
     pb = ao.pose.bones[bone]
     inv = ao.data.bones[bone].matrix_local.to_3x3().inverted()
     q = Quaternion()
@@ -434,73 +710,61 @@ def pose(ao, bone, t, *rots):
     pb.keyframe_insert("rotation_quaternion", frame=F(t))
 
 
-X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
-
-
 def animate(rig, cam):
     end, ao = DUR, rig["arm"]
-    key(cam, "location", 0, (0.25, -3.3, 1.0))
-    key(cam, "location", end, (0.05, -2.55, 0.92))
+    key(cam, "location", 0, (0.3, -2.15, 0.95))
+    key(cam, "location", end, (0.12, -1.75, 0.92))
 
-    # breathing and weight shift: the body is never fully still
     for i in range(9):
         t = i * 0.5
-        pose(ao, "pelvis", t, (Y, 0.025 if i % 4 < 2 else -0.025))
-        pose(ao, "chest", t, (X, -0.03 if i % 2 else 0.0))
-    for s, sx in (("L", -1), ("R", 1)):
-        pose(ao, f"thigh.{s}", 0, (Y, 0.0))
-        pose(ao, f"forearm.{s}", 0, (Y, 0.0))
-
-    # right arm: anticipation dip, raise with overshoot, wave from the elbow, settle with follow-through
-    for t, a in ((0, 0.0), (0.5, 0.08), (0.95, -2.5), (1.1, -2.32), (2.6, -2.38), (3.3, -0.08), (3.55, 0.03), (end, 0.0)):
-        pose(ao, "upperarm.R", t, (Y, a))
+        pose(ao, "pelvis", t, (Y, 0.02 if i % 4 < 2 else -0.02))
+        pose(ao, "chest", t, (X, -0.025 if i % 2 else 0.0))
+    for s in ("L", "R"):
+        pose(ao, f"upperarm.{s}", 0, (Y, 0.0))
+    for t, a in ((0, 0.0), (0.5, 0.07), (0.95, -2.45), (1.1, -2.28), (2.6, -2.34), (3.3, -0.06), (3.55, 0.02), (end, 0.0)):
+        pose(ao, "upperarm.R", t, (Y, a), (X, 0.25 if 0.9 < t < 3.0 else 0.0))
+    pose(ao, "forearm.R", 0, (Y, 0.0))
     pose(ao, "forearm.R", 0.95, (Y, 0.35))
     t, sign = 1.1, 1
     while t < 2.6:
-        pose(ao, "forearm.R", t, (Y, 0.5 * sign))
+        pose(ao, "forearm.R", t, (Y, 0.48 * sign))
         t += 0.22
         sign = -sign
-    pose(ao, "forearm.R", 3.05, (Y, -0.25))
+    pose(ao, "forearm.R", 3.05, (Y, -0.22))
     pose(ao, "forearm.R", 3.6, (Y, 0.0))
-    for t, a in ((1.0, 0.1), (2.6, 0.25), (3.2, -0.2), (end, 0.0)):
+    for t, a in ((0, 0.0), (1.0, 0.12), (2.6, 0.22), (3.2, -0.18), (end, 0.0)):
         pose(ao, "hand.R", t, (Y, a))
-    # left arm relaxes forward a little, then back
-    for t, a, b in ((0, 0.0, 0.0), (1.0, 0.12, 0.18), (3.0, 0.08, 0.12), (end, 0.0, 0.0)):
+    for t, a, b in ((0, 0.0, 0.0), (1.0, 0.1, 0.2), (3.0, 0.06, 0.12), (end, 0.0, 0.0)):
         pose(ao, "upperarm.L", t, (Y, a), (X, b))
-    pose(ao, "forearm.L", 1.0, (X, 0.35))
+    pose(ao, "forearm.L", 0, (X, 0.0))
+    pose(ao, "forearm.L", 1.0, (X, 0.4))
     pose(ao, "forearm.L", end, (X, 0.0))
 
-    # head: tilt into the wave, small nods while talking
-    for t, rx, ry, rz in ((0, 0, 0, 0), (0.6, 0.05, 0, 0.05), (1.2, 0, -0.14, 0.04), (1.9, 0.08, -0.1, 0),
-                          (2.4, 0, -0.12, 0), (3.1, 0.06, 0.06, -0.04), (end, 0, 0.04, 0)):
+    for t, rx, ry, rz in ((0, 0, 0, 0), (0.6, 0.05, 0, 0.05), (1.2, 0, -0.12, 0.04), (1.9, 0.07, -0.09, 0),
+                          (2.4, 0, -0.1, 0), (3.1, 0.05, 0.05, -0.04), (end, 0, 0.03, 0)):
         pose(ao, "head", t, (X, rx), (Y, ry), (Z, rz))
-    for sx in (-1, 1):
-        tl = rig[f"tail{sx}"]
-        for t, a in ((0, 0), (0.8, 0.12 * sx), (1.4, -0.18 * sx), (2.1, 0.1 * sx), (2.8, -0.08 * sx), (3.5, 0.05 * sx), (end, 0)):
-            key(tl, "rotation_euler", t, (0, a, 0))
 
     for t0 in (0.35, 2.75):
         for sx in (-1, 1):
-            e = rig[f"eye{sx}"]
-            key(e, "scale", t0, (1, 1, 1))
-            key(e, "scale", t0 + 0.06, (1, 1, 0.08))
-            key(e, "scale", t0 + 0.16, (1, 1, 1))
+            lid = rig[f"lid{sx}"]
+            key(lid, "rotation_euler", t0, (-0.15, 0, 0))
+            key(lid, "rotation_euler", t0 + 0.07, (1.3, 0, 0))
+            key(lid, "rotation_euler", t0 + 0.18, (-0.15, 0, 0))
     for sx in (-1, 1):
         b = rig[f"brow{sx}"]
-        loc = tuple(b.location)
-        key(b, "location", 0, loc)
-        key(b, "location", 0.9, (loc[0], loc[1], loc[2] + 0.018))
-        key(b, "location", 2.8, (loc[0], loc[1], loc[2] + 0.012))
-        key(b, "location", end, loc)
+        key(b, "location", 0, (0, 0, 0))
+        key(b, "location", 0.9, (0, 0, 0.007))
+        key(b, "location", 2.8, (0, 0, 0.005))
+        key(b, "location", end, (0, 0, 0))
 
     m = rig["mouth"]
-    key(m, "scale", 0, (1, 1, 1))
+    key(m, "scale", 0, (1, 1, 0.001))
     t, i = 0.9, 0
     while t < 2.9:
-        key(m, "scale", t, (0.85, 1, 3.2 if i % 3 != 2 else 2.0) if i % 2 == 0 else (1, 1, 1.1))
+        key(m, "scale", t, (0.9, 1, 3.6 if i % 3 != 2 else 2.4) if i % 2 == 0 else (1, 1, 0.9))
         t += 0.12
         i += 1
-    key(m, "scale", 3.0, (1.15, 1, 1.0))
+    key(m, "scale", 3.0, (1, 1, 0.001))
 
 
 def setup_render(out_dir, percent):
@@ -512,8 +776,8 @@ def setup_render(out_dir, percent):
         except TypeError:
             continue
     ee = scene.eevee
-    for attr, val in (("taa_render_samples", 32), ("use_raytracing", True), ("use_shadows", True),
-                      ("use_gtao", True), ("shadow_ray_count", 2)):
+    for attr, val in (("taa_render_samples", 48), ("use_raytracing", True), ("use_shadows", True),
+                      ("shadow_ray_count", 2), ("shadow_step_count", 8), ("use_fast_gi", True)):
         if hasattr(ee, attr):
             try:
                 setattr(ee, attr, val)
@@ -524,8 +788,8 @@ def setup_render(out_dir, percent):
     r.fps = FPS
     scene.frame_start, scene.frame_end = 1, F(DUR)
     r.image_settings.file_format = "PNG"
-    scene.view_settings.exposure = -0.35
-    for look in ("AgX - Medium High Contrast", "Medium High Contrast"):
+    scene.view_settings.exposure = -0.15
+    for look in ("AgX - Punchy", "Punchy", "AgX - Medium High Contrast"):
         try:
             scene.view_settings.look = look
             break
@@ -550,6 +814,14 @@ def main():
     if mode == "still":
         scene.frame_set(F(1.6))
         scene.render.filepath = os.path.join(out_dir, "still.png")
+        bpy.ops.render.render(write_still=True)
+    elif mode == "face":
+        scene.frame_set(F(0.1))
+        cam.constraints.clear()
+        cam.animation_data_clear()
+        cam.location = (0.0, -0.9, 0.98)
+        cam.rotation_euler = (math.radians(90), 0, 0)
+        scene.render.filepath = os.path.join(out_dir, "face.png")
         bpy.ops.render.render(write_still=True)
     else:
         bpy.ops.render.render(animation=True)
