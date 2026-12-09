@@ -67,3 +67,19 @@ Keep the object count exact: show five apples in the counting reveal. Do not cre
 - Unknown actions, characters outside the shot cast, invalid event timing and unsupported camera moves fail closed.
 - A sample PV-003 shot can express character, prop and camera movement in structured data.
 - Tests must be run in the local project environment before this milestone is called verified.
+
+
+## Renderer implementation update — 9 Dec 2026
+
+The local HyperFrames composition layer now consumes each shot's normalized `animation` object:
+
+- Character movement: look-at, head tilt, nod, head shake, wave, point, walk-in/out, jump, hop, sit/stand, laugh, gasp, sneeze, sniff and dance-bounce.
+- Expressions: supported expression labels trigger a simple eye/face emphasis animation on the procedural placeholder puppet.
+- Props: supported prop IDs receive a visible emoji prop node and can roll, bounce, pop in/out, slide in or fall over.
+- Camera: push-in, pull-out, pan, tilt and follow-action apply a shot-level camera transform.
+- Existing entrance, idle breathing and dialogue mouth movement remain as baseline behaviour.
+- Legacy scripts without animation instructions retain their previous basic entrance/idle behaviour.
+
+This is the first executable movement layer, not final character art. The procedural placeholder characters remain visibly labelled and are not eligible for owner review as a finished episode. Custom approved SVG puppets are loaded as artwork; detailed facial/limb rig compatibility still needs a defined SVG layer contract and tests.
+
+New renderer tests cover character action timelines, prop rolling, expression emphasis and legacy fallback. They have been committed but not run in a live project environment yet.
