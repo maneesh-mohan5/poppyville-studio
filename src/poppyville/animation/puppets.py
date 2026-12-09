@@ -80,7 +80,7 @@ HUMANS: dict[str, dict[str, Any]] = {
     "oliver": {"heads": 4.5, "skin": SKIN["medium"], "shirt": "#1F7A7A", "bottom": ("trousers", "#C8B48A"),
                "shoes": "#7A5232", "width": 1.18, "hair": "short_wavy", "beard": True, "eye": 0.17, "brow": 9},
     "emma": {"heads": 4.3, "skin": SKIN["light"], "shirt": "#E8503A", "bottom": ("trousers", "#4F78B0"),
-             "shoes": "#F4F1EA", "width": 0.98, "hair": "ponytail", "earrings": True, "lashes": True, "eye": 0.18,
+             "shoes": "#F4F1EA", "width": 0.98, "waist": 0.78, "hair": "ponytail", "earrings": True, "lashes": True, "eye": 0.18,
              "brow": 6, "trim": "#FFF4E0"},
     "sophie": {"heads": 3.3, "skin": SKIN["light"], "shirt": "#A98BE0", "bottom": ("shorts", "#2E3B66"),
                "shoes": "#FFFFFF", "laces": "#7B4FC9", "width": 0.86, "hair": "pigtails", "star": True,
@@ -119,10 +119,6 @@ def _human(cid: str, s: dict[str, Any]) -> tuple[str, dict[str, Any]]:
 
     out.append(f'<ellipse cx="{cx}" cy="{feet - 2}" rx="{tw * 0.95:.0f}" ry="{shoe_h * 0.6:.0f}" fill="url(#{PFX}-shadow)"/>')
 
-    # back hair (long hair / ponytail sits behind the body)
-    if s["hair"] == "ponytail":
-        out.append(f'<g id="{PFX}-hairback"><path d="M{cx - r * 0.95:.0f},{hy:.0f} C{cx - r * 1.05:.0f},{hy + r * 1.5:.0f} '
-                   f'{cx - r * 0.2:.0f},{hy + r * 1.9:.0f} {cx - r * 0.05:.0f},{hy + r * 1.2:.0f} Z" fill="{d.soft(HAIR, 0.18)}"/></g>')
 
     # legs
     leg_top = hip - leg_t * 0.3
@@ -136,8 +132,10 @@ def _human(cid: str, s: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         cover = {"trousers": 1.0, "dungarees": 0.55, "shorts": 0.42}[kind]
         g.append(f'<rect x="{lx - leg_t * 0.56:.1f}" y="{leg_top:.1f}" width="{leg_t * 1.12:.1f}" '
                  f'height="{leg_len * cover:.1f}" rx="{leg_t * 0.45:.1f}" fill="{d.soft(bcol)}"/>')
-        g.append(f'<ellipse cx="{lx + sx * leg_t * 0.18:.1f}" cy="{feet - shoe_h * 0.45:.1f}" rx="{leg_t * 0.82:.1f}" '
-                 f'ry="{shoe_h * 0.62:.1f}" fill="{d.soft(s["shoes"], 0.2, -0.3)}"/>')
+        sxc = lx + sx * leg_t * 0.15
+        g.append(f'<path d="M{sxc - leg_t * 0.8:.1f},{feet - 4:.1f} Q{sxc - leg_t * 0.85:.1f},{feet - shoe_h * 1.15:.1f} {sxc:.1f},{feet - shoe_h * 1.15:.1f} '
+                 f'Q{sxc + leg_t * 0.9:.1f},{feet - shoe_h * 1.1:.1f} {sxc + leg_t * 0.85:.1f},{feet - 4:.1f} Z" fill="{d.soft(s["shoes"], 0.25, -0.3)}"/>'
+                 f'<rect x="{sxc - leg_t * 0.85:.1f}" y="{feet - 9:.1f}" width="{leg_t * 1.7:.1f}" height="9" rx="4.5" fill="#EFE9DD"/>')
         if s.get("laces"):
             g.append(f'<path d="M{lx - leg_t * 0.3:.1f},{feet - shoe_h * 0.7:.1f} h{leg_t * 0.6:.1f}" '
                      f'stroke="{s["laces"]}" stroke-width="5" stroke-linecap="round"/>')
@@ -146,8 +144,17 @@ def _human(cid: str, s: dict[str, Any]) -> tuple[str, dict[str, Any]]:
 
     # torso
     body = [f'<g id="{PFX}-torso">']
-    body.append(f'<rect x="{cx - tw / 2:.1f}" y="{neck - 4:.1f}" width="{tw:.1f}" height="{hip - neck + leg_t * 0.5:.1f}" '
-                f'rx="{tw * 0.36:.1f}" fill="{d.soft(shirt)}"/>')
+    nk_w = r * (0.34 if adult else 0.3)
+    body.append(f'<rect x="{cx - nk_w / 2:.1f}" y="{hy + r * 0.6:.1f}" width="{nk_w:.1f}" height="{neck - hy - r * 0.5:.1f}" '
+                f'rx="{nk_w * 0.4:.1f}" fill="{shade(skin, -0.16)}"/>')
+    waist = tw * s.get("waist", 0.9) / 2
+    top_y, bot_y, sw = neck - 2, hip + leg_t * 0.5, tw / 2
+    body.append(f'<path d="M{cx - sw:.1f},{top_y + tw * 0.28:.1f} Q{cx - sw:.1f},{top_y:.1f} {cx - sw * 0.55:.1f},{top_y:.1f} '
+                f'L{cx + sw * 0.55:.1f},{top_y:.1f} Q{cx + sw:.1f},{top_y:.1f} {cx + sw:.1f},{top_y + tw * 0.28:.1f} '
+                f'L{cx + waist:.1f},{bot_y - tw * 0.12:.1f} Q{cx + waist:.1f},{bot_y:.1f} {cx + waist * 0.7:.1f},{bot_y:.1f} '
+                f'L{cx - waist * 0.7:.1f},{bot_y:.1f} Q{cx - waist:.1f},{bot_y:.1f} {cx - waist:.1f},{bot_y - tw * 0.12:.1f} Z" '
+                f'fill="{d.soft(shirt)}"/>')
+    body.append(f'<ellipse cx="{cx:.1f}" cy="{top_y + 4:.1f}" rx="{nk_w * 0.9:.1f}" ry="{tw * 0.05:.1f}" fill="#000" opacity="0.12"/>')
     if kind == "dungarees":
         by = neck + (hip - neck) * 0.38
         body.append(f'<rect x="{cx - tw * 0.5:.1f}" y="{by:.1f}" width="{tw:.1f}" height="{hip - by + leg_t * 0.55:.1f}" '
@@ -190,7 +197,10 @@ def _human(cid: str, s: dict[str, Any]) -> tuple[str, dict[str, Any]]:
                  f'rx="{arm_t * 0.55:.1f}" fill="{d.soft(shirt)}" transform="rotate({-sx * 9} {ax:.1f} {sh_y:.1f})"/>')
         hx = ax + sx * arm_len * 0.156
         hyy = sh_y + arm_len * 0.97
-        g.append(f'<circle cx="{hx:.1f}" cy="{hyy:.1f}" r="{arm_t * (0.7 if adult else 0.62):.1f}" fill="{d.soft(skin)}"/>')
+        hr = arm_t * (0.62 if adult else 0.56)
+        g.append(f'<ellipse cx="{hx:.1f}" cy="{hyy + hr * 0.15:.1f}" rx="{hr * 0.85:.1f}" ry="{hr * 1.05:.1f}" fill="{d.soft(skin)}"/>'
+                 f'<ellipse cx="{hx - sx * hr * 0.7:.1f}" cy="{hyy - hr * 0.1:.1f}" rx="{hr * 0.3:.1f}" ry="{hr * 0.5:.1f}" '
+                 f'fill="{d.soft(skin)}" transform="rotate({sx * 25} {hx - sx * hr * 0.7:.1f} {hyy - hr * 0.1:.1f})"/>')
         g.append("</g>")
         out.append("".join(g))
 
@@ -198,8 +208,10 @@ def _human(cid: str, s: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     pivots["head"] = [cx, round(neck, 1)]
     head = [f'<g id="{PFX}-head">']
     for sx in (-1, 1):                                      # ears
-        head.append(f'<ellipse cx="{cx + sx * r * 0.93:.1f}" cy="{hy + r * 0.1:.1f}" rx="{r * 0.16:.1f}" ry="{r * 0.22:.1f}" '
-                    f'fill="{d.soft(skin)}"/>')
+        head.append(f'<ellipse cx="{cx + sx * r * 0.87:.1f}" cy="{hy + r * 0.12:.1f}" rx="{r * 0.11:.1f}" ry="{r * 0.16:.1f}" '
+                    f'fill="{d.soft(skin)}"/>'
+                    f'<ellipse cx="{cx + sx * r * 0.88:.1f}" cy="{hy + r * 0.13:.1f}" rx="{r * 0.05:.1f}" ry="{r * 0.08:.1f}" '
+                    f'fill="{shade(skin, -0.15)}"/>')
     if s.get("earrings"):
         for sx in (-1, 1):
             head.append(f'<circle cx="{cx + sx * r * 0.95:.1f}" cy="{hy + r * 0.3:.1f}" r="{r * 0.05:.1f}" fill="#E7B53C"/>')
@@ -207,10 +219,13 @@ def _human(cid: str, s: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     head.append(f'<ellipse cx="{cx}" cy="{hy:.1f}" rx="{r * 0.9 * jaw:.1f}" ry="{r * 0.95:.1f}" fill="{d.soft(skin, 0.28, -0.18)}"/>')
     head.append(_hair_front(s["hair"], cx, hy, r, d))
     if s.get("beard"):
-        head.append(f'<path d="M{cx - r * 0.82:.1f},{hy + r * 0.05:.1f} Q{cx - r * 0.78:.1f},{hy + r * 0.92:.1f} {cx:.1f},{hy + r * 0.98:.1f} '
-                    f'Q{cx + r * 0.78:.1f},{hy + r * 0.92:.1f} {cx + r * 0.82:.1f},{hy + r * 0.05:.1f} '
-                    f'Q{cx + r * 0.6:.1f},{hy + r * 0.62:.1f} {cx:.1f},{hy + r * 0.6:.1f} '
-                    f'Q{cx - r * 0.6:.1f},{hy + r * 0.62:.1f} {cx - r * 0.82:.1f},{hy + r * 0.05:.1f} Z" fill="{d.soft(HAIR, 0.15)}"/>')
+        head.append(f'<path d="M{cx - r * 0.84:.1f},{hy + r * 0.12:.1f} Q{cx - r * 0.8:.1f},{hy + r * 0.9:.1f} {cx:.1f},{hy + r * 1.0:.1f} '
+                    f'Q{cx + r * 0.8:.1f},{hy + r * 0.9:.1f} {cx + r * 0.84:.1f},{hy + r * 0.12:.1f} '
+                    f'Q{cx + r * 0.72:.1f},{hy + r * 0.5:.1f} {cx + r * 0.42:.1f},{hy + r * 0.66:.1f} '
+                    f'Q{cx:.1f},{hy + r * 0.78:.1f} {cx - r * 0.42:.1f},{hy + r * 0.66:.1f} '
+                    f'Q{cx - r * 0.72:.1f},{hy + r * 0.5:.1f} {cx - r * 0.84:.1f},{hy + r * 0.12:.1f} Z" fill="{d.soft(HAIR, 0.22)}"/>'
+                    f'<path d="M{cx - r * 0.3:.1f},{hy + r * 0.47:.1f} Q{cx:.1f},{hy + r * 0.36:.1f} {cx + r * 0.3:.1f},{hy + r * 0.47:.1f}" '
+                    f'fill="none" stroke="{HAIR}" stroke-width="{r * 0.09:.1f}" stroke-linecap="round"/>')
     head.append(_face(cx, hy, r, skin, s, d))
     head.append("</g>")
     out.append("".join(head))
@@ -222,39 +237,51 @@ def _human(cid: str, s: dict[str, Any]) -> tuple[str, dict[str, Any]]:
 
 
 def _hair_front(style: str, cx: float, hy: float, r: float, d: _Defs) -> str:
-    hair = d.soft(HAIR, 0.2)
-    top = hy - r * 0.95
-    if style == "short_wavy":
-        return (f'<path d="M{cx - r * 0.88:.1f},{hy - r * 0.05:.1f} C{cx - r * 1.0:.1f},{top - r * 0.15:.1f} {cx + r * 1.0:.1f},{top - r * 0.2:.1f} '
-                f'{cx + r * 0.88:.1f},{hy - r * 0.05:.1f} C{cx + r * 0.7:.1f},{hy - r * 0.45:.1f} {cx + r * 0.3:.1f},{hy - r * 0.6:.1f} '
-                f'{cx:.1f},{hy - r * 0.52:.1f} C{cx - r * 0.3:.1f},{hy - r * 0.66:.1f} {cx - r * 0.7:.1f},{hy - r * 0.45:.1f} '
-                f'{cx - r * 0.88:.1f},{hy - r * 0.05:.1f} Z" fill="{hair}"/>')
-    if style == "ponytail":
-        return (f'<path d="M{cx - r * 0.9:.1f},{hy + r * 0.1:.1f} C{cx - r * 1.02:.1f},{top - r * 0.2:.1f} {cx + r * 1.02:.1f},{top - r * 0.2:.1f} '
-                f'{cx + r * 0.9:.1f},{hy + r * 0.1:.1f} C{cx + r * 0.6:.1f},{hy - r * 0.5:.1f} {cx - r * 0.2:.1f},{hy - r * 0.62:.1f} '
-                f'{cx - r * 0.9:.1f},{hy + r * 0.1:.1f} Z" fill="{hair}"/>'
-                f'<ellipse cx="{cx - r * 0.78:.1f}" cy="{hy + r * 0.55:.1f}" rx="{r * 0.17:.1f}" ry="{r * 0.12:.1f}" fill="{d.soft("#E5A92E")}"/>')
-    if style == "pigtails":
-        out = [f'<path d="M{cx - r * 0.9:.1f},{hy:.1f} C{cx - r * 1.0:.1f},{top - r * 0.2:.1f} {cx + r * 1.0:.1f},{top - r * 0.2:.1f} '
-               f'{cx + r * 0.9:.1f},{hy:.1f} L{cx + r * 0.75:.1f},{hy - r * 0.38:.1f} L{cx - r * 0.75:.1f},{hy - r * 0.38:.1f} Z" fill="{hair}"/>']
-        for sx in (-1, 1):                                    # braided pigtails + lavender ribbons
-            bx = cx + sx * r * 0.98
-            out.append(f'<path d="M{bx - sx * r * 0.08:.1f},{hy + r * 0.25:.1f} l{sx * r * 0.16:.1f},-{r * 0.16:.1f} l{sx * r * 0.14:.1f},{r * 0.2:.1f} '
-                       f'l{-sx * r * 0.12:.1f},{r * 0.12:.1f} Z" fill="{d.soft("#A98BE0")}"/>')
+    """Hair as a cap that wraps the whole top of the skull, a style-specific hairline, and a soft shine."""
+    hair = d.soft(HAIR, 0.24, -0.1)
+
+    def P(x: float, y: float) -> str:          # point relative to the head centre, in head radii
+        return f"{cx + r * x:.1f},{hy + r * y:.1f}"
+
+    def cap(hairline: str, side_y: float = 0.05, width: float = 0.95) -> str:
+        return (f'<path d="M{P(-width, side_y)} A{r * width:.1f} {r * 1.04:.1f} 0 0 1 {P(width, side_y)} {hairline} Z" '
+                f'fill="{hair}"/>')
+
+    def shine(y: float = -0.72) -> str:
+        return (f'<path d="M{P(-0.5, y + 0.12)} Q{P(-0.1, y - 0.12)} {P(0.35, y + 0.02)}" fill="none" stroke="#FFFFFF" '
+                f'stroke-opacity="0.28" stroke-width="{r * 0.07:.1f}" stroke-linecap="round"/>')
+
+    if style == "short_wavy":                   # Oliver: short, wavy, a little tousled on top
+        line = (f"C{P(0.86, -0.3)} {P(0.6, -0.5)} {P(0.35, -0.46)} C{P(0.15, -0.58)} {P(-0.1, -0.48)} {P(-0.3, -0.55)} "
+                f"C{P(-0.55, -0.45)} {P(-0.82, -0.35)} {P(-0.95, 0.05)}")
+        return cap(line, 0.05, 0.95) + shine()
+    if style == "ponytail":                     # Emma: side-swept front, ponytail and mustard scrunchie at one side
+        line = f"C{P(0.9, -0.4)} {P(0.5, -0.66)} {P(0.05, -0.62)} C{P(-0.45, -0.5)} {P(-0.8, -0.2)} {P(-0.95, 0.25)}"
+        tail = (f'<path d="M{P(-0.9, 0.35)} C{P(-1.25, 0.6)} {P(-1.2, 1.3)} {P(-0.85, 1.55)} C{P(-0.95, 1.1)} {P(-0.8, 0.75)} {P(-0.7, 0.5)} Z" '
+                f'fill="{hair}"/>'
+                f'<ellipse cx="{cx - r * 0.9:.1f}" cy="{hy + r * 0.45:.1f}" rx="{r * 0.15:.1f}" ry="{r * 0.11:.1f}" fill="{d.soft("#E5A92E")}"/>')
+        return tail + cap(line, 0.25, 0.97) + shine(-0.75)
+    if style == "pigtails":                     # Sophie: straight fringe, two low braided pigtails with lavender ribbons
+        line = f"L{P(0.9, -0.22)} L{P(0.7, -0.36)} L{P(-0.7, -0.36)} L{P(-0.9, -0.22)}"
+        out = [cap(line, 0.1, 0.95)]
+        for sx in (-1, 1):
+            bx = 0.98 * sx
             for k in range(4):
-                out.append(f'<ellipse cx="{bx + sx * r * 0.07:.1f}" cy="{hy + r * (0.42 + k * 0.2):.1f}" rx="{r * (0.14 - k * 0.015):.1f}" '
-                           f'ry="{r * 0.12:.1f}" fill="{hair}"/>')
-        return "".join(out)
-    if style == "messy_cowlick":
-        spikes = "".join(f"L{cx + r * x:.1f},{hy - r * y:.1f} " for x, y in
-                         ((-0.7, 0.85), (-0.5, 0.78), (-0.35, 1.02), (-0.15, 0.86), (0.05, 1.08), (0.25, 0.88),
-                          (0.45, 1.0), (0.62, 0.8), (0.8, 0.82)))
-        return (f'<path d="M{cx - r * 0.9:.1f},{hy - r * 0.1:.1f} {spikes}L{cx + r * 0.9:.1f},{hy - r * 0.1:.1f} '
-                f'C{cx + r * 0.6:.1f},{hy - r * 0.5:.1f} {cx - r * 0.6:.1f},{hy - r * 0.5:.1f} {cx - r * 0.9:.1f},{hy - r * 0.1:.1f} Z" fill="{hair}"/>'
-                f'<path d="M{cx - r * 0.05:.1f},{top + r * 0.05:.1f} q{r * 0.05:.1f},-{r * 0.35:.1f} {r * 0.3:.1f},-{r * 0.28:.1f}" '
-                f'fill="none" stroke="{HAIR}" stroke-width="{r * 0.1:.1f}" stroke-linecap="round"/>')
-    if style == "single_curl":
-        return (f'<path d="M{cx - r * 0.05:.1f},{top + r * 0.08:.1f} c-{r * 0.02:.1f},-{r * 0.26:.1f} {r * 0.3:.1f},-{r * 0.3:.1f} '
+                out.append(f'<ellipse cx="{cx + r * (bx + sx * 0.06):.1f}" cy="{hy + r * (0.42 + k * 0.19):.1f}" '
+                           f'rx="{r * (0.14 - k * 0.015):.1f}" ry="{r * 0.11:.1f}" fill="{hair}"/>')
+            rx_ = cx + r * (bx + sx * 0.02)
+            out.append(f'<path d="M{rx_:.1f},{hy + r * 0.3:.1f} l{sx * r * 0.18:.1f},{-r * 0.14:.1f} l{0:.1f},{r * 0.28:.1f} Z '
+                       f'M{rx_:.1f},{hy + r * 0.3:.1f} l{-sx * r * 0.18:.1f},{-r * 0.14:.1f} l{0:.1f},{r * 0.28:.1f} Z" '
+                       f'fill="{d.soft("#A98BE0")}"/>')
+        return "".join(out) + shine()
+    if style == "messy_cowlick":                # Leo: short messy hair with a cowlick tuft at the front
+        spikes = " ".join(f"L{P(x, y)}" for x, y in ((0.8, -0.32), (0.62, -0.5), (0.48, -0.38), (0.3, -0.56), (0.12, -0.42),
+                                                     (-0.08, -0.6), (-0.26, -0.44), (-0.44, -0.58), (-0.6, -0.4), (-0.82, -0.3)))
+        lick = (f'<path d="M{P(0.02, -1.0)} q{r * 0.04:.1f},-{r * 0.34:.1f} {r * 0.3:.1f},-{r * 0.26:.1f}" fill="none" '
+                f'stroke="{HAIR}" stroke-width="{r * 0.1:.1f}" stroke-linecap="round"/>')
+        return cap(spikes + f" L{P(-0.95, 0.02)}", 0.02, 0.95) + lick + shine()
+    if style == "single_curl":                  # Max: nearly bald with one soft curl on top
+        return (f'<path d="M{P(-0.05, -0.92)} c-{r * 0.02:.1f},-{r * 0.26:.1f} {r * 0.3:.1f},-{r * 0.3:.1f} '
                 f'{r * 0.26:.1f},-{r * 0.08:.1f} c-{r * 0.02:.1f},{r * 0.1:.1f} -{r * 0.14:.1f},{r * 0.1:.1f} -{r * 0.12:.1f},0" '
                 f'fill="none" stroke="{HAIR}" stroke-width="{r * 0.07:.1f}" stroke-linecap="round"/>')
     return ""
@@ -278,6 +305,8 @@ def _face(cx: float, hy: float, r: float, skin: str, s: dict[str, Any], d: _Defs
                    f'<circle cx="{x + rx * 0.1:.1f}" cy="{ey + ry * 0.14:.1f}" r="{rx * 0.4:.1f}" fill="#120A06"/>'
                    f'<circle cx="{x - rx * 0.18:.1f}" cy="{ey - ry * 0.18:.1f}" r="{rx * 0.24:.1f}" fill="#FFFFFF"/>'
                    f'<circle cx="{x + rx * 0.32:.1f}" cy="{ey + ry * 0.36:.1f}" r="{rx * 0.1:.1f}" fill="#FFFFFF" opacity="0.8"/></g>')
+        out.append(f'<path d="M{x - rx * 1.0:.1f},{ey - ry * 0.15:.1f} Q{x:.1f},{ey - ry * 1.32:.1f} {x + rx * 1.0:.1f},{ey - ry * 0.15:.1f}" '
+                   f'fill="none" stroke="{INK}" stroke-width="{r * 0.025:.1f}" stroke-linecap="round" opacity="0.75"/>')
         if s.get("lashes"):
             out.append(f'<path d="M{x + sx * rx * 0.75:.1f},{ey - ry * 0.65:.1f} l{sx * rx * 0.32:.1f},-{ry * 0.22:.1f}" '
                        f'stroke="{INK}" stroke-width="{r * 0.03:.1f}" stroke-linecap="round"/>')
