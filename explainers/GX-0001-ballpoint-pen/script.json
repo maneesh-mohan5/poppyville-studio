@@ -13,7 +13,8 @@
   "fps": 30,
   "research_file": "explainers/GX-0001-ballpoint-pen/research.json",
   "narrator": {
-    "voice": "to be chosen by the owner (local Kokoro, free)",
+    "voice": "af_heart",
+    "mood": "curious",
     "style": "warm, curious, clear; not rushed"
   },
   "presenter": {
@@ -25,6 +26,7 @@
     {
       "id": "b1",
       "role": "hook",
+      "tone": "excited",
       "start": 0,
       "end": 4,
       "narration": "Every time you write, a tiny metal ball rolls at your pen's tip.",
@@ -44,7 +46,7 @@
       "id": "b2",
       "role": "object",
       "start": 4,
-      "end": 10,
+      "end": 8,
       "narration": "It sits in a little socket, and it's under two millimetres wide.",
       "visual": "Clean studio close-up of a clear plastic ballpoint. The pen turns; the tip enlarges in a magnifier circle, then a 3D cutaway slices the tip open to show the ball cupped in its socket. A ruler bar shows 'under 2 mm'.",
       "camera": "slow orbit, then zoom into the magnifier",
@@ -60,8 +62,8 @@
     {
       "id": "b3",
       "role": "mechanism",
-      "start": 10,
-      "end": 16,
+      "start": 8,
+      "end": 13.5,
       "narration": "Above it, thick oily ink fills a tube, and gravity pulls it down onto the ball.",
       "visual": "Cutaway pulls up the barrel: the ink tube, ink as a glossy dark paste sliding slowly down. A small arrow labelled 'gravity' points down. Dot rides the ink down like a slide.",
       "camera": "tilt down along the ink tube",
@@ -78,8 +80,8 @@
     {
       "id": "b4",
       "role": "mechanism",
-      "start": 16,
-      "end": 23,
+      "start": 13.5,
+      "end": 20.5,
       "narration": "As you write, the ball rolls, coats itself in ink, and spreads it on the paper, like a roll-on deodorant.",
       "visual": "Side-view cutaway: the ball spins; ink coats its upper back, rolls round and is laid as a smooth line on the paper. Split-second inset of a roll-on applicator doing the same motion.",
       "camera": "tracking shot moving with the pen along the paper",
@@ -95,8 +97,8 @@
     {
       "id": "b5",
       "role": "proof",
-      "start": 23,
-      "end": 27,
+      "start": 20.5,
+      "end": 24.5,
       "narration": "It also keeps air away, so the ink doesn't dry inside.",
       "visual": "The ball shown as a doorway: little cartoon air puffs bounce off it, while the ink behind stays glossy and wet. Dot gives a thumbs up.",
       "camera": "gentle pull_back",
@@ -112,7 +114,7 @@
     {
       "id": "b6",
       "role": "takeaway",
-      "start": 27,
+      "start": 24.5,
       "end": 30,
       "narration": "One tiny ball, patented by László Bíró in 1938.",
       "visual": "Pull back to the full pen writing the word 'Bíró 1938' in neat script. Dot bows. Title card: How a ballpoint works.",

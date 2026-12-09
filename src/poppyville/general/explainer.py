@@ -19,6 +19,7 @@ import re
 from typing import Any
 
 from ..quality_control import Report
+from .narrator import check_narrator
 from .research import claim_ids, validate_research
 
 WORD = re.compile(r"[^\W_]+(?:'[^\W_]+)*")   # counts accented names like "Bíró" as one word
@@ -32,6 +33,7 @@ def validate_explainer(script: dict[str, Any], mode: dict[str, Any], kids_cast: 
                        research: dict[str, Any] | None = None) -> Report:
     rep = Report(script.get("video_id", "general script"))
     _check_header(script, mode, rep)
+    check_narrator(script, mode, rep)
     beats = script.get("beats") or []
     if not beats:
         rep.error("E_NO_BEATS", "the script has no beats")

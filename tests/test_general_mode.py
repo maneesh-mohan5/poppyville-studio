@@ -231,3 +231,32 @@ def test_the_ballpoint_pen_prototype_script_passes():
     rep = validate_script(json.loads((d / "script.json").read_text(encoding="utf-8")), ROOT,
                           json.loads((d / "research.json").read_text(encoding="utf-8")))
     assert rep.ok, rep.format()
+
+
+# --- narrator casting (owner rule: Voice A by default, delivery suits the video) ---
+
+def _mode():
+    return load_modes(ROOT)["modes"]["general_explainer"]
+
+
+def test_narrator_defaults_to_voice_a_and_format_mood():
+    from poppyville.general import cast_narrator
+    s = {"format": "quiz", "beats": [{"id": "q1"}, {"id": "q2", "tone": "suspense"}]}
+    c = cast_narrator(s, _mode())
+    assert c["voice"] == "af_heart" and c["mood"] == "excited"
+    assert c["beats"][0]["speed"] > 1.0 and c["beats"][1]["speed"] < 1.0
+
+
+def test_narrator_script_can_pick_another_approved_voice():
+    from poppyville.general import cast_narrator
+    c = cast_narrator({"format": "true_story", "narrator": {"voice": "bm_george"}, "beats": []}, _mode())
+    assert c["voice"] == "bm_george" and c["lang"] == "en-gb" and c["mood"] == "serious"
+
+
+def test_unknown_narrator_voice_or_tone_is_an_error():
+    from poppyville.general.narrator import check_narrator
+    from poppyville.quality_control import Report
+    rep = Report("x")
+    check_narrator({"narrator": {"voice": "someone_famous", "mood": "angry"}, "beats": [{"tone": "shouty"}]}, _mode(), rep)
+    codes = [i.code for i in rep.issues]
+    assert codes.count("E_NARRATOR_MOOD") == 2 and "E_NARRATOR_VOICE" in codes

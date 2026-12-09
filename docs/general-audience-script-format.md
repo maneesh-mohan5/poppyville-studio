@@ -30,6 +30,21 @@ A video is cut into **beats** (short moments of a few seconds). Each beat says:
 - `sfx` - optional sound effects
 - `claims` - which facts from `research.json` this beat relies on
 - `dramatized` + `labelled_illustrative` - a re-enactment must be labelled as illustrative on screen
+- `tone` - optional: change the narrator's mood for just this beat (for example an `excited` hook)
+
+## The narrator's voice
+
+The owner chose **Voice A** (Kokoro `af_heart`, warm female, US) as the main narrator. The delivery changes to
+suit each video:
+
+- The **mood** sets the pace. Each format has a usual mood (a quiz is `excited`, a true story is `serious`,
+  money tips are `calm`). A script can set its own with `"narrator": {"mood": "..."}`.
+- A single beat can change tone with `"tone": "..."`.
+- If a video really needs a different voice, the script can say `"narrator": {"voice": "bm_george"}`. Only the
+  approved voices are allowed: A `af_heart`, B `am_michael`, C `bm_george`.
+
+Moods: `curious`, `excited`, `playful`, `calm`, `serious`, `suspense`. They are listed with their pace in
+`config/content-modes.json`. The checker rejects an unknown voice or mood.
 
 ## Formats and the beats each one needs (in this order)
 

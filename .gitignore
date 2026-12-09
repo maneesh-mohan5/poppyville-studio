@@ -56,3 +56,7 @@ third_party/
 
 # Production working folders (renders, audio, run reports) stay local
 assets/video/
+
+# Generated video files (rebuilt from scripts)
+video/out/
+video/public/GX-*/
