@@ -106,7 +106,7 @@ def face_mat(name):
 
 def iris_mat(name):
     """Iris: dark limbal ring at the edge, warm lighter brown around the pupil, fine radial streaks."""
-    m = mat(name, "#6A4226", rough=0.05, coat=1.0)
+    m = mat(name, "#6A4226", rough=0.4)
     nt = m.node_tree
     b = nt.nodes.get("Principled BSDF")
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -114,7 +114,7 @@ def iris_mat(name):
     nt.links.new(tc.outputs["Object"], sep.inputs[0])
     r2 = nt.nodes.new("ShaderNodeCombineXYZ")
     nt.links.new(sep.outputs["X"], r2.inputs["X"])
-    nt.links.new(sep.outputs["Z"], r2.inputs["Y"])
+    nt.links.new(sep.outputs["Y"], r2.inputs["Y"])     # the iris cap faces local +z
     ln = nt.nodes.new("ShaderNodeVectorMath")
     ln.operation = "LENGTH"
     nt.links.new(r2.outputs[0], ln.inputs[0])
@@ -124,7 +124,11 @@ def iris_mat(name):
     nt.links.new(r2.outputs[0], streak.inputs["Vector"])
     add = nt.nodes.new("ShaderNodeMath")
     add.operation = "ADD"
-    nt.links.new(ln.outputs["Value"], add.inputs[0])
+    lsc = nt.nodes.new("ShaderNodeMath")
+    lsc.operation = "MULTIPLY"
+    lsc.inputs[1].default_value = 1.45     # the iris is a cap of the unit eyeball: radius ~0.69
+    nt.links.new(ln.outputs["Value"], lsc.inputs[0])
+    nt.links.new(lsc.outputs[0], add.inputs[0])
     sc = nt.nodes.new("ShaderNodeMath")
     sc.operation = "MULTIPLY"
     sc.inputs[1].default_value = 0.12
@@ -469,15 +473,14 @@ def build_armature():
 # Animated-feature child proportions: a big, round head with full cheeks, a small chin and large clear eyes.
 H = Vector((0, 0, 0.975))
 RX, RY, RZ = 0.16, 0.152, 0.158
-LID_OPEN = -0.3            # upper-lid rotation when the eye is open (1.3 = closed)
-MOUTH_REST = 0.45          # mouth opening at rest: a small happy smile showing the top teeth
+LID_OPEN = -0.45            # upper-lid rotation when the eye is open (1.3 = closed)
+MOUTH_REST = 0.62          # mouth opening at rest: a small happy smile showing the top teeth
 
 
 # Gentle face sculpt in unit-sphere coordinates (x right, z up, front = -y): (x, z, width, height, amount)
 FACE = [
-    (0.0, -0.17, 0.11, 0.1, 0.13),       # small rounded button nose
     (0.0, 0.0, 0.07, 0.18, 0.012),       # soft bridge
-    (-0.5, -0.3, 0.24, 0.22, 0.05), (0.5, -0.3, 0.24, 0.22, 0.05),         # full round cheeks
+    (-0.5, -0.24, 0.24, 0.2, 0.065), (0.5, -0.24, 0.24, 0.2, 0.065),      # full round apple cheeks
     (0.0, -0.78, 0.2, 0.12, 0.02),       # small soft chin
 ]
 
@@ -515,42 +518,77 @@ def build_head(parent_name, P):
     sphere("headm", tuple(H), (RX, RY, RZ), P["face"], head, seg=192, deform=jaw)
     for sx in (-1, 1):
         sphere(f"ear{sx}", (sx * (RX - 0.006), 0.012, H.z - 0.012), (0.017, 0.024, 0.032), P["skin"], head)
-    # big clear eyes with skin-coloured upper lids that blink
+    # big cartoon eyes: iris and pupil lie on the eyeball; the upper lid and its thick lash line rest over the top
+    # of the iris (as in animated features) and blink
     for sx in (-1, 1):
-        ex, ez = sx * 0.064, H.z - 0.004
-        ey = surf(ex, ez) + 0.033
-        r = 0.042
+        ex, ez = sx * 0.066, H.z - 0.006
+        ey = surf(ex, ez) + 0.034
+        r = 0.044
         eye = empty(f"eye{sx}", (ex, ey, ez), head)
         rig[f"eye{sx}"] = eye
+
+        def on_ball(x, z, rr):
+            return (ex + x * rr, ey - math.sqrt(max(0.0, 1 - x * x - z * z)) * rr, ez + z * rr)
+
         sphere(f"ball{sx}", (ex, ey, ez), (r, r, r), P["white"], eye, seg=64)
-        sphere(f"iris{sx}", (ex, ey - r * 0.9, ez - 0.002), (0.03, 0.009, 0.031), P["iris"], eye, seg=64)
-        sphere(f"pupil{sx}", (ex, ey - r * 0.9 - 0.0062, ez - 0.002), (0.0135, 0.004, 0.014), P["pupil"], eye)
-        sphere(f"spark{sx}", (ex + 0.011, ey - r - 0.006, ez + 0.012), (0.0075, 0.002, 0.0075), P["spark"], eye, seg=24)
-        sphere(f"spark2{sx}", (ex - 0.011, ey - r - 0.005, ez - 0.012), (0.0032, 0.0015, 0.0032), P["spark"], eye, seg=16)
-        lid = sphere(f"lid{sx}", (ex, ey, ez), (r + 0.0015, r + 0.0015, r + 0.0015), P["skin"], eye, seg=64,
-                     keep=lambda c: c.z > 0.3, thick=0.0015)
+        sphere(f"iris{sx}", (ex, ey, ez), (r + 0.0004,) * 3, P["iris"], eye, seg=96, rot=(math.pi / 2, 0, 0),
+               keep=lambda c: c.z > 0.72)
+        sphere(f"pupil{sx}", (ex, ey, ez), (r + 0.001,) * 3, P["pupil"], eye, seg=96, rot=(math.pi / 2, 0, 0),
+               keep=lambda c: c.z > 0.935)
+        sphere(f"spark{sx}", on_ball(0.3, 0.2, r + 0.0016), (0.0068, 0.0012, 0.0068), P["spark"], eye, seg=24)
+        sphere(f"spark2{sx}", on_ball(-0.22, -0.34, r + 0.0016), (0.003, 0.001, 0.003), P["spark"], eye, seg=16)
+        lid = sphere(f"lid{sx}", (ex, ey, ez), (r + 0.0016,) * 3, P["skin"], eye, seg=64,
+                     keep=lambda c: c.z > 0.3, thick=0.0016)
         lid.rotation_euler.x = LID_OPEN
         rig[f"lid{sx}"] = lid
-        # lashes along the lid edge with a little flick at the outer corner (lid local frame, so they blink with it)
-        lash_pts = [(math.sin(a) * 0.97, -math.cos(a) * 0.97 * 0.954, 0.31) for a in (-1.1, -0.5, 0.0, 0.55, 1.1)]
-        lash_pts.append((1.12, -0.3, 0.5))
-        lash = tube(f"lash{sx}", [(p[0] * sx, p[1], p[2]) for p in lash_pts], 0.07, P["lash"],
-                    radii=[0.35, 0.8, 1.0, 1.1, 1.2, 0.5])
+        # thick lash line along the lid edge, sweeping out into a flick at the outer corner (lid local frame)
+        lash_pts = [(math.sin(a) * 0.985, -math.cos(a) * 0.985 * 0.954, 0.3) for a in (-1.15, -0.6, 0.0, 0.6, 1.1)]
+        lash_pts += [(1.08, -0.25, 0.42), (1.2, -0.05, 0.62)]
+        lash = tube(f"lash{sx}", [(p[0] * sx, p[1], p[2]) for p in lash_pts], 0.105, P["lash"],
+                    radii=[0.3, 0.75, 1.0, 1.1, 1.0, 0.7, 0.25])
         lash.parent = lid
         brow_pts = []
-        for k, dz in ((0.028, 0.068), (0.06, 0.08), (0.092, 0.07)):
+        for k, dz in ((0.024, 0.08), (0.058, 0.094), (0.094, 0.078)):
             x, z = sx * k, H.z + dz
-            brow_pts.append((x, surf(x, z) - 0.001, z))
-        rig[f"brow{sx}"] = tube(f"brow{sx}", brow_pts, 0.0045, P["brow"], radii=[0.8, 1.0, 0.55], parent=head)
-    # mouth: a happy D-shaped smile (dark interior, tongue, top teeth) that opens and closes for speech
-    mz = H.z - 0.068
+            brow_pts.append((x, surf(x, z) - 0.002, z))
+        rig[f"brow{sx}"] = tube(f"brow{sx}", brow_pts, 0.0064, P["brow"], radii=[0.85, 1.0, 0.45], parent=head)
+    # small rounded button nose that catches the light
+    nz = H.z - 0.032
+    sphere("nose", (0, surf(0, nz) + 0.011, nz), (0.019, 0.017, 0.014), P["face"], head, seg=48)
+    # a wide, open cartoon smile: crescent-shaped (corners lifted), top teeth, tongue and defined lips, all shaped
+    # to the curve of the face; opens and closes for speech
+    mz = H.z - 0.07
     my = surf(0, mz)
     mouth = empty("mouth", (0, my, mz), head)
     rig["mouth"] = mouth
-    sphere("mouthm", (0, my + 0.003, mz), (0.03, 0.008, 0.024), P["mouth"], mouth, seg=64,
-           keep=lambda c: c.z < 0.05)
-    sphere("tongue", (0, my - 0.001, mz - 0.017), (0.017, 0.006, 0.007), P["tongue"], mouth)
-    sphere("teeth", (0, my - 0.0035, mz - 0.003), (0.021, 0.004, 0.0045), P["white"], mouth)
+    MX, MZ, BEND = 0.044, 0.03, 0.5
+
+    def rest_z(z):   # where a point ends up once the mouth is squashed to its resting opening
+        return mz + (z - mz) * MOUTH_REST
+
+    def shaped(cx, cz, sxs, sys_, szs, bend, front):
+        def f(co):
+            x, y, z = co.x, co.y, co.z + bend * co.x * co.x
+            wy = surf(cx + x * sxs, rest_z(cz + z * szs))
+            k = math.sqrt(max(0.0, 1 - co.x * co.x - co.z * co.z))   # front half lies on the face, back half sinks in
+            return Vector((x, y + k + (wy - my - front) / sys_, z))
+        return f
+
+    sphere("mouthm", (0, my, mz), (MX, 0.01, MZ), P["mouth"], mouth, seg=96,
+           keep=lambda c: c.z < 0.1, deform=shaped(0, mz, MX, 0.01, MZ, BEND, 0.0008))
+    tz, tsx, tsz = mz - 0.003, 0.033, 0.0075
+    sphere("teeth", (0, my, tz), (tsx, 0.004, tsz), P["white"], mouth, seg=64,
+           deform=shaped(0, tz, tsx, 0.004, tsz, BEND * MZ / tsz * (tsx / MX) ** 2, 0.0012))
+    gz, gsx, gsz = mz - 0.021, 0.024, 0.011
+    sphere("tongue", (0, my, gz), (gsx, 0.005, gsz), P["tongue"], mouth, seg=48,
+           deform=shaped(0, gz, gsx, 0.005, gsz, BEND * MZ / gsz * (gsx / MX) ** 2, 0.001))
+    us = [i / 10 for i in range(-9, 10)]
+    top = [(u * MX, mz + MZ * (0.1 + BEND * u * u)) for u in us]
+    bot = [(u * MX, mz + MZ * (-math.sqrt(1 - u * u) + BEND * u * u)) for u in us]
+    tube("lip_top", [(x, surf(x, rest_z(z)) - 0.0012, z) for x, z in top], 0.0019, P["lip"],
+         radii=[0.4 + 0.6 * math.sin(math.pi * (i + 1) / 20) for i in range(len(us))], parent=mouth)
+    tube("lip_bot", [(x, surf(x, rest_z(z)) - 0.0016, z - 0.001) for x, z in bot], 0.0028, P["lip"],
+         radii=[0.3 + 0.7 * math.sin(math.pi * (i + 1) / 20) for i in range(len(us))], parent=mouth)
     mouth.scale = (1, 1, MOUTH_REST)
     build_hair(head, P)
     return rig
@@ -677,14 +715,14 @@ def build_sophie():
         "skin": mat("skin", "#EBC1A0", rough=0.42, sss=0.35),
         "blush": mat("blush", "#E8AC95", rough=0.5, sss=0.3),
         "hair": hair_mat("hair", "#3A2215"),
-        "brow": mat("brow", "#3A2418", rough=0.6),
+        "brow": mat("brow", "#2E1C12", rough=0.6),
         "lash": mat("lash", "#140D0A", rough=0.5),
-        "white": mat("eyewhite", "#F7F3EE", rough=0.08, coat=0.5),
+        "white": mat("eyewhite", "#F7F3EE", rough=0.35),
         "iris": iris_mat("iris"),
         "face": face_mat("face"),
-        "pupil": mat("pupil", "#0E0A08", rough=0.05, coat=1.0),
+        "pupil": mat("pupil", "#0E0A08", rough=0.45),
         "spark": mat("spark", "#FFFFFF", emit=8.0),
-        "lip": mat("lip", "#A4524E", rough=0.4),
+        "lip": mat("lip", "#C76E6E", rough=0.35, sss=0.3),
         "mouth": mat("mouth", "#4A1418", rough=0.5),
         "tongue": mat("tongue", "#D9707A", rough=0.35, sss=0.3),
         "band": mat("band", "#9B7FE0", rough=0.45, coat=0.3),
