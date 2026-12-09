@@ -93,6 +93,19 @@ def test_normalizer_adds_defaults(episode):
     assert normalized["shots"][0]["animation"]["beats"] == []
 
 
+def test_normalizer_adds_defaults_to_nested_scene_shots():
+    episode = {"scenes": [{"shots": [{"start": 0, "end": 2}]}]}
+    normalized = normalize_animation_spec(episode)
+    animation = normalized["scenes"][0]["shots"][0]["animation"]
+    assert animation["camera"]["move"] == "static"
+    assert animation["mood"] == "warm_playful"
+
+
+def test_unknown_mood_is_rejected(episode):
+    episode["shots"][0]["animation"]["mood"] = "chaotic"
+    assert any("unknown mood" in issue.message for issue in validate_animation_spec(episode))
+
+
 def test_normalizer_fails_closed(episode):
     episode["shots"][0]["animation"]["camera"]["move"] = "shake_everywhere"
     with pytest.raises(ValueError):
