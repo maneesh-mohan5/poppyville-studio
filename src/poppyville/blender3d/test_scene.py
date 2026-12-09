@@ -56,6 +56,112 @@ def mat(name, colour, rough=0.5, sss=0.0, coat=0.0, emit=0.0, sheen=0.0, bump=0.
     return m
 
 
+def face_mat(name):
+    """Skin with fine texture, soft cheek blush and pinker lips (masks in the head's own unit coordinates)."""
+    m = mat(name, "#E7B994", rough=0.45, sss=0.32, bump=0.025, bump_scale=900)
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    colour = lin("#E7B994")
+
+    def spot(centre, radius, squash=(1, 1, 1)):
+        mp = nt.nodes.new("ShaderNodeVectorMath")
+        mp.operation = "MULTIPLY"
+        mp.inputs[1].default_value = squash
+        nt.links.new(tc.outputs["Object"], mp.inputs[0])
+        dist = nt.nodes.new("ShaderNodeVectorMath")
+        dist.operation = "DISTANCE"
+        dist.inputs[1].default_value = tuple(c * s for c, s in zip(centre, squash))
+        nt.links.new(mp.outputs[0], dist.inputs[0])
+        rng = nt.nodes.new("ShaderNodeMapRange")
+        rng.inputs["From Min"].default_value = 0.0
+        rng.inputs["From Max"].default_value = radius
+        rng.inputs["To Min"].default_value = 1.0
+        rng.inputs["To Max"].default_value = 0.0
+        rng.interpolation_type = "SMOOTHSTEP"
+        nt.links.new(dist.outputs["Value"], rng.inputs["Value"])
+        return rng.outputs["Result"]
+
+    prev = None
+    for centre, radius, squash, tint, strength in (
+            ((-0.5, -0.78, -0.32), 0.33, (1, 1, 1), "#E5927E", 0.45),
+            ((0.5, -0.78, -0.32), 0.33, (1, 1, 1), "#E5927E", 0.45),
+            ((0.0, -0.93, -0.48), 0.2, (1, 1, 2.6), "#C9736C", 0.75)):
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        f = nt.nodes.new("ShaderNodeMath")
+        f.operation = "MULTIPLY"
+        f.inputs[1].default_value = strength
+        nt.links.new(spot(centre, radius, squash), f.inputs[0])
+        nt.links.new(f.outputs[0], mix.inputs[0])
+        if prev is None:
+            mix.inputs[6].default_value = colour
+        else:
+            nt.links.new(prev, mix.inputs[6])
+        mix.inputs[7].default_value = lin(tint)
+        prev = mix.outputs[2]
+    nt.links.new(prev, b.inputs["Base Color"])
+    return m
+
+
+def iris_mat(name):
+    """Iris: dark limbal ring at the edge, warm lighter brown around the pupil, fine radial streaks."""
+    m = mat(name, "#6A4226", rough=0.05, coat=1.0)
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs[0])
+    r2 = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(sep.outputs["X"], r2.inputs["X"])
+    nt.links.new(sep.outputs["Z"], r2.inputs["Y"])
+    ln = nt.nodes.new("ShaderNodeVectorMath")
+    ln.operation = "LENGTH"
+    nt.links.new(r2.outputs[0], ln.inputs[0])
+    streak = nt.nodes.new("ShaderNodeTexNoise")
+    streak.inputs["Scale"].default_value = 18
+    streak.inputs["Detail"].default_value = 4
+    nt.links.new(r2.outputs[0], streak.inputs["Vector"])
+    add = nt.nodes.new("ShaderNodeMath")
+    add.operation = "ADD"
+    nt.links.new(ln.outputs["Value"], add.inputs[0])
+    sc = nt.nodes.new("ShaderNodeMath")
+    sc.operation = "MULTIPLY"
+    sc.inputs[1].default_value = 0.12
+    nt.links.new(streak.outputs["Fac"], sc.inputs[0])
+    nt.links.new(sc.outputs[0], add.inputs[1])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = 0.35, lin("#B07A42")
+    els[1].position, els[1].color = 1.02, lin("#24140B")
+    e = els.new(0.72)
+    e.color = lin("#6E4425")
+    nt.links.new(add.outputs[0], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def strand_mat(name):
+    """Material for strand hair: darker roots, slightly lighter warm tips, per-strand variation."""
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    _bsdf_inputs(b, {"Roughness": 0.36, "Coat Weight": 0.15, "Sheen Weight": 0.2})
+    info = nt.nodes.new("ShaderNodeHairInfo")
+    add = nt.nodes.new("ShaderNodeMath")
+    add.operation = "MULTIPLY_ADD"
+    add.inputs[1].default_value = 0.25
+    nt.links.new(info.outputs["Random"], add.inputs[0])
+    nt.links.new(info.outputs["Intercept"], add.inputs[2])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    els[0].color = lin("#1B110C")
+    els[1].position, els[1].color = 1.1, lin("#5A3826")
+    nt.links.new(add.outputs[0], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
 def hair_mat(name, colour):
     """Hair: glossy with fine strand grooves (wave bands used as a bump) and subtle lighter streaks."""
     m = mat(name, colour, rough=0.38, coat=0.25, sheen=0.3)
@@ -385,32 +491,53 @@ H = Vector((0, 0, 0.975))
 RX, RY, RZ = 0.148, 0.145, 0.165
 
 
+# Face sculpt in unit-sphere coordinates (x right, z up, front = -y): (x, z, width, height, amount)
+FACE = [
+    (0.0, -0.2, 0.09, 0.12, 0.17),       # nose tip
+    (0.0, 0.0, 0.06, 0.2, 0.045),       # nose bridge
+    (-0.1, -0.25, 0.055, 0.05, 0.025), (0.1, -0.25, 0.055, 0.05, 0.025),     # nostril wings
+    (-0.37, 0.04, 0.17, 0.13, -0.05), (0.37, 0.04, 0.17, 0.13, -0.05),       # eye sockets
+    (-0.36, 0.33, 0.2, 0.07, 0.02), (0.36, 0.33, 0.2, 0.07, 0.02),           # brow ridge
+    (-0.48, -0.3, 0.18, 0.18, 0.045), (0.48, -0.3, 0.18, 0.18, 0.045),       # round cheeks
+    (0.0, -0.41, 0.15, 0.05, 0.024),    # upper lip
+    (0.0, -0.56, 0.12, 0.05, 0.03),     # lower lip
+    (-0.2, -0.48, 0.05, 0.05, -0.014), (0.2, -0.48, 0.05, 0.05, -0.014),     # mouth corners
+    (0.0, -0.8, 0.18, 0.12, 0.035),     # chin
+]
+
+
+def face_disp(x, y, z):
+    if y >= 0:
+        return 0.0
+    return (y * y) * sum(a * math.exp(-((x - cx) / w) ** 2 - ((z - cz) / h) ** 2) for cx, cz, w, h, a in FACE)
+
+
 def jaw(co):
-    """Unit-sphere deform: taper the lower face toward a softer, narrower chin."""
+    """Unit-sphere deform: softer narrower chin, then the sculpted features."""
     x, y, z = co
+    d = 1 + face_disp(x, y, z)
     if z < 0:
         x *= 1 - 0.24 * (-z) ** 1.5
         y *= 1 - 0.06 * (-z) ** 2
-    return Vector((x, y, z))
+    return Vector((x * d, y * d, z * d))
 
 
 def surf(x, z, off=0.0):
-    """Front surface y of the head at world (x, z), pushed out by off."""
+    """Front surface y of the (sculpted) head at world (x, z), pushed out by off."""
     uz = (z - H.z) / RZ
     f = 1 - 0.24 * (-uz) ** 1.5 if uz < 0 else 1.0
     g = 1 - 0.06 * uz ** 2 if uz < 0 else 1.0
     ux = x / (RX * f)
     r = max(0.0, 1 - ux * ux - uz * uz)
-    return -(RY * g * math.sqrt(r)) - off
+    uy = -math.sqrt(r)
+    return -(RY * g * math.sqrt(r)) * (1 + face_disp(ux, uy, uz)) - off
 
 
 def build_head(parent_name, P):
     head = empty(parent_name, (0, 0, 0.845))
     rig = {"head": head}
-    sphere("headm", tuple(H), (RX, RY, RZ), P["skin"], head, seg=96, deform=jaw)
-    sphere("nose", (0, surf(0, H.z - 0.03) + 0.004, H.z - 0.03), (0.016, 0.012, 0.013), P["skin"], head)
+    sphere("headm", tuple(H), (RX, RY, RZ), P["face"], head, seg=192, deform=jaw)
     for sx in (-1, 1):
-        x, z = sx * 0.086, H.z - 0.04
         sphere(f"ear{sx}", (sx * (RX - 0.004), 0.01, H.z - 0.01), (0.018, 0.026, 0.034), P["skin"], head)
     # eyes with real upper lids that blink
     for sx in (-1, 1):
@@ -436,7 +563,7 @@ def build_head(parent_name, P):
         for k, dz in ((0.022, 0.054), (0.05, 0.064), (0.078, 0.056)):
             x, z = sx * k, H.z + dz
             brow_pts.append((x, surf(x, z) - 0.002, z))
-        rig[f"brow{sx}"] = tube(f"brow{sx}", brow_pts, 0.0042, P["brow"], radii=[0.7, 1.0, 0.6], parent=head)
+        rig[f"brow{sx}"] = tube(f"brow{sx}", brow_pts, 0.0034, P["brow"], radii=[0.7, 1.0, 0.6], parent=head)
     # mouth: soft smile line and an inner mouth that opens for speech
     lip = []
     for x, dz in ((-0.032, -0.07), (-0.016, -0.079), (0.0, -0.082), (0.016, -0.079), (0.032, -0.07)):
@@ -453,6 +580,87 @@ def build_head(parent_name, P):
     return rig
 
 
+def _push_out(p, c, rad):
+    q = p - c
+    e = math.sqrt((q.x / rad[0]) ** 2 + (q.y / rad[1]) ** 2 + (q.z / rad[2]) ** 2)
+    return c + q / e if e < 1 else p
+
+
+def _collide(p):
+    p = _push_out(p, H, (RX + 0.007, RY + 0.007, RZ + 0.007))
+    p = _push_out(p, Vector((0, 0, 0.73)), (0.205, 0.125, 0.065))      # shoulders
+    p = _push_out(p, Vector((0, 0.0, 0.63)), (0.14, 0.11, 0.2))         # upper back / chest
+    return p
+
+
+def strand_hair(head, material, guides=260, children=24, n=16):
+    """~6000 hair strands: guide strands flow away from a middle part over the head, collide with head and shoulders,
+    then fall in soft waves; child strands clump around each guide and taper together at the tips."""
+    rng = random.Random(11)
+    to_cap = Quaternion((1, 0, 0), 0.72)
+
+    def scalp_dir():
+        while True:
+            u = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized()
+            if (to_cap @ u).z > 0.03:
+                return u
+
+    def on_head(u, off=0.004):
+        return H + Vector((u.x * (RX + off), u.y * (RY + off), u.z * (RZ + off)))
+
+    def grow(root, sx, length, phase, amp):
+        seg = length / (n - 1)
+        p, pts = root.copy(), [root.copy()]
+        for k in range(1, n):
+            top = max(0.0, (p.z - (H.z + 0.02)) / RZ)
+            if p.y < -0.03:                                   # in front: sweep sideways and back, off the face
+                d = Vector((sx * 1.2, 0.55, -0.6))
+            else:
+                d = Vector((sx * (0.9 * top + 0.12), 0.12, -1.0))
+            p = p + d.normalized() * seg
+            if p.z < H.z - 0.02:                              # soft waves below the crown
+                w = amp * (math.sin(phase + k * 0.95) - math.sin(phase + (k - 1) * 0.95))
+                p += Vector((w * 0.7 * sx, w * 0.5, 0))
+            p = _collide(p)
+            pts.append(p.copy())
+        return pts
+
+    curves = []
+    for _ in range(guides):
+        u = scalp_dir()
+        sx = 1 if u.x >= 0 else -1
+        back = max(0.0, u.y)
+        length = 0.34 + 0.12 * back + rng.uniform(0, 0.05)
+        g = grow(on_head(u), sx, length, rng.uniform(0, 6.3), rng.uniform(0.008, 0.016))
+        curves.append(g)
+        for _c in range(children):
+            v = (u + Vector((rng.gauss(0, 0.05), rng.gauss(0, 0.05), rng.gauss(0, 0.05)))).normalized()
+            if (to_cap @ v).z < 0.0 or (1 if v.x >= 0 else -1) != sx:
+                continue
+            off = on_head(v) - g[0]
+            jit = Vector((rng.gauss(0, 0.002), rng.gauss(0, 0.002), rng.gauss(0, 0.002)))
+            keep = n - rng.choice((0, 0, 0, 1, 2, 3))
+            curves.append([_collide(g[k] + off * (1 - 0.7 * k / (n - 1)) + jit * (k / (n - 1)))
+                           for k in range(keep)])
+    hc = bpy.data.hair_curves.new("hair")
+    hc.add_curves([len(c) for c in curves])
+    flat, radius = [], []
+    for c in curves:
+        for k, p in enumerate(c):
+            flat.extend(p)
+            radius.append(0.00075 * (1 - 0.65 * k / (len(c) - 1)))
+    hc.attributes["position"].data.foreach_set("vector", flat)
+    if "radius" not in hc.attributes:
+        hc.attributes.new("radius", "FLOAT", "POINT")
+    hc.attributes["radius"].data.foreach_set("value", radius)
+    o = bpy.data.objects.new("hair", hc)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(material)
+    _parent(o, head)
+    print(f"strand hair: {len(curves)} strands")
+    return o
+
+
 def build_hair(head, P):
     """Long wavy hair with a middle part: a scalp layer plus ~27 tapered locks, and a headband."""
     hair = P["hair"]
@@ -460,20 +668,7 @@ def build_hair(head, P):
     sphere("scalp", tuple(H + Vector((0, 0.006, 0.004))), (RX + 0.012, 0.163, 0.174), hair, head, seg=96,
            rot=(-0.72, 0, 0), keep=lambda c: c.z > -0.02, thick=0.008)
 
-    for i, a in enumerate(range(78, 284, 8)):
-        ar = math.radians(a)
-        d = Vector((math.sin(ar), -math.cos(ar), 0))
-        perp = Vector((-d.y, d.x, 0))
-        phase = RNG.uniform(0, 6.28)
-        pts, radii = [], []
-        for k in range(7):
-            z = H.z + 0.06 - k * 0.055
-            out = 0.97 + 0.02 * k + (0.03 if k > 1 else 0)
-            wv = 0.014 * math.sin(k * 1.5 + phase)
-            p = Vector((0, 0, z)) + Vector((d.x * RX * out, d.y * RY * out, 0)) + perp * wv
-            pts.append(tuple(p))
-            radii.append((0.9, 1.1, 1.1, 1.0, 0.85, 0.6, 0.25)[k])
-        tube(f"lock{i}", pts, 0.034 + RNG.uniform(-0.004, 0.004), hair, radii, head)
+    strand_hair(head, P["strands"])
     bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.06, major_segments=96, minor_segments=16,
                                      location=tuple(H + Vector((0, 0.035, 0.0))), rotation=(math.radians(72), 0, 0))
     band = bpy.context.active_object
@@ -496,10 +691,12 @@ def build_sophie():
         "lid": mat("lid", "#DFAE88", rough=0.45, sss=0.25),
         "blush": mat("blush", "#E8AC95", rough=0.5, sss=0.3),
         "hair": hair_mat("hair", "#2A1A12"),
-        "brow": mat("brow", "#2E1D14", rough=0.6),
+        "brow": mat("brow", "#3A261A", rough=0.7),
         "lash": mat("lash", "#140D0A", rough=0.5),
         "white": mat("eyewhite", "#F7F3EE", rough=0.08, coat=0.5),
-        "iris": mat("iris", "#6A4226", rough=0.05, coat=1.0),
+        "iris": iris_mat("iris"),
+        "face": face_mat("face"),
+        "strands": strand_mat("strands"),
         "pupil": mat("pupil", "#0E0A08", rough=0.05, coat=1.0),
         "spark": mat("spark", "#FFFFFF", emit=8.0),
         "lip": mat("lip", "#A4524E", rough=0.4),
@@ -796,6 +993,11 @@ def setup_render(out_dir, percent):
             except Exception:
                 pass
     r = scene.render
+    for attr, val in (("hair_type", "STRIP"), ("hair_subdiv", 1)):
+        try:
+            setattr(r, attr, val)
+        except Exception:
+            pass
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, percent
     r.fps = FPS
     scene.frame_start, scene.frame_end = 1, F(DUR)
