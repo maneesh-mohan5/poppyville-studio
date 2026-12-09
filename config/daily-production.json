@@ -1,0 +1,61 @@
+{
+  "enabled": false,
+  "mode": "local_only",
+  "schedule": {
+    "frequency": "daily",
+    "time": null,
+    "timezone": "Asia/Kolkata",
+    "scheduler": "claude_code_desktop_local"
+  },
+  "episode": {
+    "count_per_run": 1,
+    "duration_seconds": {
+      "minimum": 30,
+      "maximum": 45
+    },
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 24,
+    "language": "en"
+  },
+  "providers": {
+    "script_model": "existing_claude_subscription",
+    "voice": "local_kokoro",
+    "music": "project_procedural",
+    "sound_effects": "project_procedural",
+    "animation": "hyperframes_local",
+    "assembly": "ffmpeg_local",
+    "network_generation_fallbacks": false
+  },
+  "publishing": {
+    "enabled": false,
+    "require_owner_approval": true,
+    "allow_upload": false,
+    "allow_schedule": false,
+    "allow_public_visibility": false
+  },
+  "spending": {
+    "additional_budget_usd": 0,
+    "paid_api_calls_allowed": false,
+    "auto_recharge_allowed": false,
+    "hosted_rendering_allowed": false
+  },
+  "resource_policy": {
+    "low_memory_profile": true,
+    "max_parallel_media_jobs": 1,
+    "musicgen_enabled": false,
+    "large_local_video_models_enabled": false,
+    "fail_if_required_assets_missing": true
+  },
+  "output": {
+    "review_ready_only": true,
+    "commit_media_to_git": false,
+    "keep_models_out_of_git": true
+  },
+  "notes": [
+    "Configuration is intentionally disabled until local setup and a supervised pilot are verified.",
+    "Daily local jobs require Claude Desktop running and the computer awake.",
+    "A local 2D/2.5D puppet workflow is the initial target; this is not full generative 3D video.",
+    "The existing Claude subscription allowance is used for script decisions; daily use is subject to plan limits."
+  ]
+}

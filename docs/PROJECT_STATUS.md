@@ -39,3 +39,31 @@
 - No paid API, credits, subscription or spend without explicit approval.
 - No public distribution without approval of the exact final asset.
 - No credentials or private tokens in Git.
+
+## Owner-approved daily local production initiative (8 Dec 2026)
+
+The owner has now authorised one complete automated production run per day, with manual review before any publishing. This supersedes the earlier on-demand-only production boundary.
+
+A dedicated branch, `feature/daily-local-production`, contains:
+- `docs/daily-production-architecture.md`: end-to-end local architecture, scheduling constraints, safety/spend gates and acceptance criteria.
+- `docs/daily-production-task-prompt.md`: copy-ready instructions for a Claude Code Desktop **local** scheduled task.
+- `config/daily-production.json`: local-only production settings; deliberately disabled pending setup and a supervised pilot.
+- `.claude/skills/pv-daily-production/SKILL.md`: orchestration skill with fail-closed behavior.
+- Updated `CLAUDE.md` and `docs/free-production-pipeline.md` to reflect the owner's new decision.
+
+### Important limitations
+- This is a phase-gated implementation plan and Claude Code configuration, not a working end-to-end video generator yet.
+- The existing script validator, storyboard builder and animatic renderer are working; full animation, local dialogue generation, procedural music/SFX, final assembly and full-media QC remain to be implemented and tested.
+- Initial target is local 2D/2.5D puppet animation using HyperFrames, Kokoro local TTS and FFmpeg. It is not premium generative 3D.
+- The recorded laptop has an i5-9300H and 8 GB RAM; GPU/VRAM is unknown. Avoid large local video/audio models and run media jobs sequentially.
+- Claude Desktop local scheduled tasks require Claude Desktop running and the laptop awake. The owner's existing Claude subscription allowance is subject to usage limits.
+- No additional paid API, credits, subscriptions, hosted rendering or spend. No upload, scheduling or publication; exact final asset must be reviewed by the owner.
+- Do not enable `config/daily-production.json` until a complete supervised pilot passes.
+
+### Next engineering gates
+1. Install and verify local HyperFrames, Kokoro and FFmpeg on the owner's Windows machine.
+2. Create and approve consistent character/location puppet assets.
+3. Implement procedural audio, scene rendering, final assembly and QC.
+4. Render one full pilot and measure RAM, time, visual quality and voice suitability.
+5. Only then enable the local daily schedule.
+

@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from ..editing import build_captions
+from ..animation.spec import normalize_animation_spec
 
 W, H = 1080, 1920
 COLOURS = {"oliver": "#1F7A7A", "emma": "#E8503A", "sophie": "#A98BE0", "leo": "#5BB8E8", "max": "#FFC83D",
@@ -85,6 +86,9 @@ SCENE_CSS = """
   background:rgba(0,0,0,.6);border-radius:28px;padding:16px 24px;line-height:1.2}
 .pv-mark{position:absolute;left:130px;right:130px;top:200px;text-align:center;font-size:26px;font-weight:800;color:#E8503A;letter-spacing:1px}
 .pv-shot{position:absolute;left:130px;bottom:200px;font-size:22px;color:#555}
+.pv-prop{position:absolute;left:50%;top:48%;font-size:100px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.15));transform:translate(-50%,-50%)}
+.pv-eye{transform-origin:50% 50%}
+.pv-mouth{transform-origin:50% 50%}
 """
 
 
@@ -109,6 +113,15 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
     lines = _local_lines(ep, sh)
     ost = sh.get("on_screen_text")
     ost_text = "  ".join(str(x).split(" (")[0] for x in ost) if isinstance(ost, list) else (str(ost).split(" (")[0] if ost else "")
+    animation = sh.get("animation") or {}
+    prop_nodes = []
+    prop_icons = {"apple":"🍎","apple_1":"🍎","apple_2":"🍎","apple_3":"🍎","apple_4":"🍎","apple_5":"🍎",
+                  "ball":"⚽","book":"📘","cup":"🥤","plate":"🍽️","spoon":"🥄","toy":"🧸",
+                  "watering_can":"🪴","flower":"🌼","leaf":"🍃","snack":"🍪","backpack":"🎒","soap_bubbles":"🫧"}
+    for pi, event in enumerate(animation.get("actions", [])):
+        prop = event.get("prop")
+        if prop:
+            prop_nodes.append(f'<div id="{sid}-prop-{pi}" class="pv-prop" data-layout-ignore>{prop_icons.get(prop, "⭐")}</div>')
     caps = "".join(
         f'<div id="{sid}-cap{k}" class="clip pv-cap" data-start="{max(0, ln["start"]):.3f}" '
         f'data-duration="{max(0.2, min(dur, ln["end"]) - max(0, ln["start"])):.3f}" data-track-index="3">'
@@ -121,7 +134,7 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
 <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}">
   <div id="{sid}-sky" class="pv-sky" style="height:{horizon * 100:.0f}%;background:{top}"></div>
   <div id="{sid}-ground" class="pv-ground" style="height:{(1 - horizon) * 100:.0f}%;background:{bottom}"></div>
-  <div id="{sid}-cam" style="position:absolute;inset:0">{''.join(puppets)}</div>
+  <div id="{sid}-cam" style="position:absolute;inset:0">{''.join(puppets)}{''.join(prop_nodes)}</div>
   {f'<div id="{sid}-ost" class="pv-ost" style="color:{COLOURS.get(chars[0], "#E8503A") if chars else "#E8503A"}">{_esc(ost_text)}</div>' if ost_text else ''}
   {caps}
   <div id="{sid}-mark" class="pv-mark" data-layout-ignore>{'' if all_approved else 'TECH TEST · PLACEHOLDER ART · NOT AN EPISODE'}</div>
@@ -130,7 +143,7 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
 <script>
 const tl = gsap.timeline({{ paused: true }});
 tl.fromTo("#{sid}-cam", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {dur}, ease: "sine.inOut", transformOrigin: "50% 80%" }}, 0);
-{_acting_js(sid, chars, lines, dur, bool(ost_text))}
+{_acting_js(sid, chars, lines, dur, bool(ost_text), animation)}
 window.__timelines["{sid}"] = tl;
 </script>
 </template>
@@ -138,25 +151,89 @@ window.__timelines["{sid}"] = tl;
     return body, all_approved
 
 
-def _acting_js(sid: str, chars: list[str], lines: list[dict[str, Any]], dur: float, has_ost: bool) -> str:
-    js = []
+def _acting_js(sid: str, chars: list[str], lines: list[dict[str, Any]], dur: float,
+               has_ost: bool, animation: dict[str, Any] | None = None) -> str:
+    """Translate shot instructions into deterministic GSAP motion."""
+    animation = animation or {}
+    js: list[str] = []
     for i, cid in enumerate(chars):
         sel = f"#{sid}-{cid}"
-        # entrance with a little squash, then idle breathing; offsets differ per character
         js.append(f'tl.fromTo("{sel}", {{ y: 40, scaleY: 0.92 }}, {{ y: 0, scaleY: 1, duration: 0.35, ease: "back.out(2)" }}, {0.05 * i:.2f});')
         t = 0.5 + 0.13 * i
         while t + 0.8 < dur:
             js.append(f'tl.to("{sel}", {{ scaleY: 1.025, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1, transformOrigin: "50% 100%" }}, {t:.2f});')
             t += 1.6 + 0.2 * (i % 3)
         for ln in lines:
-            if ln["speaker"] != cid:
-                continue
-            a, b = max(0.0, ln["start"]), min(dur - 0.05, ln["end"])
-            k = a
-            while k + 0.16 < b:  # mouth flaps while speaking
-                js.append(f'tl.to("{sel}-mouth", {{ scaleY: 3.2, duration: 0.08, yoyo: true, repeat: 1 }}, {k:.2f});')
-                k += 0.22
-            js.append(f'tl.to("{sel}-head", {{ rotation: 4, duration: 0.25, yoyo: true, repeat: 1 }}, {a:.2f});')
+            if ln["speaker"] == cid:
+                a, b = max(0.0, ln["start"]), min(dur - 0.05, ln["end"])
+                k = a
+                while k + 0.16 < b:
+                    js.append(f'tl.to("{sel}-mouth", {{ scaleY: 3.2, duration: 0.08, yoyo: true, repeat: 1 }}, {k:.2f});')
+                    k += 0.22
+                js.append(f'tl.to("{sel}-head", {{ rotation: 4, duration: 0.25, yoyo: true, repeat: 1 }}, {a:.2f});')
+
+    motion = {
+        "look_at": {"rotation": 5, "duration": .35, "yoyo": True, "repeat": 1},
+        "head_tilt": {"rotation": 12, "duration": .3, "yoyo": True, "repeat": 1},
+        "nod": {"rotation": 8, "duration": .18, "yoyo": True, "repeat": 3},
+        "shake_head": {"rotation": 13, "duration": .12, "yoyo": True, "repeat": 5},
+        "wave": {"rotation": -18, "duration": .18, "yoyo": True, "repeat": 5},
+        "point": {"x": 26, "duration": .25, "yoyo": True, "repeat": 1},
+        "walk_in": {"x": 70, "duration": .8, "ease": "power2.out"},
+        "walk_out": {"x": -90, "duration": .8, "ease": "power2.in"},
+        "run_in_place": {"y": -18, "duration": .16, "yoyo": True, "repeat": 5},
+        "jump": {"y": -100, "duration": .28, "yoyo": True, "repeat": 1},
+        "small_hop": {"y": -48, "duration": .2, "yoyo": True, "repeat": 1},
+        "sit_down": {"y": 30, "scaleY": .88, "duration": .35},
+        "stand_up": {"y": -30, "scaleY": 1, "duration": .35},
+        "laugh": {"rotation": 4, "scale": 1.04, "duration": .16, "yoyo": True, "repeat": 5},
+        "gasp": {"scale": 1.08, "duration": .2, "yoyo": True, "repeat": 1},
+        "sneeze": {"rotation": -8, "scale": .94, "duration": .12, "yoyo": True, "repeat": 3},
+        "sniff": {"x": 10, "duration": .18, "yoyo": True, "repeat": 2},
+        "dance_bounce": {"y": -24, "rotation": 7, "duration": .22, "yoyo": True, "repeat": 5},
+        "idle_breathe": {"scaleY": 1.025, "duration": .6, "yoyo": True, "repeat": 2}
+    }
+    expression_scale = {"happy": 1.2, "excited": 1.7, "surprised": 2.0, "worried": .7,
+                        "sad": .7, "sleepy": .55, "laughing": 1.5, "guilty": .8,
+                        "proud": 1.25, "confused": 1.1, "curious": 1.15, "disappointed": .75}
+    for index, event in enumerate(animation.get("actions", [])):
+        at = max(0.0, float(event.get("start", 0)))
+        finish = min(dur, float(event.get("end", dur)))
+        if finish <= at:
+            continue
+        cid, action, prop = event.get("character"), event.get("action"), event.get("prop")
+        if cid in chars and action in motion:
+            props = dict(motion[action])
+            props["duration"] = min(float(props.get("duration", .3)), finish - at)
+            js.append(f'tl.to("#{sid}-{cid}", {json.dumps(props)}, {at:.3f});')
+        if cid in chars and event.get("expression") in expression_scale:
+            scale = expression_scale[event["expression"]]
+            js.append(f'tl.to("#{sid}-{cid}-head .pv-eye", {{scaleY:{scale:.2f}, duration:.12, yoyo:true, repeat:1}}, {at:.3f});')
+        if prop:
+            selector = f"#{sid}-prop-{index}"
+            if action == "roll":
+                js.append(f'tl.fromTo("{selector}", {{x:260, rotation:0, opacity:0}}, {{x:-260, rotation:360, opacity:1, duration:{finish-at:.3f}, ease:"none"}}, {at:.3f});')
+            elif action == "bounce":
+                js.append(f'tl.fromTo("{selector}", {{y:90}}, {{y:-90, duration:{min(.35,finish-at):.3f}, yoyo:true, repeat:3}}, {at:.3f});')
+            elif action in {"pop_in", "slide_in"}:
+                js.append(f'tl.fromTo("{selector}", {{scale:0, opacity:0}}, {{scale:1, opacity:1, duration:{min(.35,finish-at):.3f}, ease:"back.out(2)"}}, {at:.3f});')
+            elif action == "pop_out":
+                js.append(f'tl.to("{selector}", {{scale:0, opacity:0, duration:{min(.25,finish-at):.3f}}}, {at:.3f});')
+            elif action == "fall_over":
+                js.append(f'tl.to("{selector}", {{rotation:80, y:100, duration:{finish-at:.3f}}}, {at:.3f});')
+
+    camera = (animation.get("camera") or {}).get("move", "static")
+    camera_motion = {
+        "push_in": {"scale": 1.12, "duration": dur, "transformOrigin": "50% 60%"},
+        "pull_out": {"scale": .92, "duration": dur, "transformOrigin": "50% 60%"},
+        "pan_left": {"x": -70, "duration": dur},
+        "pan_right": {"x": 70, "duration": dur},
+        "tilt_up": {"y": -55, "duration": dur},
+        "tilt_down": {"y": 55, "duration": dur},
+        "follow_action": {"x": 24, "duration": dur, "yoyo": True, "repeat": 1}
+    }
+    if camera in camera_motion:
+        js.append(f'tl.to("#{sid}-cam", {json.dumps(camera_motion[camera])}, 0);')
     if has_ost:
         js.append(f'tl.fromTo("#{sid}-ost", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }}, 0.2);')
     return "\n".join(js)
@@ -164,7 +241,8 @@ def _acting_js(sid: str, chars: list[str], lines: list[dict[str, Any]], dur: flo
 
 def build_project(ep: dict[str, Any], bible: dict[str, Any], locations: dict[str, Any], root: Path, out_dir: Path,
                   audio: dict[str, Any] | None = None, fps: int = 24) -> dict[str, Any]:
-    """Write the HyperFrames project. `audio` may hold paths: music, sfx, and a list of voice line entries."""
+    """Write the HyperFrames project. audio may hold paths: music, sfx, and voice lines."""
+    ep = normalize_animation_spec(ep)
     if out_dir.exists():
         shutil.rmtree(out_dir)
     (out_dir / "compositions").mkdir(parents=True)
