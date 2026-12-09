@@ -248,6 +248,23 @@ def cmd_style_prompts(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_puppets(args: argparse.Namespace) -> int:
+    from .animation.lab import write_lab
+    from .animation.puppets import write_candidates
+    for f in write_candidates(_root()):
+        print(f"wrote {f}")
+    print(f"wrote {write_lab(_root())}  (open it in a browser to watch every puppet act)")
+    print("These are CANDIDATES. Nothing is approved until the owner runs: python -m poppyville approve-puppet <id>")
+    return 0
+
+
+def cmd_approve_puppet(args: argparse.Namespace) -> int:
+    from .animation.puppets import approve_puppet
+    for cid in args.ids:
+        print(f"approved {approve_puppet(_root(), cid)} (owner decision)")
+    return 0
+
+
 def cmd_produce(args: argparse.Namespace) -> int:
     from .production import BLOCKED, produce
     res = produce(_resolve(args.file), _root(), tech_test=args.tech_test)
@@ -334,6 +351,12 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("style-prompts", help="write an art-style exploration prompt sheet for one character")
     s.add_argument("--character", default="sophie")
     s.set_defaults(fn=cmd_style_prompts)
+
+    sub.add_parser("puppets", help="(re)generate the soft-3D candidate puppets and the puppet lab preview page"
+                   ).set_defaults(fn=cmd_puppets)
+    s = sub.add_parser("approve-puppet", help="OWNER ONLY: approve reviewed candidate puppets for real episodes")
+    s.add_argument("ids", nargs="+")
+    s.set_defaults(fn=cmd_approve_puppet)
 
     s = sub.add_parser("produce", help="local production run: voices, music, animation, final MP4 and QC (never uploads)")
     s.add_argument("file")

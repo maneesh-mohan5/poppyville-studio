@@ -1,0 +1,46 @@
+{
+  "kind": "human",
+  "viewBox": [
+    600,
+    1000
+  ],
+  "pivots": {
+    "leg-l": [
+      244.5,
+      614.3
+    ],
+    "leg-r": [
+      355.5,
+      614.3
+    ],
+    "arm-l": [
+      185.4,
+      253.2
+    ],
+    "arm-r": [
+      414.6,
+      253.2
+    ],
+    "head": [
+      300.0,
+      225.6
+    ]
+  },
+  "parts": [
+    "head",
+    "torso",
+    "arm-l",
+    "arm-r",
+    "leg-l",
+    "leg-r",
+    "mouth",
+    "mouth-open",
+    "lid-l",
+    "lid-r",
+    "brow-l",
+    "brow-r"
+  ],
+  "character": "emma",
+  "style": "soft-3d",
+  "status": "CANDIDATE - owner approval required"
+}

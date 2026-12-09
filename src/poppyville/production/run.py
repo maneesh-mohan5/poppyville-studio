@@ -41,7 +41,8 @@ def hyperframes_cmd() -> list[str] | None:
         cli = base / "scripts" / "plugin-cli.mjs"
         if cli.is_file() and shutil.which("node"):
             return ["node", str(cli)]
-    return ["npx", "hyperframes"] if shutil.which("npx") else None
+    npx = shutil.which("npx")  # full path: on Windows this is npx.cmd, which subprocess cannot find by bare name
+    return [npx, "hyperframes"] if npx else None
 
 
 def _run(cmd: list[str], cwd: Path, timeout: int) -> subprocess.CompletedProcess[str]:
@@ -101,7 +102,8 @@ def produce(script: Path, root: Path, tech_test: bool = False, synth=None, rende
     stage("music_sfx", True, {"music_sha256": music["sha256"], "sfx_placed": len(sfx["placed"]), "needs_foley": sfx["needs_foley"]})
 
     meta = build_project(ep, bible, locs, root, work / "hyperframes",
-                         audio={"music": music["file"], "sfx": sfx["file"], "voices": voices})
+                         audio={"music": music["file"], "sfx": sfx["file"], "voices": voices},
+                         use_candidates=tech_test)
     art_ok = meta["approved_character_art"]
     stage("composition", True, meta)
     if not art_ok and not tech_test:

@@ -1,0 +1,61 @@
+{
+  "kind": "dog",
+  "viewBox": [
+    800,
+    600
+  ],
+  "pivots": {
+    "tail": [
+      175,
+      330
+    ],
+    "head": [
+      560,
+      300
+    ],
+    "leg-bl": [
+      235,
+      400
+    ],
+    "leg-bl2": [
+      290,
+      400
+    ],
+    "leg-fl": [
+      470,
+      400
+    ],
+    "leg-fl2": [
+      525,
+      400
+    ],
+    "ear-l": [
+      530,
+      200
+    ],
+    "ear-r": [
+      625,
+      135
+    ]
+  },
+  "parts": [
+    "head",
+    "torso",
+    "tail",
+    "ear-l",
+    "ear-r",
+    "leg-bl",
+    "leg-bl2",
+    "leg-fl",
+    "leg-fl2",
+    "mouth",
+    "mouth-open",
+    "lid-l",
+    "lid-r",
+    "brow-l",
+    "brow-r"
+  ],
+  "character": "charlie",
+  "style": "soft-3d",
+  "status": "CANDIDATE - owner approval required"
+}

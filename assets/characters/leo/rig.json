@@ -1,0 +1,46 @@
+{
+  "kind": "human",
+  "viewBox": [
+    600,
+    1000
+  ],
+  "pivots": {
+    "leg-l": [
+      246.8,
+      592.6
+    ],
+    "leg-r": [
+      353.2,
+      592.6
+    ],
+    "arm-l": [
+      196.3,
+      379.0
+    ],
+    "arm-r": [
+      403.7,
+      379.0
+    ],
+    "head": [
+      300.0,
+      342.7
+    ]
+  },
+  "parts": [
+    "head",
+    "torso",
+    "arm-l",
+    "arm-r",
+    "leg-l",
+    "leg-r",
+    "mouth",
+    "mouth-open",
+    "lid-l",
+    "lid-r",
+    "brow-l",
+    "brow-r"
+  ],
+  "character": "leo",
+  "style": "soft-3d",
+  "status": "CANDIDATE - owner approval required"
+}

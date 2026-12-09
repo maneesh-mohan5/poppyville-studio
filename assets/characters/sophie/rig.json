@@ -1,0 +1,46 @@
+{
+  "kind": "human",
+  "viewBox": [
+    600,
+    1000
+  ],
+  "pivots": {
+    "leg-l": [
+      254.8,
+      578.0
+    ],
+    "leg-r": [
+      345.2,
+      578.0
+    ],
+    "arm-l": [
+      211.9,
+      342.4
+    ],
+    "arm-r": [
+      388.1,
+      342.4
+    ],
+    "head": [
+      300.0,
+      311.6
+    ]
+  },
+  "parts": [
+    "head",
+    "torso",
+    "arm-l",
+    "arm-r",
+    "leg-l",
+    "leg-r",
+    "mouth",
+    "mouth-open",
+    "lid-l",
+    "lid-r",
+    "brow-l",
+    "brow-r"
+  ],
+  "character": "sophie",
+  "style": "soft-3d",
+  "status": "CANDIDATE - owner approval required"
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "human",
+  "viewBox": [
+    600,
+    1000
+  ],
+  "pivots": {
+    "leg-l": [
+      231.9,
+      626.0
+    ],
+    "leg-r": [
+      368.1,
+      626.0
+    ],
+    "arm-l": [
+      167.4,
+      457.6
+    ],
+    "arm-r": [
+      432.6,
+      457.6
+    ],
+    "head": [
+      300.0,
+      411.3
+    ]
+  },
+  "parts": [
+    "head",
+    "torso",
+    "arm-l",
+    "arm-r",
+    "leg-l",
+    "leg-r",
+    "mouth",
+    "mouth-open",
+    "lid-l",
+    "lid-r",
+    "brow-l",
+    "brow-r"
+  ],
+  "character": "max",
+  "style": "soft-3d",
+  "status": "CANDIDATE - owner approval required"
+}

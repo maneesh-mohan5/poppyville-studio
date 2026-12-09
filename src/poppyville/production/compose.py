@@ -17,6 +17,8 @@ from pathlib import Path
 from typing import Any
 
 from ..editing import build_captions
+from ..animation import rig_motion as rm
+from ..animation.puppets import inline as inline_puppet, load_rig
 from ..animation.spec import normalize_animation_spec
 
 W, H = 1080, 1920
@@ -35,6 +37,15 @@ def approved_puppet(root: Path, cid: str) -> Path | None:
     return p if p.is_file() else None
 
 
+def puppet_art(root: Path, cid: str, use_candidates: bool = False) -> tuple[Path | None, bool]:
+    """(art file, owner-approved?). Candidate art is only used when asked (tech tests) and never counts as approved."""
+    art = approved_puppet(root, cid)
+    if art is not None:
+        return art, True
+    cand = root / "assets" / "characters" / cid / "puppet-candidate.svg"
+    return (cand, False) if use_candidates and cand.is_file() else (None, False)
+
+
 def _esc(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -51,9 +62,9 @@ def _puppet_html(cid: str, name: str, x: float, height_pct: int, idx: int, prefi
     w = h * (0.55 if cid not in ANIMALS else 1.3)
     col = COLOURS.get(cid, "#888")
     base = f"left:{x - w / 2:.0f}px;bottom:560px;width:{w:.0f}px;height:{h:.0f}px"
-    if art is not None:
-        return (f'<div id="{prefix}-{cid}" class="pv-char" style="{base}">'
-                f'<img id="{prefix}-{cid}-art" src="assets/characters/{cid}/puppet.svg" style="width:100%;height:100%;object-fit:contain"/></div>')
+    if art is not None:   # rigged SVG, inlined so the animator can move its parts
+        svg = inline_puppet(art.read_text(encoding="utf-8"), f"{prefix}-{cid}")
+        return f'<div id="{prefix}-{cid}" class="pv-char pv-rigged" style="{base}">{svg}</div>'
     if cid in ANIMALS:
         body = (f'<div class="pv-abody" style="background:{col}"></div>'
                 f'<div id="{prefix}-{cid}-head" class="pv-ahead" style="background:{col}">'
@@ -93,7 +104,7 @@ SCENE_CSS = """
 
 
 def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible: dict[str, Any],
-               locations: dict[str, Any], root: Path) -> tuple[str, bool]:
+               locations: dict[str, Any], root: Path, use_candidates: bool = False) -> tuple[str, bool]:
     sid = "s" + sh["shot_id"].replace("-", "_")
     dur = round(float(sh["end"]) - float(sh["start"]), 3)
     loc = locations.get(sc.get("location") or ep["location"], {})
@@ -103,12 +114,15 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
     heights = {k: c.get("relative_height_pct", 50) for k, c in bible["characters"].items()}
     all_approved = True
     puppets = []
+    rigs: dict[str, dict[str, Any]] = {}
     scale = min(1.0, (3 / max(1, len(chars))) ** 0.6)
     left, right = 140, W - 140  # keep the cast inside the action-safe area
     for i, cid in enumerate(chars):
         x = left + (right - left) * (i + 1) / (len(chars) + 1)
-        art = approved_puppet(root, cid)
-        all_approved &= art is not None
+        art, ok = puppet_art(root, cid, use_candidates)
+        all_approved &= ok
+        if art is not None:
+            rigs[cid] = load_rig(root, cid) or {}
         puppets.append(_puppet_html(cid, names.get(cid, cid), x, heights.get(cid, 50), i, sid, art, scale))
     lines = _local_lines(ep, sh)
     ost = sh.get("on_screen_text")
@@ -137,13 +151,13 @@ def scene_html(ep: dict[str, Any], sh: dict[str, Any], sc: dict[str, Any], bible
   <div id="{sid}-cam" style="position:absolute;inset:0">{''.join(puppets)}{''.join(prop_nodes)}</div>
   {f'<div id="{sid}-ost" class="pv-ost" style="color:{COLOURS.get(chars[0], "#E8503A") if chars else "#E8503A"}">{_esc(ost_text)}</div>' if ost_text else ''}
   {caps}
-  <div id="{sid}-mark" class="pv-mark" data-layout-ignore>{'' if all_approved else 'TECH TEST · PLACEHOLDER ART · NOT AN EPISODE'}</div>
+  <div id="{sid}-mark" class="pv-mark" data-layout-ignore>{'' if all_approved else ('TECH TEST · CANDIDATE ART (NOT APPROVED) · NOT AN EPISODE' if rigs else 'TECH TEST · PLACEHOLDER ART · NOT AN EPISODE')}</div>
   <div id="{sid}-shot" class="pv-shot" data-layout-ignore>{_esc(sh["shot_id"])} · {loc_name} · {_esc(sh.get("shot_type", ""))}</div>
 </div>
 <script>
 const tl = gsap.timeline({{ paused: true }});
 tl.fromTo("#{sid}-cam", {{ scale: 1.0 }}, {{ scale: 1.06, duration: {dur}, ease: "sine.inOut", transformOrigin: "50% 80%" }}, 0);
-{_acting_js(sid, chars, lines, dur, bool(ost_text), animation)}
+{_acting_js(sid, chars, lines, dur, bool(ost_text), animation, rigs)}
 window.__timelines["{sid}"] = tl;
 </script>
 </template>
@@ -152,13 +166,22 @@ window.__timelines["{sid}"] = tl;
 
 
 def _acting_js(sid: str, chars: list[str], lines: list[dict[str, Any]], dur: float,
-               has_ost: bool, animation: dict[str, Any] | None = None) -> str:
+               has_ost: bool, animation: dict[str, Any] | None = None,
+               rigs: dict[str, dict[str, Any]] | None = None) -> str:
     """Translate shot instructions into deterministic GSAP motion."""
     animation = animation or {}
+    rigs = rigs or {}
     js: list[str] = []
     for i, cid in enumerate(chars):
         sel = f"#{sid}-{cid}"
         js.append(f'tl.fromTo("{sel}", {{ y: 40, scaleY: 0.92 }}, {{ y: 0, scaleY: 1, duration: 0.35, ease: "back.out(2)" }}, {0.05 * i:.2f});')
+        if rigs.get(cid, {}).get("pivots"):      # rigged puppet: real blinks, breathing, tail and lip-flap
+            p, rig = f"{sid}-{cid}", rigs[cid]
+            js += rm.prepare(p) + rm.blinks(p, dur, seed=i) + rm.idle(p, rig, dur, seed=i)
+            for ln in lines:
+                if ln["speaker"] == cid:
+                    js += rm.talk(p, max(0.0, ln["start"]), min(dur - 0.05, ln["end"]))
+            continue
         t = 0.5 + 0.13 * i
         while t + 0.8 < dur:
             js.append(f'tl.to("{sel}", {{ scaleY: 1.025, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1, transformOrigin: "50% 100%" }}, {t:.2f});')
@@ -202,11 +225,18 @@ def _acting_js(sid: str, chars: list[str], lines: list[dict[str, Any]], dur: flo
         if finish <= at:
             continue
         cid, action, prop = event.get("character"), event.get("action"), event.get("prop")
-        if cid in chars and action in motion:
+        rig = rigs.get(cid, {}) if cid in chars else {}
+        if rig.get("pivots"):
+            if action:
+                js += rm.action(f"{sid}-{cid}", rig, action, at, finish)
+            if event.get("expression"):
+                js += rm.expression(f"{sid}-{cid}", rig, event["expression"], at, finish)
+        body_level = action in {"walk_in", "walk_out", "run_in_place", "jump", "small_hop", "sit_down", "stand_up", "dance_bounce"}
+        if cid in chars and action in motion and (not rig.get("pivots") or body_level):
             props = dict(motion[action])
             props["duration"] = min(float(props.get("duration", .3)), finish - at)
             js.append(f'tl.to("#{sid}-{cid}", {json.dumps(props)}, {at:.3f});')
-        if cid in chars and event.get("expression") in expression_scale:
+        if cid in chars and not rig.get("pivots") and event.get("expression") in expression_scale:
             scale = expression_scale[event["expression"]]
             js.append(f'tl.to("#{sid}-{cid}-head .pv-eye", {{scaleY:{scale:.2f}, duration:.12, yoyo:true, repeat:1}}, {at:.3f});')
         if prop:
@@ -240,7 +270,7 @@ def _acting_js(sid: str, chars: list[str], lines: list[dict[str, Any]], dur: flo
 
 
 def build_project(ep: dict[str, Any], bible: dict[str, Any], locations: dict[str, Any], root: Path, out_dir: Path,
-                  audio: dict[str, Any] | None = None, fps: int = 24) -> dict[str, Any]:
+                  audio: dict[str, Any] | None = None, fps: int = 24, use_candidates: bool = False) -> dict[str, Any]:
     """Write the HyperFrames project. audio may hold paths: music, sfx, and voice lines."""
     ep = normalize_animation_spec(ep)
     if out_dir.exists():
@@ -251,7 +281,7 @@ def build_project(ep: dict[str, Any], bible: dict[str, Any], locations: dict[str
     for sc in ep["scenes"]:
         for sh in sc["shots"]:
             sid = "s" + sh["shot_id"].replace("-", "_")
-            body, ok = scene_html(ep, sh, sc, bible, locations, root)
+            body, ok = scene_html(ep, sh, sc, bible, locations, root, use_candidates)
             approved &= ok
             (out_dir / "compositions" / f"{sid}.html").write_text(body, encoding="utf-8")
             dur = float(sh["end"]) - float(sh["start"])

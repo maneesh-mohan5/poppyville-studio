@@ -1,0 +1,61 @@
+{
+  "kind": "cat",
+  "viewBox": [
+    800,
+    600
+  ],
+  "pivots": {
+    "tail": [
+      215,
+      400
+    ],
+    "head": [
+      560,
+      360
+    ],
+    "leg-bl": [
+      265,
+      450
+    ],
+    "leg-bl2": [
+      310,
+      450
+    ],
+    "leg-fl": [
+      490,
+      450
+    ],
+    "leg-fl2": [
+      530,
+      450
+    ],
+    "ear-l": [
+      540,
+      230
+    ],
+    "ear-r": [
+      640,
+      228
+    ]
+  },
+  "parts": [
+    "head",
+    "torso",
+    "tail",
+    "ear-l",
+    "ear-r",
+    "leg-bl",
+    "leg-bl2",
+    "leg-fl",
+    "leg-fl2",
+    "mouth",
+    "mouth-open",
+    "lid-l",
+    "lid-r",
+    "brow-l",
+    "brow-r"
+  ],
+  "character": "daisy",
+  "style": "soft-3d",
+  "status": "CANDIDATE - owner approval required"
+}
