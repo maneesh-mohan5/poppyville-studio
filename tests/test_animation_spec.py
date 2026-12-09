@@ -32,6 +32,37 @@ def test_valid_animation_spec_passes(episode):
     assert validate_animation_spec(episode) == []
 
 
+def test_canonical_nested_scene_shots_are_validated():
+    episode = {
+        "characters": ["Sophie"],
+        "scenes": [{
+            "start": 0,
+            "end": 4,
+            "shots": [{
+                "shot_id": "001-01",
+                "start": 0,
+                "end": 4,
+                "characters": ["Sophie"],
+                "animation": {
+                    "actions": [{"character": "Sophie", "action": "wave", "start": 0.5, "end": 1.5}],
+                    "camera": {"move": "push_in"}
+                }
+            }]
+        }]
+    }
+    assert validate_animation_spec(episode) == []
+
+
+def test_nested_event_cannot_exceed_shot_duration():
+    episode = {
+        "scenes": [{"shots": [{
+            "start": 2, "end": 5, "characters": ["Sophie"],
+            "animation": {"actions": [{"character": "Sophie", "action": "jump", "start": 0, "end": 4}]}
+        }]}]
+    }
+    assert any("beyond shot duration" in issue.message for issue in validate_animation_spec(episode))
+
+
 def test_legacy_episode_without_animation_remains_valid():
     assert validate_animation_spec({"shots": [{"shot_id": "S01"}]}) == []
 
