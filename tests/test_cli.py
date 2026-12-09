@@ -28,7 +28,11 @@ def test_register_then_storyboard_moves_status_forward(tmp_repo, capsys):
     assert run("register", "--all") == 0
     hist = json.loads((tmp_repo / "stories/episode-history.json").read_text())["episodes"]
     ids = [h["episode_id"] for h in hist]
-    assert ids[-3:] == ["PV-001", "PV-002", "PV-003"] and len(ids) == len(list((tmp_repo / "episodes").glob("episode-*.json")))
+    on_disk = sorted(json.loads(f.read_text(encoding="utf-8"))["episode_id"]
+                     for f in (tmp_repo / "episodes").glob("episode-*.json"))
+    # every script on disk is registered exactly once, however many scripts the repo holds
+    assert sorted(ids) == on_disk and len(set(ids)) == len(ids)
+    assert {"PV-001", "PV-002", "PV-003"} <= set(ids)
     assert {h["production_status"] for h in hist} == {"validated"}
     assert run("storyboard", str(tmp_repo / "episodes/episode-001-breakfast-mixup.json")) == 0
     assert (tmp_repo / "episodes/storyboards/episode-001-breakfast-mixup-storyboard.json").is_file()
@@ -84,7 +88,10 @@ def test_plan_writes_plan_file(tmp_repo):
     run("register", "--all")
     assert run("plan", "--n", "9", "--write") == 0
     plan = json.loads((tmp_repo / "stories/weekly-content-plan.json").read_text())
-    assert len(plan["slots"]) == 9 and plan["slots"][0]["episode_number"] == 4
+    numbers = [json.loads(f.read_text(encoding="utf-8"))["number"]
+               for f in (tmp_repo / "episodes").glob("episode-*.json")]
+    # the plan starts right after the highest script number, however many scripts exist
+    assert len(plan["slots"]) == 9 and plan["slots"][0]["episode_number"] == max(numbers) + 1
 
 
 def test_check_publish_blocks_a_draft_and_default_controls_are_paused(tmp_repo, capsys):
