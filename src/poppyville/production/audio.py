@@ -159,8 +159,10 @@ def sfx_samples(name: str, rng: random.Random) -> list[float] | None:
     return _sweep(600, 700, 0.15, 18)  # neutral soft blip for anything unnamed but synthesisable
 
 
-def sfx_track(ep: dict[str, Any], out: Path) -> dict[str, Any]:
-    """Place each shot's sound effects across the first part of the shot. Foley-only sounds are listed, not faked."""
+def sfx_track(ep: dict[str, Any], out: Path, root: Path | None = None) -> dict[str, Any]:
+    """Place each shot's sound effects across the first part of the shot. Foley sounds come from the licensed
+    foley library when `root` is given and a match exists; otherwise they are listed, never faked."""
+    from . import foley
     dur = float(ep["duration_seconds"])
     rng = random.Random(_seed(ep["episode_id"] + "sfx"))
     tr = Track(dur + 0.5)
@@ -174,7 +176,13 @@ def sfx_track(ep: dict[str, Any], out: Path) -> dict[str, Any]:
                 at = float(sh["start"]) + 0.15 + span * k / max(1, len(items))
                 s = sfx_samples(str(name), rng)
                 if s is None:
-                    needs_foley.append({"shot_id": sh["shot_id"], "sfx": name, "at": round(at, 2)})
+                    hit = foley.find(root, str(name)) if root is not None else None
+                    if hit is None:
+                        needs_foley.append({"shot_id": sh["shot_id"], "sfx": name, "at": round(at, 2)})
+                        continue
+                    tr.add(at, foley.read_samples(hit[0]), 0.7)
+                    placed.append({"shot_id": sh["shot_id"], "sfx": name, "at": round(at, 2), "foley": hit[1]["file"],
+                                   "licence": hit[1]["licence"], "source": hit[1]["source"]})
                     continue
                 tr.add(at, s, 0.5)
                 placed.append({"shot_id": sh["shot_id"], "sfx": name, "at": round(at, 2)})

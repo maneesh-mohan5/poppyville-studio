@@ -46,3 +46,24 @@ python -m poppyville produce episodes/<script>.json --tech-test  # pipeline proo
 - Mouth movement is a simple open/close flap timed to the captions, not phoneme lip-sync.
 - Kokoro has no child voices; pitch-lifted adult voices must pass your listening test.
 - Rendering speed on your laptop (8 GB RAM) is untested; the design limits work to one render at a time.
+
+## Spending guard (added 9 Dec 2026)
+
+`config/paid-services.json` holds the owner's switches; all are off. Before any ElevenLabs use, the account is checked
+through its read-only subscription endpoint, and use is refused when the plan is not free, fewer than 1,000 credits would
+remain, paid overage is possible, the account cannot be verified, or the audio is meant for a published video (the free
+plan has no commercial licence and needs attribution). Every decision is logged to `records/spend-guard-log.json`
+(local only). Production runs refuse ElevenLabs voices outright; published videos use Kokoro.
+
+```
+python -m poppyville spend-check                      # is ElevenLabs still free to use for auditions?
+python -m poppyville voice-audition sophie            # Kokoro sample lines to listen to
+python -m poppyville voice-audition sophie --engine elevenlabs   # free-credit audition only (needs ELEVENLABS_API_KEY in .env)
+```
+
+## Foley library (added 9 Dec 2026)
+
+Real dog, cat and people sounds, CC0 or owner-recorded only, in `assets/audio/foley/` (see its README).
+`python -m poppyville foley-add <file> --tags woof,bark --licence CC0 --source <freesound URL>` converts and records a
+sound; production runs then use it automatically, with its licence and source in the run report.
+`python -m poppyville foley-check` lists what the scripts still need (33 sounds across the current scripts).

@@ -21,6 +21,16 @@ mkdir -p ~/Projects && mv ~/Downloads/poppyville-studio.zip ~/Projects/ && cd ~/
 unzip poppyville-studio.zip && cd poppyville-studio
 ```
 
+## Fastest way: one command (Windows)
+
+After cloning (step 6) or unzipping, in PowerShell inside the project folder:
+```
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
+```
+It installs Python, Node.js, Git, ffmpeg, espeak-ng and Inkscape (free, via winget), the project commands, Kokoro
+voices, the HyperFrames skills and the pinned helpers, creates `.env`, then runs the setup check. Mac:
+`bash scripts/setup-mac.sh`. Safe to run again. Steps 2-4 below are the same thing done by hand.
+
 ## 2. Free tools (once)
 
 Windows:
