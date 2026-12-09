@@ -13,6 +13,8 @@ dependencies = []
 test = ["pytest>=8.0"]
 # Live script writing through the Claude API is optional and costs money; not needed with Claude Code on Pro.
 llm = ["anthropic>=0.40"]
+# Free local narrator voice (general-audience mode). Model files (~350 MB) live outside the repo; see docs/third-party-tools.md.
+voice = ["kokoro-onnx==0.6.1", "soundfile==0.14.0"]
 
 [project.scripts]
 poppyville = "poppyville.cli:main"
