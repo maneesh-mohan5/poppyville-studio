@@ -73,6 +73,26 @@ Install once, inside the folder: `python -m pip install -e ".[test]"`, then chec
 
 In Claude Code, type `/pv-session` to begin.
 
+
+## Additional content mode (under development)
+
+Poppyville Studio now has a proposed additive **general-audience animated stories and explainers** mode alongside the original kids/family concept. The repository name remains unchanged.
+
+New formats under consideration:
+- verified true stories and history;
+- science, engineering, technology and how-things-work explainers;
+- curiosity-led facts;
+- puzzles, quiz questions and answer reveals;
+- practical explainers.
+
+The former kids/family files and canon are preserved. Do not mix audience modes in the same publishing workflow; every final video needs an explicit audience classification and owner review. Factual videos require source-backed claims.
+
+See:
+- [General-audience mode specification](docs/general-audience-mode-spec.md)
+- [Open-source tooling review](docs/research/open-source-video-tooling-review.md)
+
+This is a staged migration proposal, not a claim that the new video engine is already built or tested. The repository name and YouTube channel identity have not been changed.
+
 ## Owner controls
 
 - No autonomous production. The one exception is a daily scheduled run that drafts one standalone story script and submits it as a pull request for owner review (see `CLAUDE.md`); it never merges, produces media, spends money or publishes.
