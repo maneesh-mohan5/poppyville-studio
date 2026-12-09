@@ -112,3 +112,63 @@ def synthesize_dialogue(ep: dict[str, Any], voice_map: dict[str, Any], out_dir: 
         lines.append(entry)
     return {"engine": voice_map.get("engine"), "voice_map_status": voice_map.get("status"), "lines": lines,
             "problems": problems}
+
+
+# ---- ElevenLabs (auditions only, behind the spending guard) ----------------------------------------------------------
+ELEVEN_TTS = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=pcm_24000"
+
+
+def elevenlabs_synth(root: Path, purpose: str = "audition", api_key: str | None = None, fetch=None, post=None,
+                     model_id: str = "eleven_multilingual_v2") -> Synth:
+    """ElevenLabs voice for auditions. Every call re-checks the account with the spending guard first."""
+    import os
+    import urllib.request
+
+    from .spend_guard import check_elevenlabs, elevenlabs_fetch, load_policy, log_decision
+
+    key = api_key or os.environ.get("ELEVENLABS_API_KEY")
+    fetch = fetch or (lambda: elevenlabs_fetch(key))
+
+    def _post(url: str, body: dict[str, Any]) -> bytes:
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                     headers={"xi-api-key": key or "", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read()
+
+    post = post or _post
+
+    def synth(text: str, cfg: dict[str, Any]) -> tuple[list[float], int]:
+        voice_id = cfg.get("elevenlabs_voice_id")
+        if not voice_id:
+            raise VoiceUnavailable("no ElevenLabs voice id for this character (set elevenlabs_voice_id in config/voices.json)")
+        res = check_elevenlabs(load_policy(root), purpose, len(text), fetch)
+        log_decision(root, res)
+        res.raise_if_blocked()
+        pcm = post(ELEVEN_TTS.format(voice_id=voice_id), {"text": text, "model_id": model_id})
+        a = array.array("h")
+        a.frombytes(pcm[: len(pcm) // 2 * 2])
+        return [s / 32768 for s in a], 24000
+
+    return synth
+
+
+def audition(root: Path, character: str, lines: list[str], out_dir: Path, engine: str = "kokoro",
+             synth: Synth | None = None) -> list[Path]:
+    """Write sample lines for one character so the owner can listen and approve a voice."""
+    vm = load_voice_map(root)
+    if character in vm.get("never_speak", []):
+        raise VoiceUnavailable(f"{character} never speaks")
+    cfg = vm["characters"].get(character)
+    if not cfg:
+        raise VoiceUnavailable(f"no voice entry for {character}")
+    if synth is None:
+        synth = kokoro_synth(vm.get("lang_code", "a")) if engine == "kokoro" else elevenlabs_synth(root)
+    out = []
+    for i, line in enumerate(lines, 1):
+        samples, rate = synth(line, cfg)
+        f = out_dir / f"{character}-{engine}-{i:02d}.wav"
+        _write_wav(f, samples, rate)
+        if engine == "kokoro":
+            _pitch(f, float(cfg.get("pitch", 1.0)), rate)
+        out.append(f)
+    return out

@@ -260,6 +260,66 @@ def cmd_produce(args: argparse.Namespace) -> int:
     return 1 if res["status"] == BLOCKED else 0
 
 
+def _load_env() -> None:
+    """Read KEY=VALUE lines from .env (git-ignored) into the environment, without printing them."""
+    import os
+    env = _root() / ".env"
+    if env.is_file():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"'))
+
+
+def cmd_spend_check(args: argparse.Namespace) -> int:
+    from .production.spend_guard import check_elevenlabs, elevenlabs_fetch, load_policy, log_decision
+    _load_env()
+    res = check_elevenlabs(load_policy(_root()), args.purpose, args.chars, elevenlabs_fetch)
+    log_decision(_root(), res)
+    print(f"ElevenLabs for {args.purpose}: {'ALLOWED' if res.allowed else 'BLOCKED'}"
+          + (f" (credits left: {res.credits_left})" if res.credits_left is not None else ""))
+    for r in res.reasons:
+        print(f"  - {r}")
+    return 0 if res.allowed else 1
+
+
+def cmd_voice_audition(args: argparse.Namespace) -> int:
+    from .production.voices import VoiceUnavailable, audition
+    from .production.spend_guard import SpendBlocked
+    _load_env()
+    lines = args.line or ["Welcome to Poppyville!", "Every day has a little story!"]
+    out = _root() / "assets" / "audio" / "auditions"
+    try:
+        files = audition(_root(), args.character, lines, out, engine=args.engine)
+    except (VoiceUnavailable, SpendBlocked) as exc:
+        print(f"not made: {exc}")
+        return 1
+    for f in files:
+        print(f"wrote {f}")
+    print("Listen and tell Claude which voice to keep. Audition files are never used in a video.")
+    return 0
+
+
+def cmd_foley_add(args: argparse.Namespace) -> int:
+    from .production.foley import FoleyError, add_sound
+    try:
+        e = add_sound(_root(), Path(args.file), args.tags.split(","), args.licence, args.source, args.author)
+    except FoleyError as exc:
+        print(f"not added: {exc}")
+        return 1
+    print(f"added {e['file']} tags={','.join(e['tags'])} licence={e['licence']}")
+    return 0
+
+
+def cmd_foley_check(args: argparse.Namespace) -> int:
+    from .production.foley import needed
+    res = needed(_root(), [config.load_episode(p) for p in config.episode_files()])
+    print(f"covered by the library: {len(res['covered'])}; still needed: {len(res['missing'])}")
+    for name, shots in sorted(res["missing"].items()):
+        print(f"  needed: {name}  ({', '.join(shots)})")
+    return 0
+
+
 def cmd_controls(args: argparse.Namespace) -> int:
     print(json.dumps(load_controls(_root() / "records/publishing_controls.json"), indent=2))
     return 0
@@ -340,6 +400,27 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--tech-test", action="store_true",
                    help="allow placeholder art and missing voices to prove the pipeline; output is never an episode")
     s.set_defaults(fn=cmd_produce)
+
+    s = sub.add_parser("spend-check", help="check that ElevenLabs is still free to use for a purpose (read-only)")
+    s.add_argument("--purpose", default="audition", choices=["audition", "publish"])
+    s.add_argument("--chars", type=int, default=500)
+    s.set_defaults(fn=cmd_spend_check)
+
+    s = sub.add_parser("voice-audition", help="make sample lines for one character's voice so the owner can listen")
+    s.add_argument("character")
+    s.add_argument("--engine", default="kokoro", choices=["kokoro", "elevenlabs"])
+    s.add_argument("--line", action="append", help="a line to speak (repeatable)")
+    s.set_defaults(fn=cmd_voice_audition)
+
+    s = sub.add_parser("foley-add", help="add a CC0 or owner-recorded sound to the foley library")
+    s.add_argument("file")
+    s.add_argument("--tags", required=True, help="comma-separated, e.g. woof,bark")
+    s.add_argument("--licence", required=True, choices=["CC0", "owner-recorded"])
+    s.add_argument("--source", required=True, help="page URL for CC0, or 'recorded by owner'")
+    s.add_argument("--author", default="")
+    s.set_defaults(fn=cmd_foley_add)
+
+    sub.add_parser("foley-check", help="list the real-world sounds the scripts still need").set_defaults(fn=cmd_foley_check)
 
     sub.add_parser("render-bible", help="render bible/character-bible.md from the JSON").set_defaults(fn=cmd_render_bible)
     sub.add_parser("controls", help="show publishing controls").set_defaults(fn=cmd_controls)

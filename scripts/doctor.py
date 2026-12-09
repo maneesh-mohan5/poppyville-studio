@@ -77,6 +77,26 @@ def main() -> int:
         label = {"node": "Node.js 22.19+ (HyperFrames, optional)", "claude": "Claude Code (optional here)"}.get(tool, tool)
         add(label, ok, detail, required)
 
+    kok = importlib.util.find_spec("kokoro") is not None and importlib.util.find_spec("soundfile") is not None
+    add("Kokoro voices (free, local)", kok, "ok (model downloads on first use)" if kok else
+        'run:  python -m pip install "kokoro>=0.9.4" soundfile', False)
+    esp = shutil.which("espeak-ng") or any(Path(p).is_file() for p in (
+        r"C:\Program Files\eSpeak NG\espeak-ng.exe", r"C:\Program Files (x86)\eSpeak NG\espeak-ng.exe"))
+    add("espeak-ng (helps Kokoro with unusual words)", bool(esp), "ok" if esp else
+        f"install: {'winget install eSpeak-NG.eSpeak-NG' if WIN else 'brew install espeak-ng' if MAC else 'sudo apt install espeak-ng'}", False)
+    hf = any((Path.home() / d / "hyperframes" / "SKILL.md").is_file() for d in (".agents/skills", ".claude/skills"))
+    add("HyperFrames skills (free local animation)", hf, "ok" if hf else "run:  npx skills add heygen-com/hyperframes", False)
+    paid = ROOT / "config" / "paid-services.json"
+    if paid.is_file():
+        p = json.loads(paid.read_text(encoding="utf-8"))
+        safe = not p.get("allow_paid_plans") and not p.get("heygen_cloud_render") and \
+            not p.get("elevenlabs", {}).get("commercial_licence_confirmed")
+        add("Spending switches all OFF", safe, "ok ($0 mode)" if safe else "a paid switch is ON in config/paid-services.json")
+    man = ROOT / "assets" / "audio" / "foley" / "manifest.json"
+    n = len(json.loads(man.read_text(encoding="utf-8")).get("sounds", [])) if man.is_file() else 0
+    add("Foley sounds (dog, cat, laughter)", n > 0, f"{n} in library" if n else
+        "none yet: see assets/audio/foley/README.md", False)
+
     if shutil.which("git"):
         code, out = run(["git", "remote", "get-url", "origin"])
         ok = code == 0 and "poppyville-studio" in out

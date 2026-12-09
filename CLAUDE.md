@@ -129,7 +129,12 @@ python -m poppyville status | check-publish <ID> | init-review <ID> | controls
 python -m poppyville render-bible                 # regenerate bible/*.md from the JSON
 python -m pytest -q
 python scripts/doctor.py                          # check this computer's setup
+python -m poppyville spend-check | voice-audition <character> [--engine kokoro|elevenlabs]
+python -m poppyville foley-add <file> --tags ... --licence CC0 --source <url> | foley-check
 ```
+Setup on a new Windows laptop: `powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1`.
+ElevenLabs is audition-only behind the spending guard (`config/paid-services.json`); never change those switches
+without the owner's explicit instruction.
 
 ### Skills and subagents (`.claude/`)
 - Production: `/pv-session`, `/pv-plan-week`, `/pv-episode`, `/pv-animatic`, `/pv-review-package`, `/pv-style-test`.
