@@ -60,3 +60,4 @@ assets/video/
 # Generated video files (rebuilt from scripts)
 video/out/
 video/public/GX-*/
+video/public/GS-*/
