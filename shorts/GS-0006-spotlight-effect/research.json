@@ -1,0 +1,13 @@
+{
+  "video_id": "GS-0006",
+  "topic": "The spotlight effect",
+  "claims": [
+    {"id": "c1", "text": "The spotlight effect is the tendency to believe we are noticed more than we really are.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Spotlight_effect", "publisher": "Wikipedia", "date": "2026-12-05", "accessed": "2026-12-11",
+       "evidence": "'the psychological phenomenon by which people tend to believe they are being noticed more than they really are.'"}]},
+    {"id": "c2", "text": "Gilovich, Medvec and Savitsky (2000, Journal of Personality and Social Psychology 78(2)) studied people wearing an embarrassing T-shirt; wearers overestimated how many observers noticed it.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Spotlight_effect", "publisher": "Wikipedia (citing Gilovich, Medvec & Savitsky 2000, JPSP 78(2): 211-222)", "date": "2026-12-05", "accessed": "2026-12-11",
+       "evidence": "Research by Gilovich, Medvec, and Savitsky found that 'an embarrassing t-shirt' increases the spotlight effect."}]}
+  ],
+  "notes": "The exact percentages from the 2000 study could not be fetched (archived PDF blocked), so the narration deliberately gives no numbers: 'They expected lots of people to notice. Far fewer actually did.' Check the original paper before adding figures."
+}

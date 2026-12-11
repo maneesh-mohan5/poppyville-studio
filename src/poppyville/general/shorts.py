@@ -176,6 +176,8 @@ def music_bed(mood: str, dur: float, seed: int = 7) -> np.ndarray:
                 hat = rng.uniform(-1, 1, int(0.05 * RATE)) * np.exp(-_t(0.05) * 90) * 0.08
                 if hs < len(seg):
                     seg[hs:hs + len(hat)] += hat[: len(seg) - hs]
+        if s0 >= len(out):
+            break
         out[s0:s0 + len(seg)] += seg[: len(out) - s0]
     out = out[: int(dur * RATE)]
     out *= _env(len(out), 1.0, 1.5)

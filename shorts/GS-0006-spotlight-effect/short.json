@@ -1,0 +1,39 @@
+{
+  "id": "GS-0006",
+  "title": "Nobody is looking at you (and that's science)",
+  "kind": "explainer",
+  "fiction": false,
+  "research_file": "shorts/GS-0006-spotlight-effect/research.json",
+  "description": "Psychology short: the spotlight effect. Original characters Benny and Pip.",
+  "music": {"mood": "curious", "level": 0.15},
+  "cast": {
+    "N": {"voice": "af_heart", "speed": 1.02},
+    "BENNY": {"voice": "am_puck", "speed": 1.06},
+    "PIP": {"voice": "af_sky", "speed": 1.15}
+  },
+  "scenes": [
+    {"id": "enter", "lines": [
+      {"who": "N", "text": "Ever walked into a room and felt like everyone was staring at you?", "tone": "suspense"}
+    ], "sfx": [{"name": "hit", "at": 1.6, "gain": 0.5}]},
+    {"id": "nope", "lines": [
+      {"who": "N", "text": "They probably weren't.", "tone": "playful"}
+    ], "sfx": [{"name": "glitch", "at": 0.1, "gain": 0.3}], "hold": 0.4},
+    {"id": "name", "lines": [
+      {"who": "N", "text": "Psychologists call it the spotlight effect.", "tone": "curious"},
+      {"who": "N", "text": "We think people notice us much more than they really do."}
+    ], "sfx": [{"name": "swoosh_up", "at": 0.1}, {"name": "ding", "at": 1.2, "gain": 0.4}]},
+    {"id": "shirt", "lines": [
+      {"who": "N", "text": "In one famous experiment, students wore an embarrassing T-shirt into a room full of people.", "tone": "playful"},
+      {"who": "N", "text": "They expected lots of people to notice. Far fewer actually did.", "tone": "excited"}
+    ], "sfx": [{"name": "boing", "at": 2.0, "gain": 0.5}, {"name": "tick", "at": 6.0}, {"name": "tick", "at": 6.4}]},
+    {"id": "why", "lines": [
+      {"who": "N", "text": "Why? You're the star of your own movie.", "tone": "curious"},
+      {"who": "N", "text": "And everyone else is busy starring in theirs."}
+    ], "sfx": [{"name": "shimmer", "at": 0.6, "gain": 0.6}, {"name": "pop", "at": 3.0}, {"name": "pop", "at": 3.3}, {"name": "pop", "at": 3.6}]},
+    {"id": "end", "lines": [
+      {"who": "N", "text": "So relax. Nobody saw the ketchup.", "tone": "calm"},
+      {"who": "BENNY", "text": "Wait. What ketchup?", "tone": "excited"},
+      {"who": "PIP", "text": "Oops.", "tone": "playful"}
+    ], "sfx": [{"name": "boing", "at": 2.6, "gain": 0.5}], "hold": 0.8}
+  ]
+}

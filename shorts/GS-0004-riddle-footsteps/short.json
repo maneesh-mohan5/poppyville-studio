@@ -1,0 +1,34 @@
+{
+  "id": "GS-0004",
+  "title": "Can you solve this riddle in 3 seconds?",
+  "kind": "quiz",
+  "fiction": true,
+  "description": "Classic public-domain riddle, answer: footsteps. Original characters Pip and Benny. No factual claims.",
+  "music": {"mood": "curious", "level": 0.15},
+  "cast": {
+    "N": {"voice": "af_heart"},
+    "BENNY": {"voice": "am_puck", "speed": 1.06},
+    "PIP": {"voice": "af_sky", "speed": 1.15}
+  },
+  "scenes": [
+    {"id": "ask", "lines": [
+      {"who": "PIP", "text": "Riddle time!", "tone": "excited"},
+      {"who": "PIP", "text": "The more you take, the more you leave behind. What am I?", "tone": "playful"}
+    ], "sfx": [{"name": "pop", "at": 0.1}, {"name": "swoosh_up", "at": 1.0}]},
+    {"id": "guess", "lines": [
+      {"who": "BENNY", "text": "Easy. Money!", "tone": "excited"},
+      {"who": "PIP", "text": "Nope.", "tone": "calm"}
+    ], "sfx": [{"name": "coins", "at": 0.8, "gain": 0.6}, {"name": "glitch", "at": 1.9, "gain": 0.5}]},
+    {"id": "count", "lines": [
+      {"who": "N", "text": "Three. Two. One.", "tone": "suspense", "gap": 0.6}
+    ], "sfx": [{"name": "tick", "at": 0.2}, {"name": "tick", "at": 1.0}, {"name": "tick", "at": 1.8}, {"name": "riser", "at": 1.6, "gain": 0.5}], "min": 3.2},
+    {"id": "answer", "lines": [
+      {"who": "N", "text": "Footsteps!", "tone": "excited"},
+      {"who": "N", "text": "Every step you take leaves another one behind you."}
+    ], "sfx": [{"name": "hit", "at": 0.0, "gain": 0.6}, {"name": "shimmer", "at": 0.1}]},
+    {"id": "end", "lines": [
+      {"who": "BENNY", "text": "Oh, come on!", "tone": "shout"},
+      {"who": "PIP", "text": "Did you get it?", "tone": "playful"}
+    ], "sfx": [{"name": "boing", "at": 0.1, "gain": 0.6}, {"name": "pop", "at": 1.4}], "hold": 0.8}
+  ]
+}

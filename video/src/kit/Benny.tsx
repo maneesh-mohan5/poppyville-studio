@@ -20,6 +20,8 @@ export type BennyProps = {
   lit?: string; // optional rim light colour
   squash?: number; // body squash -0.2..0.2
   army?: boolean; // khaki uniform + slouch hat (generic 1930s soldier)
+  hood?: string; hair?: string; // recolour for background characters
+  stain?: boolean; // ketchup stain on the hoodie
 };
 
 const SKIN = '#F2B98C', SKIN_D = '#D9946A', HAIR = '#3A2418', HOOD = '#FF6B35', HOOD_D = '#D9481A', JEANS = '#2F5DA8', JEANS_D = '#1F4280', SHOE = '#F4F4F4', OUT = '#2A1A14';
@@ -63,8 +65,9 @@ const Leg: React.FC<{side: 1 | -1; a: number; knee: number; c?: string}> = ({sid
 
 export const Benny: React.FC<BennyProps> = (p) => {
   const {t, x, y, scale = 1, rot = 0, flip = false, emotion = 'neutral', talk = 0, walk = 0, legSpread = 0, look = [0, 0],
-    glasses = false, dirty = 0, shovel = null, lit, squash = 0, army = false} = p;
-  const top = army ? '#8A8452' : HOOD, topD = army ? '#6E6A3E' : HOOD_D, legs = army ? '#7A7446' : JEANS;
+    glasses = false, dirty = 0, shovel = null, lit, squash = 0, army = false, stain = false} = p;
+  const hairC = p.hair ?? HAIR;
+  const top = army ? '#8A8452' : p.hood ?? HOOD, topD = army ? '#6E6A3E' : p.hood ? 'rgba(0,0,0,0.18)' : HOOD_D, legs = army ? '#7A7446' : JEANS;
   const swing = walk ? Math.sin(walk * Math.PI * 2) : 0;
   const bob = walk ? Math.abs(Math.cos(walk * Math.PI * 2)) * -14 : Math.sin(t * 2.2) * 3;
   const armL = p.armL ?? (walk ? 15 - swing * 30 : 12);
@@ -92,6 +95,7 @@ export const Benny: React.FC<BennyProps> = (p) => {
         <path d="M-78,-150 L78,-150 L78,-128 L-78,-128 Z" fill={topD} />
         <path d="M-40,-215 L40,-215 L46,-168 L-46,-168 Z" fill={topD} opacity={0.6} />
         <path d="M-20,-300 L-14,-250 M20,-300 L14,-250" stroke={army ? topD : "#FFF"} strokeWidth={6} strokeLinecap="round" />
+        {stain && <path d="M-30,-230 q20,-26 40,-6 q26,4 12,26 q10,24 -18,22 q-20,16 -30,-6 q-26,-6 -4,-36 Z" fill="#D62828" stroke="#8A1010" strokeWidth={3} />}
         {dirty > 0 && <g opacity={dirty} fill="#6B4A2E"><circle cx={-40} cy={-240} r={14} /><circle cx={30} cy={-180} r={10} /><circle cx={50} cy={-260} r={8} /></g>}
         {lit && <path d="M70,-295 Q92,-210 76,-130" stroke={lit} strokeWidth={10} fill="none" opacity={0.8} />}
         {/* neck + head */}
@@ -102,8 +106,8 @@ export const Benny: React.FC<BennyProps> = (p) => {
           <path d="M-112,-20 Q-118,-118 0,-122 Q118,-118 112,-20 Q118,80 0,108 Q-118,80 -112,-20 Z" fill={SKIN} stroke={OUT} strokeWidth={7} />
           {dirty > 0 && <g opacity={dirty * 0.8} fill="#7A5535"><circle cx={-58} cy={52} r={11} /><circle cx={70} cy={-40} r={8} /></g>}
           {/* hair */}
-          <path d="M-114,-18 Q-128,-104 -60,-128 Q-20,-160 30,-138 Q60,-162 92,-128 Q132,-100 114,-20 Q100,-70 62,-82 Q40,-56 6,-84 Q-30,-56 -60,-86 Q-96,-70 -114,-18 Z" fill={HAIR} stroke={OUT} strokeWidth={6} />
-          <path d="M10,-138 Q22,-176 50,-176 Q32,-160 34,-140" fill={HAIR} stroke={OUT} strokeWidth={5} />
+          <path d="M-114,-18 Q-128,-104 -60,-128 Q-20,-160 30,-138 Q60,-162 92,-128 Q132,-100 114,-20 Q100,-70 62,-82 Q40,-56 6,-84 Q-30,-56 -60,-86 Q-96,-70 -114,-18 Z" fill={hairC} stroke={OUT} strokeWidth={6} />
+          <path d="M10,-138 Q22,-176 50,-176 Q32,-160 34,-140" fill={hairC} stroke={OUT} strokeWidth={5} />
           {army && (
             <g>
               <ellipse cx={0} cy={-92} rx={190} ry={34} fill="#8A7A4A" stroke={OUT} strokeWidth={6} />
