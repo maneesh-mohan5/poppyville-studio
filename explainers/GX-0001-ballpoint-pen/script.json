@@ -1,0 +1,132 @@
+{
+  "content_mode": "general_explainer",
+  "video_id": "GX-0001",
+  "format": "how_it_works",
+  "title": "How does a ballpoint pen work?",
+  "audience": "general",
+  "made_for_kids_review": "required",
+  "status": "draft",
+  "prototype": true,
+  "prototype_note": "First pipeline prototype. Placeholder art is allowed but must be labelled PROTOTYPE on screen; this is not final-quality animation.",
+  "aspect": "9:16",
+  "duration_seconds": 30,
+  "fps": 30,
+  "research_file": "explainers/GX-0001-ballpoint-pen/research.json",
+  "narrator": {
+    "voice": "af_heart",
+    "mood": "curious",
+    "style": "warm, curious, clear; not rushed"
+  },
+  "presenter": {
+    "name": "Dot",
+    "description": "An original guide character: a small round ink droplet with big friendly eyes, tiny arms and a pen-nib hat. Appears in corners to point, react and wink. Placeholder until the owner approves a design."
+  },
+  "music_mood": "curious",
+  "beats": [
+    {
+      "id": "b1",
+      "role": "hook",
+      "tone": "excited",
+      "start": 0,
+      "end": 4,
+      "narration": "Every time you write, a tiny metal ball rolls at your pen's tip.",
+      "visual": "A hand writes a quick wavy line on paper. Freeze. Dot pops up beside the pen tip, eyes wide, pointing at it.",
+      "camera": "fast push_in from the hand to the pen tip",
+      "on_screen_text": "There's a BALL in your pen?",
+      "sfx": [
+        "pen scribble",
+        "freeze hit",
+        "pop"
+      ],
+      "claims": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b2",
+      "role": "object",
+      "start": 4,
+      "end": 8,
+      "narration": "It sits in a little socket, and it's under two millimetres wide.",
+      "visual": "Clean studio close-up of a clear plastic ballpoint. The pen turns; the tip enlarges in a magnifier circle, then a 3D cutaway slices the tip open to show the ball cupped in its socket. A ruler bar shows 'under 2 mm'.",
+      "camera": "slow orbit, then zoom into the magnifier",
+      "on_screen_text": "Ball: under 2 mm",
+      "sfx": [
+        "soft whoosh",
+        "magnifier click"
+      ],
+      "claims": [
+        "c1"
+      ]
+    },
+    {
+      "id": "b3",
+      "role": "mechanism",
+      "start": 8,
+      "end": 13.5,
+      "narration": "Above it, thick oily ink fills a tube, and gravity pulls it down onto the ball.",
+      "visual": "Cutaway pulls up the barrel: the ink tube, ink as a glossy dark paste sliding slowly down. A small arrow labelled 'gravity' points down. Dot rides the ink down like a slide.",
+      "camera": "tilt down along the ink tube",
+      "on_screen_text": "Gravity feeds the ink",
+      "sfx": [
+        "gloopy slide",
+        "tiny wheee from Dot (no words)"
+      ],
+      "claims": [
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "id": "b4",
+      "role": "mechanism",
+      "start": 13.5,
+      "end": 20.5,
+      "narration": "As you write, the ball rolls, coats itself in ink, and spreads it on the paper, like a roll-on deodorant.",
+      "visual": "Side-view cutaway: the ball spins; ink coats its upper back, rolls round and is laid as a smooth line on the paper. Split-second inset of a roll-on applicator doing the same motion.",
+      "camera": "tracking shot moving with the pen along the paper",
+      "on_screen_text": "Roll, coat, spread",
+      "sfx": [
+        "soft rolling",
+        "gentle tick on inset"
+      ],
+      "claims": [
+        "c2"
+      ]
+    },
+    {
+      "id": "b5",
+      "role": "proof",
+      "start": 20.5,
+      "end": 24.5,
+      "narration": "It also keeps air away, so the ink doesn't dry inside.",
+      "visual": "The ball shown as a doorway: little cartoon air puffs bounce off it, while the ink behind stays glossy and wet. Dot gives a thumbs up.",
+      "camera": "gentle pull_back",
+      "on_screen_text": "No air in, no dry ink",
+      "sfx": [
+        "boing boing (air bouncing off)",
+        "sparkle"
+      ],
+      "claims": [
+        "c3"
+      ]
+    },
+    {
+      "id": "b6",
+      "role": "takeaway",
+      "start": 24.5,
+      "end": 30,
+      "narration": "One tiny ball, patented by László Bíró in 1938.",
+      "visual": "Pull back to the full pen writing the word 'Bíró 1938' in neat script. Dot bows. Title card: How a ballpoint works.",
+      "camera": "pull_back to wide, slight upward tilt",
+      "on_screen_text": "László Bíró, 1938",
+      "sfx": [
+        "final pen flourish",
+        "soft chime"
+      ],
+      "claims": [
+        "c5"
+      ]
+    }
+  ]
+}

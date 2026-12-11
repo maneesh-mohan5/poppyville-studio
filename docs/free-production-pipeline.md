@@ -1,48 +1,78 @@
-# Free ($0) production pipeline
+# Free ($0 additional) daily production pipeline
 
-_Status: steps 1-4 are WORKING in this repo. Steps 5-8 are PROPOSED and need the free tools on your computer and an
-owner decision on style. Nothing here costs money beyond your existing Claude Pro plan._
+**Owner-approved target:** one complete Poppyville Short per day, created locally and saved for owner review. No automatic upload or publishing.
 
-```
-1 plan        python -m poppyville plan                    WORKING
-2 script      /pv-episode -> validate -> title-check       WORKING
-3 storyboard  python -m poppyville storyboard              WORKING
-4 animatic    python -m poppyville animatic   (ffmpeg)     WORKING  <- timing check, never published
-5 characters  style test -> reference sheets (free image tool, owner approves)        PROPOSED
-6 voices      Kokoro on your computer (via `npx hyperframes tts` or `pip install kokoro`)  PROPOSED
-7 animation   HyperFrames: one HTML composition per episode, 2.5D puppet characters     PROPOSED
-8 finish      ffmpeg: loudness, captions, 1080x1920; review package; owner approval      PROPOSED
-```
+**Current implementation status:** script generation, validation, storyboards and a basic animatic are working. Full character animation, local voice production, original music/SFX generation, final assembly and automated QC are not yet implemented or verified. See `docs/daily-production-architecture.md`.
 
-## Why this route
+## Why this design
 
-- Paid AI video costs about $14-22 per episode (see `docs/research/animation-services-2026-12.md`). Free AI video
-  tiers are a few watermarked seconds, often without commercial rights.
-- Code-drawn animation (HyperFrames renders HTML and GSAP to MP4 locally) is free and **perfectly consistent**: Sophie
-  is the same drawing in every shot because she is the same file.
-- The trade-off is the look. A full 3D cartoon is hard for free. A 2.5D look (flat vector, paper cut-out,
-  storybook or soft 2.5D characters made of layered parts that move) is realistic. **Your decision** (`/pv-style-test`).
+The owner wants no additional paid APIs, credits, subscriptions or hosted rendering. The laptop previously recorded for this project is a Lenovo Legion Y540 with an Intel Core i5-9300H and 8 GB RAM; its GPU/VRAM is unknown. Large local generative video models and MusicGen are not suitable assumptions for this machine.
 
-## What each free tool does
+The practical first target is a **polished 2D/2.5D puppet-animation pipeline**, not full 3D:
+- HyperFrames renders HTML/CSS/SVG/GSAP compositions locally.
+- Reusable layered character and location assets preserve identity between scenes.
+- Kokoro local TTS provides repeatable adult synthetic voices.
+- Project code creates original procedural background music and sound effects.
+- FFmpeg assembles dialogue, music, effects, captions and video into a 9:16 MP4.
 
-| Tool | Licence / cost | Used for |
+This is a cost-constrained style treatment, not equivalent to premium 3D cartoon video generation. The owner must review the first visual test against the supplied reference videos before the style is locked.
+
+## Pipeline stages
+
+| Stage | Tool | Status |
 |---|---|---|
-| ffmpeg | free (LGPL/GPL) | animatics, final assembly, loudness, captions |
-| HyperFrames (`npx skills add heygen-com/hyperframes`) | open-source framework; local render free | animating scenes from HTML/CSS/SVG with GSAP; its `tts` uses Kokoro on device |
-| Kokoro | Apache-2.0 weights | voices; no child voices exist, so test pitched adult voices with your ears |
-| Blender | free (GPL) | only if you keep the full 3D look; much more work |
-| Free image tool of your choice | check its terms | character reference sheets (commercial use must be allowed) |
-| YouTube Audio Library | free, licence shown per track | music and sound effects (record the licence) |
+| 1. Choose story and plan | Existing Poppyville idea planner + Claude subscription | Script-only automation exists; full daily production is gated |
+| 2. Write and validate script | Existing JSON writer, story validator, novelty checker | Working |
+| 3. Storyboard | Existing storyboard builder | Working |
+| 4. Animatic | Existing FFmpeg renderer | Working; timing draft only, not final cartoon |
+| 5. Character and location assets | Reusable SVG/PNG puppet assets | Not built/approved |
+| 6. Character voices | HyperFrames local Kokoro TTS | Proposed; needs local install and voice test |
+| 7. Music and sound effects | Original procedural project-generated audio | Not built |
+| 8. Animation | HyperFrames local HTML/CSS/SVG/GSAP render | Proposed; needs compositions and asset library |
+| 9. Final assembly and QC | FFmpeg/ffprobe + Poppyville checks | Partial; full episode QC not built |
+| 10. Owner review | Local review package | Skeleton exists; final-media evidence not yet integrated |
+| 11. Publishing | YouTube | Not built; always requires exact-asset owner approval |
 
-HyperFrames asks once to send a usage note to its maker; you can say no. Its cloud rendering, avatars and premium
-voices are paid; do not use them.
+## Offline media rules
 
-## The free quality test (replaces the $80 paid test)
+- Use HyperFrames local rendering only. Do not sign in to HeyGen or use its cloud rendering.
+- Use the local Kokoro voice command only after the runtime and model are installed and verified. HyperFrames documents `npx hyperframes tts` as local Kokoro TTS; first use may download model files.
+- Do not enable MusicGen on the 8 GB low-memory profile. Generate original procedural music and SFX with local code.
+- Do not use ElevenLabs, Gemini, Lyria, HeyGen hosted voices, cloud music libraries, hosted video generation or other paid/external fallbacks.
+- Never use real children's voices or clone a real person's voice. Use distinct adult synthetic voices and review their suitability.
+- Verify the exact model, voice-pack and dependency licences at installation time. Keep a rights manifest for every generated or sourced asset.
+- No external model downloads, package installs or updates during a scheduled daily run.
 
-1. Pick a style and make Sophie, Leo, Max, Emma and Daisy as layered PNG or SVG parts (head, body, arms, eyes,
-   mouth shapes).
-2. Build the kitchen as 3-4 layers (back wall, counter, table, foreground).
-3. Animate PV-003's 14 shots in HyperFrames from the storyboard; numerals added as text.
-4. Voices with Kokoro; captions from `render-script --srt`.
-5. Measure the hours it took, and judge the result against the QC rubric in `bible/visual-style-guide.md`.
-6. Decide: keep this route, go 3D in Blender, or revisit paid tools later.
+## Daily scheduling
+
+Use a **Claude Code Desktop local scheduled task**, not a cloud task:
+- It can access local assets, HyperFrames, Kokoro and FFmpeg.
+- Claude Desktop must be running and the computer awake at the scheduled time.
+- The existing Claude subscription allowance is used for the script and creative decisions; usage limits still apply.
+- The owner chooses the daily time in Asia/Kolkata.
+- A missed run is skipped; do not produce multiple catch-up episodes.
+- GitHub stores code and small manifests, not large MP4/WAV/model files.
+- GitHub Actions is used for tests, not heavy media rendering. Private-repository hosted runners have plan-dependent free quotas and can incur charges if exceeded.
+
+The copy-ready task instructions are in `docs/daily-production-task-prompt.md`. The task skill is `/pv-daily-production`.
+
+## First quality gate
+
+Before enabling daily automation:
+1. Install/check Node.js, HyperFrames and FFmpeg.
+2. Verify a local Kokoro voice works with no API key.
+3. Create and approve consistent character/location puppet assets.
+4. Render one complete pilot with dialogue, music, effects, captions and animation.
+5. Measure peak RAM and render duration on the actual laptop.
+6. Run automated QC and owner visual/audio review.
+7. Enable `config/daily-production.json` only after the supervised pilot passes.
+
+The master config is deliberately `enabled: false` until all seven steps pass. The scheduled task must report BLOCKED if any required tool or approved asset is missing.
+
+## Official references
+
+- HyperFrames CLI and local render commands: https://github.com/heygen-com/hyperframes
+- HyperFrames authentication and offline media fallback documentation: https://github.com/heygen-com/hyperframes/blob/main/docs/guides/authentication.mdx
+- HyperFrames local TTS CLI: https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx
+- Blender command-line rendering (future full-3D alternative): https://docs.blender.org/manual/en/4.5/advanced/command_line/arguments.html
+- GitHub Actions billing and quotas: https://docs.github.com/en/actions/concepts/billing-and-usage

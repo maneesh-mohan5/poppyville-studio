@@ -1,0 +1,71 @@
+{
+  "video_id": "GX-0001",
+  "topic": "How does a simple ballpoint pen work?",
+  "researched_on": "2026-12-09",
+  "note": "Evidence snippets are short summaries or brief quotes, never copied passages. Wikipedia is a secondary source: the owner should still read the claims before release.",
+  "claims": [
+    {
+      "id": "c1",
+      "claim": "The tip holds a tiny ball made of steel, brass or tungsten carbide, held in a socket; ball diameters range from about 0.28 mm to 1.6 mm.",
+      "confidence": "established",
+      "sources": [
+        {"url": "https://en.wikipedia.org/wiki/Ballpoint_pen", "publisher": "Wikipedia", "date": "2026-12-07",
+         "accessed": "2026-12-09",
+         "evidence": "Materials 'commonly used are steel, brass, or tungsten carbide'; balls 'vary from 0.28 mm to 1.6 mm'; a 'socket' holds the ball in place.",
+         "reliability": "secondary encyclopedia, cites manufacturer and engineering sources"}
+      ]
+    },
+    {
+      "id": "c2",
+      "claim": "The ball rolls freely, gets coated in ink from the reservoir and transfers the ink to the paper as it moves.",
+      "confidence": "established",
+      "sources": [
+        {"url": "https://www.britannica.com/technology/ballpoint-pen", "publisher": "Encyclopaedia Britannica",
+         "date": "2026-10-26", "accessed": "2026-12-09",
+         "evidence": "The ball rolls freely, 'becoming coated in ink from a reservoir' and transferring it to paper as it moves (Today in History: The Ballpoint Pen Arrives).",
+         "reliability": "edited encyclopedia"},
+        {"url": "https://en.wikipedia.org/wiki/Ballpoint_pen", "publisher": "Wikipedia", "date": "2026-12-07",
+         "accessed": "2026-12-09",
+         "evidence": "The freely rotating ball distributes ink on the surface; the mechanism works like a larger roll-on antiperspirant applicator.",
+         "reliability": "secondary encyclopedia"}
+      ]
+    },
+    {
+      "id": "c3",
+      "claim": "Ballpoint ink is a thick, oil-based paste, and the ball acts as a barrier between the ink and the outside air, so the ink does not dry inside the pen.",
+      "confidence": "established",
+      "sources": [
+        {"url": "https://en.wikipedia.org/wiki/Ballpoint_pen", "publisher": "Wikipedia", "date": "2026-12-07",
+         "accessed": "2026-12-09",
+         "evidence": "Ink is 'normally a paste', also called 'oil-based ink'; the tip acts as a 'buffer' between reservoir ink and outside air, preventing drying inside.",
+         "reliability": "secondary encyclopedia"}
+      ]
+    },
+    {
+      "id": "c4",
+      "claim": "In ordinary disposable ballpoints the ink sits in a narrow tube and gravity pulls it down to the ball.",
+      "confidence": "established",
+      "sources": [
+        {"url": "https://en.wikipedia.org/wiki/Ballpoint_pen", "publisher": "Wikipedia", "date": "2026-12-07",
+         "accessed": "2026-12-09",
+         "evidence": "In modern disposable pens, narrow plastic tubes hold the ink, which is 'compelled downward to the ball by gravity'.",
+         "reliability": "secondary encyclopedia"}
+      ]
+    },
+    {
+      "id": "c5",
+      "claim": "Hungarian journalist László Bíró patented his ballpoint design in 1938, developed with his brother György.",
+      "confidence": "established",
+      "sources": [
+        {"url": "https://www.britannica.com/technology/ballpoint-pen", "publisher": "Encyclopaedia Britannica",
+         "date": "2026-10-26", "accessed": "2026-12-09",
+         "evidence": "In 1938 Hungarian journalist László Bíró patented a design with a tiny metal ball at its tip, with help from his brother György.",
+         "reliability": "edited encyclopedia"},
+        {"url": "https://en.wikipedia.org/wiki/Ballpoint_pen", "publisher": "Wikipedia", "date": "2026-12-07",
+         "accessed": "2026-12-09",
+         "evidence": "Bíró filed a British patent on 15 June 1938. (The first ballpoint patent went to John J. Loud in 1888, so the script says 'patented', not 'invented'.)",
+         "reliability": "secondary encyclopedia"}
+      ]
+    }
+  ]
+}

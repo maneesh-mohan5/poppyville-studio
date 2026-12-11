@@ -1,0 +1,21 @@
+{
+  "video_id": "GS-0003",
+  "topic": "The Emu War, Western Australia, 1932",
+  "claims": [
+    {"id": "c1", "text": "The operation ran from 2 November to 10 December 1932 in the Campion district of Western Australia.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Emu_War", "publisher": "Wikipedia", "date": "2026-11-19", "accessed": "2026-12-11", "evidence": "Infobox: 2 November - 10 December 1932; Campion district, Western Australia."}]},
+    {"id": "c2", "text": "About 20,000 emus arrived at the farms, eating and spoiling crops and leaving gaps in fences.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Emu_War", "publisher": "Wikipedia", "date": "2026-11-19", "accessed": "2026-12-11", "evidence": "Around 20,000 emus consumed and spoiled crops and left gaps in fences; ex-soldier farmers asked Defence Minister Sir George Pearce for machine guns."}]},
+    {"id": "c3", "text": "Soldiers under Major G. P. W. Meredith were sent with two Lewis guns and 10,000 rounds.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Emu_War", "publisher": "Wikipedia", "date": "2026-11-19", "accessed": "2026-12-11", "evidence": "Major Meredith, Royal Australian Artillery, with two Lewis guns and 10,000 rounds of ammunition."}]},
+    {"id": "c4", "text": "The emus split into small groups, making the guns largely ineffective.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Emu_War", "publisher": "Wikipedia", "date": "2026-11-19", "accessed": "2026-12-11", "evidence": "The two attempts were 'largely ineffective'; the emus split into small groups."}]},
+    {"id": "c5", "text": "Meredith reported 986 kills with 9,860 rounds; historians consider the figure disputed and likely inflated.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Emu_War", "publisher": "Wikipedia", "date": "2026-11-19", "accessed": "2026-12-11", "evidence": "986 confirmed kills with 9,860 rounds; historian Greg Beyer: 'highly disputed and is likely to be very inflated'."}]},
+    {"id": "c6", "text": "Meredith compared the emus to tanks: 'They can face machine guns with the invulnerability of tanks.'", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Emu_War", "publisher": "Wikipedia", "date": "2026-11-19", "accessed": "2026-12-11", "evidence": "\"They can face machine guns with the invulnerability of tanks.\""}]},
+    {"id": "c7", "text": "Meredith was recalled on 10 December; the operation had minimal impact on the emu population.", "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Emu_War", "publisher": "Wikipedia", "date": "2026-11-19", "accessed": "2026-12-11", "evidence": "Meredith recalled 10 December; infobox outcome: minimal impact on the overall emu population."}]}
+  ],
+  "notes": "Single source (Wikipedia, which cites contemporary reports and historians). The last-edited date was not seen verbatim. Soldiers in the cartoon are generic figures, not portraits; no guns are shown firing at animals on screen (kept family-friendly: gun shown as a prop, emus run off unharmed)."
+}

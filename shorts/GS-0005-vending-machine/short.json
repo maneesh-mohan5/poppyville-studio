@@ -1,0 +1,42 @@
+{
+  "id": "GS-0005",
+  "title": "Never press the REFUND button",
+  "kind": "story",
+  "fiction": true,
+  "description": "Original absurd comedy loop: a vending machine, a tiny creature that grows, and a refund button that rewinds everything. Original characters Benny and Pip.",
+  "music": {"mood": "upbeat", "level": 0.16},
+  "cast": {
+    "N": {"voice": "af_heart", "speed": 1.03},
+    "BENNY": {"voice": "am_puck", "speed": 1.06},
+    "PIP": {"voice": "af_sky", "speed": 1.15}
+  },
+  "scenes": [
+    {"id": "coin", "lines": [
+      {"who": "N", "text": "Benny put one coin into a very strange vending machine.", "tone": "suspense"}
+    ], "sfx": [{"name": "clink", "at": 2.4, "gain": 0.8}]},
+    {"id": "drop", "lines": [
+      {"who": "BENNY", "text": "I pressed snacks. Why is it... blinking at me?", "tone": "curious"},
+      {"who": "PIP", "text": "Hi!", "tone": "excited"}
+    ], "sfx": [{"name": "thud", "at": 0.2, "gain": 0.6}, {"name": "pop", "at": 3.0}]},
+    {"id": "grow", "lines": [
+      {"who": "N", "text": "Then it ate a sandwich. And grew.", "tone": "playful"},
+      {"who": "N", "text": "It ate the bench. And grew.", "tone": "excited"},
+      {"who": "PIP", "text": "Yum!", "tone": "shout"}
+    ], "sfx": [{"name": "boing", "at": 0.9}, {"name": "boing", "at": 3.0}, {"name": "hit", "at": 4.1, "gain": 0.5}]},
+    {"id": "giant", "lines": [
+      {"who": "N", "text": "By lunchtime, it was eating the city.", "tone": "serious"},
+      {"who": "BENNY", "text": "Okay. Okay. There has to be a button for this.", "tone": "excited"}
+    ], "sfx": [{"name": "thud", "at": 0.3}, {"name": "thud", "at": 1.1}, {"name": "thud", "at": 1.9}, {"name": "riser", "at": 2.6, "gain": 0.5}]},
+    {"id": "refund", "lines": [
+      {"who": "N", "text": "There was. Refund.", "tone": "suspense", "gap": 0.4}
+    ], "sfx": [{"name": "tick", "at": 1.4}, {"name": "glitch", "at": 1.6, "gain": 0.6}, {"name": "whoosh_down", "at": 1.7, "gain": 0.6}], "min": 3.0},
+    {"id": "rewind", "lines": [
+      {"who": "N", "text": "Everything rewound. The city. The bench. The sandwich.", "tone": "excited"},
+      {"who": "BENNY", "text": "Phew.", "tone": "calm"}
+    ], "sfx": [{"name": "swoosh_up", "at": 0.1}, {"name": "swoosh_up", "at": 1.3}, {"name": "swoosh_up", "at": 2.3}, {"name": "cash", "at": 4.2}]},
+    {"id": "again", "lines": [
+      {"who": "N", "text": "And the machine gave him back his coin. Plus one more.", "tone": "suspense"},
+      {"who": "BENNY", "text": "Don't. Do it.", "tone": "whisper"}
+    ], "sfx": [{"name": "clink", "at": 1.2}, {"name": "clink", "at": 2.4}, {"name": "hit", "at": 4.6, "gain": 0.4}], "hold": 0.6}
+  ]
+}

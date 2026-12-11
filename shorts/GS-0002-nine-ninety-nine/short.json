@@ -1,0 +1,43 @@
+{
+  "id": "GS-0002",
+  "title": "Why $9.99 tricks your brain",
+  "kind": "explainer",
+  "fiction": false,
+  "research_file": "shorts/GS-0002-nine-ninety-nine/research.json",
+  "description": "Money psychology short. Original characters Benny and Pip (a tiny blob who runs Benny's brain).",
+  "music": {"mood": "upbeat", "level": 0.15},
+  "cast": {
+    "N": {"voice": "af_heart", "speed": 1.02},
+    "BENNY": {"voice": "am_puck", "speed": 1.06},
+    "PIP": {"voice": "af_sky", "speed": 1.18}
+  },
+  "scenes": [
+    {"id": "tags", "lines": [
+      {"who": "N", "text": "Why does nine ninety-nine feel so much cheaper than ten?", "tone": "excited"}
+    ], "sfx": [{"name": "swoosh_up", "at": 0.1}, {"name": "pop", "at": 0.5}, {"name": "pop", "at": 0.9}]},
+    {"id": "smug", "lines": [
+      {"who": "BENNY", "text": "Because it is cheaper!", "tone": "excited"},
+      {"who": "N", "text": "By one cent.", "tone": "calm", "gap": 0.5},
+      {"who": "BENNY", "text": "Oh.", "tone": "calm"}
+    ], "sfx": [{"name": "boing", "at": 1.9, "gain": 0.7}], "hold": 0.3},
+    {"id": "brain", "lines": [
+      {"who": "N", "text": "Your brain reads a price from left to right, and it grabs the first digit."},
+      {"who": "PIP", "text": "Nine! Small! Buy it!", "tone": "shout"}
+    ], "sfx": [{"name": "whoosh", "at": 0.0}, {"name": "tick", "at": 1.6}, {"name": "tick", "at": 2.0}, {"name": "tick", "at": 2.4}]},
+    {"id": "name", "lines": [
+      {"who": "N", "text": "Scientists call it the left digit effect.", "tone": "curious"}
+    ], "sfx": [{"name": "hit", "at": 1.1, "gain": 0.6}]},
+    {"id": "study", "lines": [
+      {"who": "N", "text": "In one study of ads, about sixty percent of prices ended in a nine.", "tone": "curious"}
+    ], "sfx": [{"name": "tick", "at": 0.3}, {"name": "tick", "at": 0.6}, {"name": "tick", "at": 0.9}, {"name": "tick", "at": 1.2}, {"name": "ding", "at": 2.6, "gain": 0.5}]},
+    {"id": "gas", "lines": [
+      {"who": "N", "text": "And in America, gas prices end in nine tenths of a cent.", "tone": "playful"},
+      {"who": "BENNY", "text": "Who even has a tenth of a cent?", "tone": "excited"}
+    ], "sfx": [{"name": "pop", "at": 0.2}]},
+    {"id": "end", "lines": [
+      {"who": "N", "text": "So next time you see a nine, round it up."},
+      {"who": "BENNY", "text": "Ten dollars. Huh. Nice try, brain.", "tone": "playful"},
+      {"who": "PIP", "text": "Worth a shot.", "tone": "playful"}
+    ], "sfx": [{"name": "cash", "at": 1.6}], "hold": 0.6}
+  ]
+}

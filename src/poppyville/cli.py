@@ -260,6 +260,30 @@ def cmd_produce(args: argparse.Namespace) -> int:
     return 1 if res["status"] == BLOCKED else 0
 
 
+def cmd_validate_explainer(args: argparse.Namespace) -> int:
+    """Check general-audience scripts (explainers, true stories, quizzes) and their research dossiers."""
+    from .modes import validate_script
+
+    root = _root()
+    files = [_resolve(f) for f in args.files] if args.files else sorted((root / "explainers").glob("*/script.json"))
+    if not files:
+        print("no general-audience scripts found (looked for explainers/*/script.json)")
+        return 0
+    bad = 0
+    for path in files:
+        script = load_json(path)
+        research = None
+        rf = script.get("research_file")
+        if rf:
+            cand = [path.parent / Path(rf).name, root / rf]
+            found = next((c for c in cand if c.is_file()), None)
+            research = load_json(found) if found else None
+        rep = validate_script(script, research=research)
+        print(rep.format())
+        bad += 0 if rep.ok else 1
+    return 1 if bad else 0
+
+
 def cmd_controls(args: argparse.Namespace) -> int:
     print(json.dumps(load_controls(_root() / "records/publishing_controls.json"), indent=2))
     return 0
@@ -274,6 +298,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--all", action="store_true")
     s.add_argument("--novelty", action="store_true", help="also check repetition against the episode history")
     s.set_defaults(fn=cmd_validate)
+
+    s = sub.add_parser("validate-explainer",
+                       help="check general-audience scripts and their research sources (explainers/*/script.json)")
+    s.add_argument("files", nargs="*")
+    s.set_defaults(fn=cmd_validate_explainer)
 
     s = sub.add_parser("render-script", help="render a script JSON to Markdown (and optional SRT)")
     s.add_argument("file")
