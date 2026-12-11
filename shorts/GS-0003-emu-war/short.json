@@ -1,0 +1,39 @@
+{
+  "id": "GS-0003",
+  "title": "The war Australia lost... to birds",
+  "kind": "true_story",
+  "fiction": false,
+  "research_file": "shorts/GS-0003-emu-war/research.json",
+  "description": "True story: the Emu War, Western Australia, 1932. Cartoon re-enactment with original characters; soldiers are generic, not portraits of real people.",
+  "music": {"mood": "tense", "level": 0.15},
+  "cast": {
+    "N": {"voice": "bm_george", "speed": 1.03, "lang": "en-gb"}
+  },
+  "scenes": [
+    {"id": "hook", "lines": [
+      {"who": "N", "text": "In 1932, Australia sent its army into battle.", "tone": "serious"},
+      {"who": "N", "text": "Against birds.", "tone": "suspense"}
+    ], "sfx": [{"name": "riser", "at": 0.2, "gain": 0.5}, {"name": "hit", "at": 3.1, "gain": 0.8}]},
+    {"id": "farms", "lines": [
+      {"who": "N", "text": "About twenty thousand emus had invaded the farms of Western Australia, eating crops and smashing fences."}
+    ], "sfx": [{"name": "crack", "at": 2.5, "gain": 0.5}, {"name": "crack", "at": 3.4, "gain": 0.5}]},
+    {"id": "army", "lines": [
+      {"who": "N", "text": "So the farmers asked for help. The army sent soldiers, two machine guns, and ten thousand bullets.", "tone": "playful"}
+    ], "sfx": [{"name": "swoosh_up", "at": 0.1}, {"name": "thud", "at": 3.0}, {"name": "thud", "at": 3.6}]},
+    {"id": "battle", "lines": [
+      {"who": "N", "text": "But the emus did something nobody expected.", "tone": "suspense"},
+      {"who": "N", "text": "They split into tiny groups, and ran.", "tone": "excited"}
+    ], "sfx": [{"name": "glitch", "at": 0.3, "gain": 0.3}, {"name": "whoosh", "at": 3.2}, {"name": "whoosh", "at": 3.6}, {"name": "whoosh", "at": 4.0}]},
+    {"id": "numbers", "lines": [
+      {"who": "N", "text": "The commander reported nine thousand eight hundred and sixty bullets fired, and nine hundred and eighty six emus.", "tone": "calm"},
+      {"who": "N", "text": "Historians think even that was exaggerated.", "tone": "playful"}
+    ], "sfx": [{"name": "tick", "at": 0.5}, {"name": "tick", "at": 1.0}, {"name": "tick", "at": 1.5}, {"name": "tick", "at": 2.0}, {"name": "boing", "at": 6.8, "gain": 0.6}]},
+    {"id": "quote", "lines": [
+      {"who": "N", "text": "He said the emus could face machine guns with the invulnerability of tanks.", "tone": "serious"}
+    ], "sfx": [{"name": "hit", "at": 0.1, "gain": 0.5}]},
+    {"id": "end", "lines": [
+      {"who": "N", "text": "By December, the soldiers went home.", "tone": "serious"},
+      {"who": "N", "text": "The emus? Still there.", "tone": "playful"}
+    ], "sfx": [{"name": "ding", "at": 3.0, "gain": 0.4}], "hold": 0.8}
+  ]
+}

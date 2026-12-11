@@ -1,0 +1,46 @@
+{
+  "id": "GS-0001",
+  "title": "He fell into a hole and found gold... then this happened",
+  "kind": "story",
+  "fiction": true,
+  "description": "Original comedy short with a dream twist. Original character Benny. Fiction, no factual claims.",
+  "music": {"mood": "mystery", "level": 0.17},
+  "cast": {
+    "N": {"voice": "af_heart", "speed": 1.0},
+    "BENNY": {"voice": "am_puck", "speed": 1.06, "gain": 1.0}
+  },
+  "scenes": [
+    {"id": "walk", "lines": [
+      {"who": "N", "text": "What would you do if the ground just swallowed you?", "tone": "suspense"}
+    ], "sfx": [{"name": "riser", "at": 0.6, "gain": 0.6}], "hold": 0.1},
+    {"id": "crack", "lines": [
+      {"who": "BENNY", "text": "Huh?", "tone": "curious", "gap": 0.15}
+    ], "sfx": [{"name": "crack", "at": 0.1}, {"name": "crack", "at": 0.7}], "min": 1.3, "hold": 0.0},
+    {"id": "fall", "lines": [
+      {"who": "BENNY", "text": "Aaaaaah!", "tone": "shout"},
+      {"who": "N", "text": "Benny fell. Deep. Really, really deep."}
+    ], "sfx": [{"name": "whoosh_down", "at": 0.0}], "hold": 0.0},
+    {"id": "bottom", "lines": [
+      {"who": "BENNY", "text": "Ow. Okay. No ladder. No signal. Great."},
+      {"who": "N", "text": "So he did the only thing he could do."}
+    ], "sfx": [{"name": "thud", "at": 0.0, "gain": 1.0}], "hold": 0.1},
+    {"id": "dig", "lines": [
+      {"who": "N", "text": "He dug. And dug. And dug.", "tone": "playful"}
+    ], "sfx": [{"name": "dig", "at": 0.2}, {"name": "dig", "at": 0.75}, {"name": "dig", "at": 1.3}, {"name": "dig", "at": 1.85}, {"name": "dig", "at": 2.4}], "min": 3.0},
+    {"id": "clink", "lines": [
+      {"who": "BENNY", "text": "Wait. Is that... gold?", "tone": "whisper"}
+    ], "sfx": [{"name": "clink", "at": 0.0, "gain": 1.0}, {"name": "shimmer", "at": 1.0}], "hold": 0.3},
+    {"id": "rich", "lines": [
+      {"who": "N", "text": "It was gold. Tons of it. Benny bought a mansion, a golden car, and a pet tiger named Steve.", "tone": "excited"},
+      {"who": "BENNY", "text": "I'm rich!", "tone": "shout"}
+    ], "sfx": [{"name": "coins", "at": 0.2}, {"name": "cash", "at": 2.6}, {"name": "pop", "at": 4.2}], "hold": 0.2},
+    {"id": "alarm", "lines": [
+      {"who": "N", "text": "And then...", "tone": "suspense", "gap": 0.6}
+    ], "sfx": [{"name": "alarm", "at": 1.0, "gain": 0.7}, {"name": "hit", "at": 1.0}], "min": 2.6, "hold": 0.0},
+    {"id": "bed", "lines": [
+      {"who": "BENNY", "text": "Noooo. A dream. Of course it was a dream.", "tone": "calm"},
+      {"who": "N", "text": "But then, why was there a shovel next to his bed?", "tone": "suspense"}
+    ], "sfx": [{"name": "ding", "at": 0.0, "gain": 0.3}], "hold": 0.2},
+    {"id": "shovel", "lines": [], "sfx": [{"name": "hit", "at": 0.1}, {"name": "glitch", "at": 0.1, "gain": 0.4}], "min": 2.2, "hold": 0.0}
+  ]
+}

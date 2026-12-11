@@ -1,0 +1,19 @@
+{
+  "video_id": "GS-0002",
+  "topic": "Charm prices (9.99) and the left-digit effect",
+  "claims": [
+    {"id": "c1", "text": "People anchor on the leftmost digit of a price, so just-below prices such as 9.99 are perceived as lower than they are; the term left-digit effect is from Thomas and Morwitz (2005).",
+     "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Psychological_pricing", "publisher": "Wikipedia", "date": "2026-11-23", "accessed": "2026-12-11",
+       "evidence": "Consumers 'tend to perceive just-below prices (also referred to as \"odd prices\") as being lower than they are'; Thomas and Morwitz (2005) attribute the bias to anchoring on the leftmost digit."}]},
+    {"id": "c2", "text": "A 1997 study of advertised prices found about 60% ended in 9 (60.7%), 30% in 5 and 7% in 0.",
+     "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Psychological_pricing", "publisher": "Wikipedia (citing Marketing Bulletin, 1997)", "date": "2026-11-23", "accessed": "2026-12-11",
+       "evidence": "Table of price endings in advertised prices: 60.7% ended in 9, 28.6% in 5, 7.5% in 0."}]},
+    {"id": "c3", "text": "US gasoline prices almost always end in 9/10 of a cent (e.g. US$3.599).",
+     "confidence": "established",
+     "sources": [{"url": "https://en.wikipedia.org/wiki/Psychological_pricing", "publisher": "Wikipedia", "date": "2026-11-23", "accessed": "2026-12-11",
+       "evidence": "Gasoline prices in the US almost always end in 9/10 of a cent, for example US$3.599."}]}
+  ],
+  "notes": "Only one source (Wikipedia, which cites the underlying studies) was read. Recommended before a high-profile repost: check the Thomas & Morwitz 2005 paper and the 1997 Marketing Bulletin study directly. The narration says 'In one study of ads' and 'about sixty percent' to stay accurate."
+}
