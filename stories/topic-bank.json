@@ -1,0 +1,29 @@
+{
+  "description": "Ideas only. Every fact is researched and sourced when the script is written; drop a topic if sources disagree.",
+  "topics": [
+    {"id": "T-001", "category": "inventions", "structure": "underdog_vindicated", "topic": "Harry Beck's London Underground diagram", "angle": "an unasked-for map, rejected as too radical, now copied by metros worldwide", "status": "scripted"},
+    {"id": "T-002", "category": "engineering", "structure": "problem_and_clever_fix", "topic": "Why the Leaning Tower of Pisa stopped leaning further", "angle": "centuries of leaning, then engineers removed soil from the high side", "status": "open"},
+    {"id": "T-003", "category": "science", "structure": "myth_busted", "topic": "Does lightning never strike the same place twice", "angle": "tall buildings are hit again and again", "status": "open"},
+    {"id": "T-004", "category": "space", "structure": "race_against_time", "topic": "Apollo 13 and the square filter in a round hole", "angle": "astronauts and engineers improvise a carbon dioxide fix from spare parts", "status": "open"},
+    {"id": "T-005", "category": "nature", "structure": "how_it_works", "topic": "How a woodpecker hits wood without hurting its head", "angle": "what scientists found when they filmed and measured the impact", "status": "open"},
+    {"id": "T-006", "category": "history", "structure": "unlikely_origin", "topic": "Why keyboards use the QWERTY layout", "angle": "a layout born from typewriters, not computers", "status": "open"},
+    {"id": "T-007", "category": "engineering", "structure": "how_it_works", "topic": "How the Panama Canal lifts ships over a continent", "angle": "water-filled locks act as staircases", "status": "open"},
+    {"id": "T-008", "category": "inventions", "structure": "unlikely_origin", "topic": "The microwave oven and the melted chocolate bar", "angle": "a radar engineer notices something odd in his pocket", "status": "open"},
+    {"id": "T-009", "category": "science", "structure": "quiz_guess", "topic": "Quiz: which falls faster in a vacuum, a hammer or a feather", "angle": "the Moon test filmed during Apollo 15", "status": "open"},
+    {"id": "T-010", "category": "places_and_records", "structure": "quiz_guess", "topic": "Quiz: which country has the most time zones", "angle": "the answer is not the biggest country", "status": "open"},
+    {"id": "T-011", "category": "nature", "structure": "find_it", "topic": "Find the camouflaged animal: the leaf-tailed gecko", "angle": "a picture puzzle, then how the camouflage works", "status": "open"},
+    {"id": "T-012", "category": "engineering", "structure": "find_it", "topic": "Spot what is wrong with this bridge design", "angle": "a picture puzzle about load paths, then the real bridge that taught the lesson", "status": "open"},
+    {"id": "T-013", "category": "history", "structure": "race_against_time", "topic": "The Great Stink of London and the sewer that solved it", "angle": "a hot summer forces Parliament to fund Bazalgette's sewers", "status": "open"},
+    {"id": "T-014", "category": "inventions", "structure": "underdog_vindicated", "topic": "Ignored warnings: the engineer who added a safety net to the Golden Gate Bridge", "angle": "a costly net that saved workers' lives", "status": "open"},
+    {"id": "T-015", "category": "space", "structure": "how_it_works", "topic": "How the James Webb telescope unfolded in space", "angle": "hundreds of single points of failure, all worked", "status": "open"},
+    {"id": "T-016", "category": "science", "structure": "myth_busted", "topic": "Do goldfish really have a three-second memory", "angle": "experiments that trained fish to remember", "status": "open"},
+    {"id": "T-017", "category": "places_and_records", "structure": "how_it_works", "topic": "Why Indian Railways time tables run on one time zone", "angle": "one standard time across a very wide country", "status": "open"},
+    {"id": "T-018", "category": "history", "structure": "unlikely_origin", "topic": "Why ships say SOS", "angle": "chosen for being easy to send in Morse code, not for its words", "status": "open"},
+    {"id": "T-019", "category": "engineering", "structure": "problem_and_clever_fix", "topic": "Taipei 101's giant ball that stops the tower swaying", "angle": "a tuned mass damper you can visit", "status": "open"},
+    {"id": "T-020", "category": "nature", "structure": "quiz_guess", "topic": "Quiz: which animal sleeps the most", "angle": "three choices and a surprising winner", "status": "open"},
+    {"id": "T-021", "category": "inventions", "structure": "problem_and_clever_fix", "topic": "Why cats' eyes road studs were invented", "angle": "a road-mender's idea for driving at night", "status": "open"},
+    {"id": "T-022", "category": "science", "structure": "find_it", "topic": "Find the odd one out: which of these is not a mammal", "angle": "a picture puzzle, then what really makes a mammal", "status": "open"},
+    {"id": "T-023", "category": "history", "structure": "underdog_vindicated", "topic": "The Dabbawalas of Mumbai and their lunch-box code", "angle": "a delivery system built on a simple painted code", "status": "open"},
+    {"id": "T-024", "category": "space", "structure": "myth_busted", "topic": "Can you see the Great Wall of China from space", "angle": "what astronauts actually report", "status": "open"}
+  ]
+}

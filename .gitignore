@@ -56,3 +56,6 @@ third_party/
 
 # Production working folders (renders, audio, run reports) stay local
 assets/video/
+
+# Local audit of spending-guard checks
+records/spend-guard-log.json

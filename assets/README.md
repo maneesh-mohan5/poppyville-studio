@@ -10,4 +10,4 @@ Each asset record should include:
 - Licence/rights and permitted use
 - Version and approval status
 
-Character reference designs are proposals until the owner approves them. Use consistent character identity across shots. Do not clone real children's voices or use unlicensed music/artwork.
+Character reference designs are proposals until the owner approves them. Use consistent character identity across shots. Do not clone anyone's voice or use unlicensed music, artwork or 3D models (CC0 or owner-made only).

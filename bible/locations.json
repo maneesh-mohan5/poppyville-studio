@@ -1,24 +1,17 @@
 {
   "version": "0.1.0",
-  "status": "PROPOSED set designs; the list of location types comes from the owner's brief.",
+  "note": "Set kits. Each story dresses a kit with period and place details in the scene description; the kit keeps lighting and camera rules consistent.",
   "locations": {
-    "house_exterior": {"name": "Family house (exterior)", "kind": "outdoor", "anchors": ["two-storey cream house with a terracotta-orange sloping roof", "coral-red front door with a small porch and swing seat", "round attic window", "potted tulsi and marigolds beside the steps", "green wooden gate and low white fence"], "notes": "Always the same colours and shape; the single most recognisable set."},
-    "living_room": {"name": "Living room", "kind": "indoor", "anchors": ["teal sofa with mustard and coral cushions", "low wooden coffee table", "large window with white curtains", "bookshelf with picture books", "round rug in cream and sky-blue"], "notes": "Toys often spread on the rug."},
-    "kitchen": {"name": "Kitchen", "kind": "indoor", "anchors": ["open-plan kitchen with sunny window above the sink", "wooden breakfast table with four chairs and a toddler booster seat", "cream cabinets with sky-blue handles", "fruit basket on the counter", "fridge with children's drawings", "dog bowl and cat bed in one corner"], "notes": "Stove is on the far wall, away from the table; adults only at the stove."},
-    "children_bedrooms": {"name": "Children's bedrooms", "kind": "indoor", "anchors": ["Sophie's room: lavender walls, drawing desk, shelf of books", "Leo and Max's shared room: sky-blue walls, toy-vehicle shelf, bunk bed and toddler cot", "night-light shaped like a moon"], "notes": "Two rooms, one location tag."},
-    "study_area": {"name": "Study area", "kind": "indoor", "anchors": ["small nook on the landing with a wooden desk", "desk lamp with a yellow shade", "pencil pots and paper stacks", "corkboard with school timetable"], "notes": "Homework and Oliver's/Emma's laptop work."},
-    "backyard": {"name": "Backyard", "kind": "outdoor", "anchors": ["small lawn with a wooden fence", "tyre swing on a tree", "washing line", "paddling-pool corner", "back door to the kitchen", "wooden shed with a green door"], "notes": "Pet bath and play area."},
-    "garden": {"name": "Vegetable and fruit garden", "kind": "outdoor", "anchors": ["three raised wooden beds with tomato, chilli and coriander", "guava tree and a small lemon tree", "flower border of marigolds and sunflowers", "watering can, trowel and wheelbarrow", "hand-painted plant labels"], "notes": "Borders the backyard."},
-    "school": {"name": "School (exterior)", "kind": "outdoor", "anchors": ["friendly low red-and-cream building", "painted rainbow gate", "bicycle stands", "playground behind the fence"], "notes": "Name-free; no real school branding."},
-    "classroom": {"name": "Classroom", "kind": "indoor", "anchors": ["colourful alphabet and number frieze", "round tables with small chairs", "reading corner with bean bags", "plant on the windowsill", "whiteboard with simple drawings"], "notes": "Ms. Meera's class."},
-    "playground": {"name": "Community playground", "kind": "outdoor", "anchors": ["rubber-matted play area", "slide, swings and a small climbing frame", "sand pit", "benches for parents", "low safe equipment sized for ages 2-8"], "notes": "Always supervised; safe-play behaviour."},
-    "grocery_shop": {"name": "Local grocery shop", "kind": "indoor", "anchors": ["small neighbourhood store with wooden shelves", "baskets of rice, lentils, snacks", "weighing scale on the counter", "Mr. Dev behind the counter"], "notes": "No real product brands."},
-    "bakery": {"name": "Bakery", "kind": "indoor", "anchors": ["glass counter with breads, buns and cakes", "warm yellow lighting", "chalkboard menu with pictograms", "Mrs. Okafor in a flour-dusted apron"], "notes": "No real brands."},
-    "fruit_veg_shop": {"name": "Fruit and vegetable shop", "kind": "outdoor", "anchors": ["open-front stall with colourful crates", "pyramids of oranges and apples", "hand-drawn price tags with pictograms", "striped awning"], "notes": "Good for colours and counting."},
-    "stationery_shop": {"name": "Stationery shop", "kind": "indoor", "anchors": ["racks of crayons and notebooks", "jars of pencils", "colourful paper rolls", "small counter bell"], "notes": "Sophie's favourite place."},
-    "park": {"name": "Community park", "kind": "outdoor", "anchors": ["wide green lawn", "winding path and wooden bridge over a small pond", "big shady banyan-style tree", "picnic benches", "ducks on the pond"], "notes": "Mr. Tan plays the flute here."},
-    "neighbours_house": {"name": "Neighbours' houses", "kind": "outdoor", "anchors": ["Auntie Rosa's house with a yellow door and flower-filled balcony", "Mr. Tan's house with wind chimes", "shared low hedge"], "notes": "Each neighbour's house has its own door colour."},
-    "street": {"name": "Streets and sidewalks", "kind": "outdoor", "anchors": ["quiet tree-lined lane", "wide painted sidewalk with a zebra crossing", "small traffic lights", "letterbox and lamp posts"], "notes": "Road-safety stories; adults always hold hands at crossings."},
-    "celebration_venue": {"name": "Birthday and celebration locations", "kind": "mixed", "anchors": ["living room or backyard decorated with bunting", "paper lanterns and balloons", "long table with food and a cake", "festival rangoli at the door when relevant"], "notes": "Festival decor is respectful, inclusive and varied."}
+    "explainer_stage": {"name": "Explainer stage", "kind": "indoor", "anchors": ["soft gradient backdrop", "floating diagram panels", "one spotlight"], "notes": "For diagrams, maps and numbers"},
+    "office": {"name": "Office", "kind": "indoor", "anchors": ["desks", "filing cabinets", "window with city view"]},
+    "workshop": {"name": "Workshop or drawing room", "kind": "indoor", "anchors": ["workbench", "tools on a pegboard", "desk lamp"]},
+    "lab": {"name": "Laboratory", "kind": "indoor", "anchors": ["benches", "glassware", "whiteboard"]},
+    "street": {"name": "Street", "kind": "outdoor", "anchors": ["pavement", "shopfronts", "lamp posts"]},
+    "station": {"name": "Station or transport hub", "kind": "indoor", "anchors": ["platform edge with safety line", "signboards", "benches"]},
+    "construction_site": {"name": "Construction site", "kind": "outdoor", "anchors": ["scaffolding", "crane", "safety barriers"]},
+    "landscape": {"name": "Open landscape", "kind": "outdoor", "anchors": ["hills", "big sky", "path"]},
+    "sea": {"name": "Sea or harbour", "kind": "outdoor", "anchors": ["water", "dock", "horizon"]},
+    "space": {"name": "Space", "kind": "mixed", "anchors": ["stars", "planet limb", "spacecraft"]},
+    "historic_town": {"name": "Historic town", "kind": "outdoor", "anchors": ["period buildings", "cobbles", "market stalls"]}
   }
 }

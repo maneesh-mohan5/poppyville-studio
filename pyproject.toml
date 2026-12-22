@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "poppyville"
 version = "0.2.0"
-description = "Poppyville Studio: story, validation, planning, storyboard and publishing-gate tools (no spending, no uploads)"
+description = "Poppyville Studio: script validation, fact sourcing, local production and publishing-gate tools for true-story, science and quiz shorts (no spending, no uploads)"
 requires-python = ">=3.10"
 dependencies = []
 

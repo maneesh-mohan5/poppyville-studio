@@ -51,16 +51,16 @@ def build_package(review_root, eid, stage, items_missing=()):
 
 def controls(**kw):
     c = {"master_pause": False, "automated_publishing_enabled": False, "approval_phase_days": 7,
-         "first_publish_date": None, "automation_authorisation": None, "audience_setting_required": "made_for_kids"}
+         "first_publish_date": None, "automation_authorisation": None, "audience_setting_required": "not_made_for_kids"}
     c.update(kw)
     return c
 
 
 # ---- tracker --------------------------------------------------------------------------------
-def test_register_creates_unpublished_made_for_kids_record(store):
+def test_register_creates_unpublished_general_audience_record(store):
     rec = store.get("PV-001")
     assert rec["production_status"] == "scripted" and rec["publishing_status"] == "unpublished"
-    assert rec["youtube_audience"] == "made_for_kids" and rec["video_file"] is None and rec["approval"] is None
+    assert rec["youtube_audience"] == "not_made_for_kids" and rec["video_file"] is None and rec["approval"] is None
     assert store.summary()["published"] == 0
 
 
@@ -155,7 +155,7 @@ def test_happy_path_passes_gate_and_queues(store, tmp_path):
 def test_default_controls_file_is_paused_and_not_automated():
     c = load_controls(Path(__file__).resolve().parents[1] / "records/publishing_controls.json")
     assert c["master_pause"] is True and c["automated_publishing_enabled"] is False
-    assert c["audience_setting_required"] == "made_for_kids" and c["first_publish_date"] is None
+    assert c["audience_setting_required"] == "not_made_for_kids" and c["first_publish_date"] is None
 
 
 def test_master_pause_blocks_everything(store, tmp_path):
@@ -232,11 +232,11 @@ def test_no_package_at_all(tmp_path):
     assert package_status("PV-404", tmp_path, "pending") == (False, ["manifest.json"])
 
 
-def test_audience_must_be_made_for_kids(store, tmp_path):
+def test_audience_must_match_the_controls(store, tmp_path):
     root = approved_episode(store, tmp_path)
-    store.get("PV-001")["youtube_audience"] = "not_made_for_kids"
+    store.get("PV-001")["youtube_audience"] = "made_for_kids"
     res = check_publishable(store.get("PV-001"), controls(), root, NOW)
-    assert any("Made for Kids" in r for r in res.reasons)
+    assert any("must be 'not_made_for_kids'" in r for r in res.reasons)
 
 
 def test_unknown_episode(tmp_path):

@@ -2,3 +2,4 @@
 # name|url|commit|licence|why
 youtube-agent-skill|https://github.com/jakeschincariol/youtube-agent-skill|a2feb2104981a375ffd4f87ee04f4f5344ac43c6|MIT|title/thumbnail linter, retention reader, weekly planner (second opinion only)
 kokoro|https://github.com/hexgrad/kokoro|dfb907a02bba8152ca444717ca5d78747ccb4bec|Apache-2.0|free on-device voices (reference; install with pip install kokoro)
+claude-animated-shorts|https://github.com/mromidev/claude-animated-shorts|e3b817b6afc6cd413466d43f11ba31209e034bbf|MIT|reference workflow for 2D characters in lit 3D sets (three.js), procedural SFX and frame QA; study the method, never copy its look or reference frames

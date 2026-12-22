@@ -21,6 +21,16 @@ mkdir -p ~/Projects && mv ~/Downloads/poppyville-studio.zip ~/Projects/ && cd ~/
 unzip poppyville-studio.zip && cd poppyville-studio
 ```
 
+## Fastest way: one command (Windows)
+
+After cloning (step 6) or unzipping, in PowerShell inside the project folder:
+```
+powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
+```
+It installs Python, Node.js, Git, ffmpeg, espeak-ng and Inkscape (free, via winget), the project commands, Kokoro
+voices, the HyperFrames skills and the pinned helpers, creates `.env`, then runs the setup check. Mac:
+`bash scripts/setup-mac.sh`. Safe to run again. Steps 2-4 below are the same thing done by hand.
+
 ## 2. Free tools (once)
 
 Windows:
@@ -80,10 +90,6 @@ Sign in through the browser window if asked. Never paste a password or token int
 | You type | What happens |
 |---|---|
 | `/pv-session` | Short status, the one next step |
-| `/pv-plan-week` | Next episodes planned against the content mix |
-| `/pv-episode` | One new script: validated, storyboarded, animatic rendered, title checked; you approve |
-| `/pv-animatic` | A timing preview video of any script |
-| `/pv-style-test` | Prompts to try one character in several styles; you choose the look |
-| `/pv-review-package` | Everything for your final review; you say yes or no |
+| `/pv-story` | One new sourced script: validated, title checked, timing preview rendered; you approve |
 
 Work in short sessions; Pro limits reset over a few hours.

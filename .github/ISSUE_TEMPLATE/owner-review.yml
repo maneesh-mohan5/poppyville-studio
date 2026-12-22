@@ -20,5 +20,5 @@ body:
     attributes:
       label: Confirmation
       options:
-        - label: I watched the final video, read the title and description, and checked the audience is Made for Kids
+        - label: I watched the final video, read the title and description, and checked the facts against the listed sources and that the audience is set to not Made for Kids
           required: true

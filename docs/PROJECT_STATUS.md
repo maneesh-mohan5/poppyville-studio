@@ -1,5 +1,17 @@
 # Project Status
 
+## 9 Dec 2026: new format (owner decision)
+- Poppyville is now a general-audience channel of true stories, science, quizzes and picture puzzles
+  (`docs/new-format.md`). The kids format is archived in `archive/kids-format/`.
+- WORKING: new script validator (sources, fact claims, unsourced numbers, hook timing, beats, narration speed,
+  real-person rules, safety and sensitive words), originality check (topic, hook, structure, set and category
+  cool-downs), topic bank and `topics` command, honest-title check, general-audience publishing gate.
+- WORKING (placeholder art): the local production engine renders the new format end to end as a tech test.
+- Sample script PV-101 (Harry Beck's Tube map) passes with 0 errors and 0 warnings; not approved.
+- Blocked on the owner: design and narrator-voice approval, role puppets, YouTube audience setting.
+
+## Earlier history (kids format)
+
 **Updated:** 2026-12-08 (repository continuation)  
 **Repository:** `maneesh-mohan5/poppyville-studio` (private)
 

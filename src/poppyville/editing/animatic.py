@@ -19,10 +19,9 @@ from typing import Any
 
 W, H, FPS = 1080, 1920, 24
 
-# Character signature colours (character bible: colour coding).
-CHAR_COLOURS = {"oliver": "#1F7A7A", "emma": "#E8503A", "sophie": "#A98BE0", "leo": "#5BB8E8",
-                "max": "#FFC83D", "charlie": "#C8963E", "daisy": "#222222"}
-BEAT_COLOURS = {"hook": "#E8503A", "situation": "#5BB8E8", "incident": "#FFC83D", "resolution": "#5DB85C", "payoff": "#A98BE0"}
+# Beat colours for the timing cards (role colours come from bible/character-bible.json).
+BEAT_COLOURS = {"hook": "#FF6B3D", "setup": "#2EC4B6", "stakes": "#6C63FF", "escalation": "#FFD166", "payoff": "#5DB85C",
+                "button": "#9AA5B1"}
 
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -89,7 +88,7 @@ def shot_cards(ep: dict[str, Any], bible: dict[str, Any]) -> list[dict[str, Any]
                 "shot_id": sh["shot_id"], "start": float(sh["start"]), "end": float(sh["end"]),
                 "duration": round(float(sh["end"]) - float(sh["start"]), 3),
                 "beat": sc.get("beat", ""), "beat_colour": BEAT_COLOURS.get(sc.get("beat", ""), "#888888"),
-                "lead_colour": CHAR_COLOURS.get(lead or "", "#888888"),
+                "lead_colour": bible["characters"].get(lead or "", {}).get("colour", "#888888"),
                 "header": f'{sh["shot_id"]}  {sc.get("beat", "").upper()}  {sh.get("shot_type", "")}',
                 "cast": ", ".join(names.get(c, c) for c in sh.get("characters") or []),
                 "body": body,

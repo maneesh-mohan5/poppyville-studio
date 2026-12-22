@@ -16,27 +16,22 @@ def test_validate_all_pilots(tmp_repo, capsys):
 
 
 def test_validate_fails_on_a_broken_script(tmp_repo, capsys):
-    p = tmp_repo / "episodes/episode-001-breakfast-mixup.json"
+    p = tmp_repo / "episodes/episode-101-tube-map-too-radical.json"
     ep = json.loads(p.read_text())
-    ep["scenes"][1]["shots"][1]["dialogue"][0]["line"] = "That is stupid!"
+    ep["scenes"][1]["shots"][1]["dialogue"][0]["line"] = "Damn, that map!"
     p.write_text(json.dumps(ep))
     assert run("validate", str(p)) == 1
     assert "E_BANNED_WORD" in capsys.readouterr().out
 
 
-def test_register_then_storyboard_moves_status_forward(tmp_repo, capsys):
+def test_register_then_status(tmp_repo, capsys):
     assert run("register", "--all") == 0
     hist = json.loads((tmp_repo / "stories/episode-history.json").read_text())["episodes"]
-    ids = [h["episode_id"] for h in hist]
-    assert ids[-3:] == ["PV-001", "PV-002", "PV-003"] and len(ids) == len(list((tmp_repo / "episodes").glob("episode-*.json")))
-    assert {h["production_status"] for h in hist} == {"validated"}
-    assert run("storyboard", str(tmp_repo / "episodes/episode-001-breakfast-mixup.json")) == 0
-    assert (tmp_repo / "episodes/storyboards/episode-001-breakfast-mixup-storyboard.json").is_file()
-    assert (tmp_repo / "episodes/storyboards/episode-001-breakfast-mixup-storyboard.md").is_file()
+    assert [h["episode_id"] for h in hist] == ["PV-101"]
+    assert hist[0]["production_status"] == "validated" and hist[0]["youtube_audience"] == "not_made_for_kids"
+    assert hist[0]["structure"] == "underdog_vindicated"
     run("status")
-    assert "storyboarded" in capsys.readouterr().out
-    log = json.loads((tmp_repo / "records/episode_log.json").read_text())["events"]
-    assert [e["to"] for e in log if e["episode_id"] == "PV-001"] == ["scripted", "validated", "storyboarded"]
+    assert "validated" in capsys.readouterr().out
 
 
 def test_register_is_idempotent(tmp_repo, capsys):
@@ -49,7 +44,7 @@ def test_register_is_idempotent(tmp_repo, capsys):
 
 
 def test_register_refuses_invalid_script(tmp_repo):
-    p = tmp_repo / "episodes/episode-002-muddy-garden.json"
+    p = tmp_repo / "episodes/episode-101-tube-map-too-radical.json"
     ep = json.loads(p.read_text())
     ep["aspect_ratio"] = "16:9"
     p.write_text(json.dumps(ep))
@@ -57,39 +52,26 @@ def test_register_refuses_invalid_script(tmp_repo):
     assert json.loads((tmp_repo / "stories/episode-history.json").read_text())["episodes"] == []
 
 
-def test_storyboard_refuses_invalid_script(tmp_repo, capsys):
-    p = tmp_repo / "episodes/episode-001-breakfast-mixup.json"
-    ep = json.loads(p.read_text())
-    ep["location"] = "moon_base"
-    p.write_text(json.dumps(ep))
-    assert run("storyboard", str(p)) == 1
-    assert "not generated" in capsys.readouterr().out
-
-
 def test_render_script_writes_markdown_and_srt(tmp_repo):
-    p = tmp_repo / "episodes/episode-003-five-apples.json"
+    p = tmp_repo / "episodes/episode-101-tube-map-too-radical.json"
     assert run("render-script", str(p), "--srt") == 0
-    assert (tmp_repo / "episodes/episode-003-five-apples.md").read_text().startswith("#")
-    assert "-->" in (tmp_repo / "episodes/episode-003-five-apples.srt").read_text()
+    assert (tmp_repo / "episodes/episode-101-tube-map-too-radical.md").read_text().startswith("#")
+    assert "-->" in (tmp_repo / "episodes/episode-101-tube-map-too-radical.srt").read_text()
 
 
-def test_cost_estimate_prints_scenarios_and_a_no_spend_notice(tmp_repo, capsys):
-    p = tmp_repo / "episodes/episode-001-breakfast-mixup.json"
-    assert run("estimate-cost", str(p)) == 0
-    out = capsys.readouterr().out
-    assert "kling-3.0-omni-1080p" in out and "No spend has occurred" in out
-
-
-def test_plan_writes_plan_file(tmp_repo):
+def test_topics_skips_used_topics_and_rotates_structures(tmp_repo, capsys):
     run("register", "--all")
-    assert run("plan", "--n", "9", "--write") == 0
-    plan = json.loads((tmp_repo / "stories/weekly-content-plan.json").read_text())
-    assert len(plan["slots"]) == 9 and plan["slots"][0]["episode_number"] == 4
+    capsys.readouterr()
+    assert run("topics", "--n", "6") == 0
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert len(lines) == 6 and not any("Harry Beck" in l for l in lines)
+    structures = [l.split()[2] for l in lines]
+    assert all(a != b for a, b in zip(structures, structures[1:]))
 
 
 def test_check_publish_blocks_a_draft_and_default_controls_are_paused(tmp_repo, capsys):
     run("register", "--all")
-    assert run("check-publish", "PV-001") == 0
+    assert run("check-publish", "PV-101") == 0
     out = capsys.readouterr().out
     assert "BLOCKED:" in out and "master pause is ON" in out and "no real, non-empty .mp4" in out
 

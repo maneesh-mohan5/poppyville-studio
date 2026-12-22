@@ -1,0 +1,12 @@
+{
+  "description": "Owner switches for anything that could cost money. All false = the project can never spend. Only the owner changes this file.",
+  "allow_paid_plans": false,
+  "elevenlabs": {
+    "enabled_for": ["audition"],
+    "require_tier": "free",
+    "min_credits_left": 1000,
+    "commercial_licence_confirmed": false,
+    "note": "The ElevenLabs free plan has no commercial licence and needs attribution, so its audio is for auditions only, never in published videos."
+  },
+  "heygen_cloud_render": false
+}

@@ -77,7 +77,7 @@ def produce(script: Path, root: Path, tech_test: bool = False, synth=None, rende
         return blocked("script fails validation")
     title = check_title(ep["title"], "", [c["name"] for c in bible["characters"].values()])
     if not stage("title", title.ok, title.format()):
-        return blocked("title fails the kid-safe title check")
+        return blocked("title fails the honest-title check")
 
     work.mkdir(parents=True, exist_ok=True)
     srt = work / "captions.srt"
@@ -85,6 +85,10 @@ def produce(script: Path, root: Path, tech_test: bool = False, synth=None, rende
     (work / "script.md").write_text(render_markdown(ep, bible, locs, rules["category_labels"]), encoding="utf-8")
 
     voices: list[dict[str, Any]] = []
+    engine = load_voice_map(root).get("engine", "kokoro")
+    if "elevenlabs" in str(engine).lower() and not tech_test:
+        stage("voices", False, "ElevenLabs is audition-only (free plan has no commercial licence)")
+        return blocked("voice engine is ElevenLabs; published videos must use Kokoro voices")
     try:
         vm = synthesize_dialogue(ep, load_voice_map(root), work / "voices", synth=synth)
         voices = vm["lines"]
@@ -97,7 +101,7 @@ def produce(script: Path, root: Path, tech_test: bool = False, synth=None, rende
             return blocked(f"voices unavailable: {exc}")
 
     music = music_bed(ep, work / "audio" / "music.wav")
-    sfx = sfx_track(ep, work / "audio" / "sfx.wav")
+    sfx = sfx_track(ep, work / "audio" / "sfx.wav", root=root)
     stage("music_sfx", True, {"music_sha256": music["sha256"], "sfx_placed": len(sfx["placed"]), "needs_foley": sfx["needs_foley"]})
 
     meta = build_project(ep, bible, locs, root, work / "hyperframes",

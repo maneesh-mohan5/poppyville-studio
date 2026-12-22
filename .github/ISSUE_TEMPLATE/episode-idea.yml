@@ -1,5 +1,5 @@
-name: Episode idea
-description: Suggest a new Poppyville story
+name: Video idea
+description: Suggest a new Poppyville video (true story, science, myth, quiz or picture puzzle)
 labels: ["idea"]
 body:
   - type: input
@@ -10,16 +10,25 @@ body:
     id: category
     attributes:
       label: Category
-      options: [family_comedy, educational, pets_animals, songs_rhymes, friends_neighbours, emotions_relationships, outings_discoveries, festivals_occasions]
+      options: [engineering, science, history, inventions, nature, space, places_and_records]
+    validations: {required: true}
+  - type: dropdown
+    id: structure
+    attributes:
+      label: Structure
+      options: [underdog_vindicated, problem_and_clever_fix, myth_busted, unlikely_origin, how_it_works, race_against_time, quiz_guess, find_it]
     validations: {required: true}
   - type: textarea
     id: premise
-    attributes: {label: Premise (2-3 sentences), description: Everyday and grounded. No magic or fantasy.}
+    attributes: {label: Premise (2-3 sentences), description: What is surprising, and why is it true?}
     validations: {required: true}
+  - type: textarea
+    id: sources
+    attributes: {label: Sources you know of, description: Links to museums, official bodies, journals or reference works}
   - type: checkboxes
     id: safety
     attributes:
-      label: Safety
+      label: Checks
       options:
-        - label: Nothing in this idea is unsafe for a child to copy, or an adult handles it
+        - label: Nothing here invites dangerous copying, and no living person is mocked
           required: true

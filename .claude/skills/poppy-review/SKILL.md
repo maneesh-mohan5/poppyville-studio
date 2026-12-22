@@ -1,6 +1,6 @@
 ---
 name: poppy-review
-description: Run an independent quality, security, child-safety and project-rules review of Poppyville changes before commit.
+description: Run an independent quality, security, fact-sourcing, safety and project-rules review of Poppyville changes before commit.
 ---
 
 # Poppyville independent review

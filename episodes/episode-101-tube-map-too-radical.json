@@ -1,0 +1,512 @@
+{
+  "episode_id": "PV-101",
+  "number": 101,
+  "title": "The Tube map that was rejected as too radical",
+  "slug": "tube-map-too-radical",
+  "category": "inventions",
+  "format": "short",
+  "structure": "underdog_vindicated",
+  "duration_seconds": 60,
+  "aspect_ratio": "9:16",
+  "topic": "Harry Beck's London Underground diagram",
+  "topic_bank_id": "T-001",
+  "summary": "An out-of-work draughtsman redraws the London Underground as a clean diagram. It is handed back as too radical, gets a trial, and becomes the map metros around the world copy.",
+  "hook_line": "This map was rejected as too radical.",
+  "payoff": "After a trial, passengers loved it; it was printed in huge numbers and became the model for metro maps worldwide.",
+  "story_cast": {
+    "lead": {
+      "plays": "Harry Beck, Underground draughtsman (1902-1974)",
+      "real_person": true,
+      "living": false,
+      "costume": "1930s shirt and tie, rolled sleeves, pencil behind the ear"
+    },
+    "rival": {
+      "plays": "the Underground publicity office (a clerk standing in for it)",
+      "real_person": false,
+      "costume": "waistcoat, sleeve garters, round glasses"
+    },
+    "expert": {
+      "plays": "Frank Pick, London Transport's chief executive",
+      "real_person": true,
+      "living": false,
+      "costume": "dark three-piece suit"
+    },
+    "crowd": {
+      "plays": "1930s London passengers",
+      "real_person": false,
+      "costume": "hats and coats of the period"
+    }
+  },
+  "characters": [
+    "narrator",
+    "lead",
+    "rival",
+    "expert",
+    "crowd"
+  ],
+  "location": "station",
+  "sources": [
+    {
+      "id": "S1",
+      "publisher": "London Museum",
+      "title": "How Harry Beck revolutionised the Tube map",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/harry-beck-revolutionised-tube-map/",
+      "accessed": "2026-12-09"
+    },
+    {
+      "id": "S2",
+      "publisher": "London Transport Museum",
+      "title": "Transforming the Tube map: Harry Beck's iconic design",
+      "url": "https://ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design",
+      "accessed": "2026-12-09"
+    },
+    {
+      "id": "S3",
+      "publisher": "Transport for London",
+      "title": "Original 1933 Tube map",
+      "url": "https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/art-and-design/harry-becks-tube-map",
+      "accessed": "2026-12-09"
+    },
+    {
+      "id": "S4",
+      "publisher": "English Heritage",
+      "title": "Blue plaque: Harry Beck",
+      "url": "https://english-heritage.org.uk/visit/blue-plaques/harry-beck",
+      "accessed": "2026-12-09"
+    },
+    {
+      "id": "S5",
+      "publisher": "London Transport Museum",
+      "title": "A brief history of the pocket Underground map",
+      "url": "https://ltmuseum.co.uk/blog/brief-history-pocket-underground-map",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "fact_claims": [
+    {
+      "id": "F1",
+      "claim": "Harry Beck first devised his diagrammatic Underground map in 1931.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "F2",
+      "claim": "Beck was an electrical draughtsman for the Underground, and he was unemployed when he offered the design in 1931.",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "F3",
+      "claim": "The publicity office rejected the design at first as too radical, and Beck recalled it being handed back to him.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "F4",
+      "claim": "Beck persevered with a refined version and a trial was agreed; the first pocket edition was issued in January 1933.",
+      "source_ids": [
+        "S1",
+        "S5"
+      ]
+    },
+    {
+      "id": "F5",
+      "claim": "The trial showed it was just what the public wanted.",
+      "source_ids": [
+        "S3"
+      ]
+    },
+    {
+      "id": "F6",
+      "claim": "Some 850,000 pocket copies were printed in the first two months of 1933.",
+      "source_ids": [
+        "S4"
+      ]
+    },
+    {
+      "id": "F7",
+      "claim": "Frank Pick, chief executive of London Transport, said it was 'a better map than any we have had so far'.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "F8",
+      "claim": "Beck was the principal designer of the Tube map until 1959.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "F9",
+      "claim": "The map has influenced the design of many metro maps across the globe, and every Tube map is printed with a credit to Beck's original 1931 design.",
+      "source_ids": [
+        "S1",
+        "S4"
+      ]
+    }
+  ],
+  "safety_notes": [],
+  "music": {
+    "overall": "Light 1930s-flavoured piano and brushed drums at about 96 BPM, curious at the start, building to a warm, confident finish.",
+    "cues": [
+      {
+        "at": 0,
+        "cue": "single piano sting on the stamp"
+      },
+      {
+        "at": 15,
+        "cue": "music drops out for the rejection"
+      },
+      {
+        "at": 27,
+        "cue": "brushed drums come in, building"
+      },
+      {
+        "at": 40,
+        "cue": "full warm theme"
+      },
+      {
+        "at": 56,
+        "cue": "soft button chord"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_no": 1,
+      "beat": "hook",
+      "start": 0,
+      "end": 3,
+      "location": "station",
+      "description": "A crisp, colourful Tube diagram glows on a 1930s platform wall. A hand-drawn REJECTED stamp slams onto it.",
+      "shots": [
+        {
+          "shot_id": "1A",
+          "start": 0,
+          "end": 3,
+          "shot_type": "close-up",
+          "camera": "slow push-in on the map",
+          "characters": [],
+          "action": "The finished diagram fills the frame; a red rubber stamp thumps down across it.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "This map was rejected as too radical."
+            }
+          ],
+          "sfx": [
+            "stamp thump",
+            "station hum"
+          ],
+          "animation_prompt": "flat 2D diagram on a lit 3D platform wall, red stamp lands, warm key light",
+          "on_screen_text": [
+            "Too radical?"
+          ]
+        }
+      ]
+    },
+    {
+      "scene_no": 2,
+      "beat": "setup",
+      "start": 3,
+      "end": 15,
+      "location": "workshop",
+      "description": "Beck's small home drawing table, 1931. Tangled old maps pinned behind him.",
+      "shots": [
+        {
+          "shot_id": "2A",
+          "start": 3,
+          "end": 9,
+          "shot_type": "medium",
+          "camera": "side view, slow drift right",
+          "characters": [
+            "lead"
+          ],
+          "action": "@lead sits at a drawing table, sleeves rolled, sorting electrical diagrams into a box.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "London, 1931. Harry Beck draws electrical diagrams for the Underground, but right now he has no job."
+            }
+          ],
+          "sfx": [
+            "paper rustle",
+            "clock tick"
+          ],
+          "animation_prompt": "@lead at a drawing table in a cosy 1930s room, lamp light, flat cut-out character in a low-poly 3D set",
+          "on_screen_text": [
+            "1931"
+          ]
+        },
+        {
+          "shot_id": "2B",
+          "start": 9,
+          "end": 15,
+          "shot_type": "over-the-shoulder",
+          "camera": "over @lead's shoulder onto the paper",
+          "characters": [
+            "lead"
+          ],
+          "action": "@lead rules straight coloured lines; stations snap into even spacing; a messy old map behind him fades.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "So he redraws the whole Tube: straight lines, neat angles, stations evenly spaced."
+            }
+          ],
+          "sfx": [
+            "pencil scratch",
+            "ruler click"
+          ],
+          "animation_prompt": "@lead drawing a clean diagram with coloured lines, old tangled map fading in the background"
+        }
+      ]
+    },
+    {
+      "scene_no": 3,
+      "beat": "stakes",
+      "start": 15,
+      "end": 27,
+      "location": "office",
+      "description": "The Underground publicity office. Tall desk, stacks of posters.",
+      "shots": [
+        {
+          "shot_id": "3A",
+          "start": 15,
+          "end": 21,
+          "shot_type": "two-shot",
+          "camera": "wide, static",
+          "characters": [
+            "lead",
+            "rival"
+          ],
+          "action": "@lead slides the diagram across the desk; @rival lifts it with two fingers and frowns.",
+          "dialogue": [
+            {
+              "character": "rival",
+              "line": "It's not even to scale!"
+            },
+            {
+              "character": "narrator",
+              "line": "The publicity office hands it back. Too radical, they say."
+            }
+          ],
+          "sfx": [
+            "paper slide",
+            "desk thud"
+          ],
+          "animation_prompt": "@rival behind a tall desk holding the map at arm's length, @lead hopeful, 1930s office set"
+        },
+        {
+          "shot_id": "3B",
+          "start": 21,
+          "end": 27,
+          "shot_type": "close-up",
+          "camera": "slow push-in on @lead",
+          "characters": [
+            "lead"
+          ],
+          "action": "@lead walks home in the rain holding the rolled-up map, then glances at it and half-smiles.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "Beck later recalled the map was simply handed back to him."
+            },
+            {
+              "character": "lead",
+              "line": "Maybe not the end."
+            }
+          ],
+          "sfx": [
+            "rain patter",
+            "footsteps"
+          ],
+          "animation_prompt": "@lead on a rainy street at dusk, rolled map under his arm, small determined smile"
+        }
+      ]
+    },
+    {
+      "scene_no": 4,
+      "beat": "escalation",
+      "start": 27,
+      "end": 40,
+      "location": "office",
+      "description": "The design comes back, sharper, and gets a trial.",
+      "shots": [
+        {
+          "shot_id": "4A",
+          "start": 27,
+          "end": 33.5,
+          "shot_type": "medium",
+          "camera": "whip pan between desk and drawing table",
+          "characters": [
+            "lead",
+            "rival"
+          ],
+          "action": "@lead refines the map and posts it again; @rival reads it, sighs, and stamps TRIAL.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "He keeps refining it and sends it in again. This time, they agree to a trial."
+            }
+          ],
+          "sfx": [
+            "envelope swish",
+            "stamp thump"
+          ],
+          "animation_prompt": "split set: @lead redrawing, then @rival reluctantly stamping TRIAL"
+        },
+        {
+          "shot_id": "4B",
+          "start": 33.5,
+          "end": 40,
+          "shot_type": "wide",
+          "camera": "crane down onto a busy platform",
+          "characters": [
+            "crowd"
+          ],
+          "action": "Passengers unfold small pocket maps and nod; one taps a station and grins.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "In January 1933, the pocket map goes out to passengers. It is just what they wanted."
+            },
+            {
+              "character": "crowd",
+              "line": "Oh, that's easy!"
+            }
+          ],
+          "sfx": [
+            "crowd murmur",
+            "train arrival"
+          ],
+          "animation_prompt": "@crowd of 1930s passengers on a lit platform reading pocket maps",
+          "on_screen_text": [
+            "January 1933"
+          ]
+        }
+      ]
+    },
+    {
+      "scene_no": 5,
+      "beat": "payoff",
+      "start": 40,
+      "end": 56,
+      "location": "explainer_stage",
+      "description": "Numbers and comparisons on the explainer stage, then the boss's verdict.",
+      "shots": [
+        {
+          "shot_id": "5A",
+          "start": 40,
+          "end": 46,
+          "shot_type": "insert",
+          "camera": "top-down on a growing paper stack",
+          "characters": [],
+          "action": "Pocket maps pile up into a tower that grows past the top of the frame.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "Some 850,000 copies are printed in the first two months."
+            }
+          ],
+          "sfx": [
+            "printing press",
+            "paper flutter"
+          ],
+          "animation_prompt": "tower of pocket maps rising on the explainer stage, counter ticking up",
+          "on_screen_text": [
+            "850,000"
+          ]
+        },
+        {
+          "shot_id": "5B",
+          "start": 46,
+          "end": 51,
+          "shot_type": "medium",
+          "camera": "static, slight low angle",
+          "characters": [
+            "expert",
+            "lead"
+          ],
+          "action": "@expert holds the map up to the light, then shakes @lead's hand.",
+          "dialogue": [
+            {
+              "character": "expert",
+              "line": "A better map than any we have had."
+            }
+          ],
+          "sfx": [
+            "handshake pat"
+          ],
+          "animation_prompt": "@expert in a 1930s suit admiring the map, @lead proud, warm office light"
+        },
+        {
+          "shot_id": "5C",
+          "start": 51,
+          "end": 56,
+          "shot_type": "wide",
+          "camera": "pull back to a spinning globe of metro maps",
+          "characters": [
+            "lead"
+          ],
+          "action": "@lead stands beside a globe; small diagram-style metro maps pop up over cities.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "Beck keeps designing the map until 1959, and metro maps around the world follow his idea."
+            }
+          ],
+          "sfx": [
+            "soft pops",
+            "whoosh"
+          ],
+          "animation_prompt": "@lead beside a stylised globe as diagram maps appear over many cities",
+          "on_screen_text": [
+            "1959"
+          ]
+        }
+      ]
+    },
+    {
+      "scene_no": 6,
+      "beat": "button",
+      "start": 56,
+      "end": 60,
+      "location": "station",
+      "description": "Back on the platform: today's map, with the credit line.",
+      "shots": [
+        {
+          "shot_id": "6A",
+          "start": 56,
+          "end": 60,
+          "shot_type": "close-up",
+          "camera": "slow push-in on the small print",
+          "characters": [],
+          "action": "A modern map; the camera finds a tiny credit line in the corner.",
+          "dialogue": [
+            {
+              "character": "narrator",
+              "line": "And every Tube map today still carries his name."
+            }
+          ],
+          "sfx": [
+            "station chime"
+          ],
+          "animation_prompt": "modern-style diagram on a platform wall, focus on a small credit line in the corner"
+        }
+      ]
+    }
+  ],
+  "owner_review": {
+    "status": "draft",
+    "notes": "New-format sample script. Not approved; not selected for production."
+  }
+}

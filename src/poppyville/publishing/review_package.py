@@ -19,8 +19,9 @@ def init_review_package(ep: dict[str, Any], bible: dict[str, Any], locations: di
     pkg.mkdir(parents=True, exist_ok=True)
     (pkg / "script.md").write_text(render_markdown(ep, bible, locations, category_labels), encoding="utf-8")
     (pkg / "captions.srt").write_text(to_srt(build_captions(ep)), encoding="utf-8")
-    description = (f"{ep['summary']}\n\nPoppyville: Every Day Has a Little Story!\n"
-                   "An original animated story for children. Made for Kids.")
+    sources = "\n".join(f"- {s.get('publisher')}: {s.get('url')}" for s in ep.get("sources") or [])
+    description = (f"{ep['summary']}\n\nSources:\n{sources}\n\n"
+                   "Poppyville: an original animated channel of true stories, science and quizzes.")
     save_json(pkg / "manifest.json", {
         "episode_id": ep["episode_id"],
         "items": {

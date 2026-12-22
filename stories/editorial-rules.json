@@ -1,290 +1,159 @@
 {
   "version": "0.1.0",
+  "audience": "general (13+ and families); NOT Made for Kids",
   "category_allocation": {
-    "family_comedy": 25,
-    "educational": 15,
-    "pets_animals": 15,
-    "songs_rhymes": 10,
-    "friends_neighbours": 10,
-    "emotions_relationships": 10,
-    "outings_discoveries": 10,
-    "festivals_occasions": 5
+    "engineering": 20,
+    "science": 20,
+    "history": 20,
+    "inventions": 15,
+    "nature": 10,
+    "space": 10,
+    "places_and_records": 5
   },
   "category_labels": {
-    "family_comedy": "Family comedy and everyday stories",
-    "educational": "Learning and educational stories",
-    "pets_animals": "Pets and animals",
-    "songs_rhymes": "Nursery rhymes and original songs",
-    "friends_neighbours": "Friends and neighbours",
-    "emotions_relationships": "Emotions and relationships",
-    "outings_discoveries": "Outings and discoveries",
-    "festivals_occasions": "Festivals and special occasions",
-    "series_introduction": "Series introduction (one-time welcome)"
+    "engineering": "Engineering and how things are built",
+    "science": "Science explained",
+    "history": "True stories from history",
+    "inventions": "Inventions and their unlikely inventors",
+    "nature": "Nature and animals",
+    "space": "Space",
+    "places_and_records": "Remarkable places and records"
   },
-  "category_locations": {
-    "family_comedy": [
-      "kitchen",
-      "living_room",
-      "children_bedrooms",
-      "backyard",
-      "study_area"
-    ],
-    "educational": [
-      "kitchen",
-      "garden",
-      "classroom",
-      "living_room",
-      "fruit_veg_shop"
-    ],
-    "pets_animals": [
-      "backyard",
-      "living_room",
-      "park",
-      "kitchen"
-    ],
-    "songs_rhymes": [
-      "living_room",
-      "backyard",
-      "classroom",
-      "park",
-      "children_bedrooms"
-    ],
-    "friends_neighbours": [
-      "neighbours_house",
-      "playground",
-      "street",
-      "park"
-    ],
-    "emotions_relationships": [
-      "children_bedrooms",
-      "classroom",
-      "playground",
-      "living_room"
-    ],
-    "outings_discoveries": [
-      "bakery",
-      "grocery_shop",
-      "fruit_veg_shop",
-      "stationery_shop",
-      "park",
-      "street"
-    ],
-    "festivals_occasions": [
-      "celebration_venue",
-      "house_exterior",
-      "living_room",
-      "neighbours_house"
-    ]
+  "structures": {
+    "underdog_vindicated": "Someone is doubted, keeps going, and is proved right",
+    "problem_and_clever_fix": "A real problem, failed attempts, then the clever fix and why it works",
+    "myth_busted": "A popular belief, the test, and what is really true",
+    "unlikely_origin": "An everyday thing and the surprising story of how it began",
+    "how_it_works": "Something looks impossible; we open it up step by step",
+    "race_against_time": "A deadline or danger, and how people beat it",
+    "quiz_guess": "Ask one question, show the choices, count down, rule out wrong answers, reveal and explain",
+    "find_it": "A picture puzzle (odd one out, hidden object, what is wrong here); give time to look, then reveal and explain"
   },
+  "formats": {
+    "short": {
+      "aspect_ratio": "9:16",
+      "min_seconds": 45,
+      "max_seconds": 90,
+      "enabled": true
+    },
+    "long": {
+      "aspect_ratio": "16:9",
+      "min_seconds": 360,
+      "max_seconds": 900,
+      "enabled": false,
+      "note": "PROPOSED: long versions earn far more per view; enable after the short format is proven"
+    }
+  },
+  "hook": {
+    "must_end_by_seconds": 3.0
+  },
+  "required_beats": [
+    "hook",
+    "setup",
+    "stakes",
+    "escalation",
+    "payoff"
+  ],
+  "optional_final_beat": "button",
+  "payoff_not_before_fraction": 0.6,
+  "shots": {
+    "min_seconds": 1.5,
+    "max_seconds": 8.0
+  },
+  "dialogue": {
+    "max_words_per_line": 32,
+    "words_per_second_warn": 3.2,
+    "words_per_second_error": 3.8
+  },
+  "sources": {
+    "min_sources": 2,
+    "min_distinct_publishers": 2
+  },
+  "absolute_words": [
+    "always",
+    "never",
+    "proven",
+    "100%",
+    "everyone",
+    "nobody",
+    "first ever",
+    "only one"
+  ],
+  "banned_words": [
+    "fuck",
+    "shit",
+    "bitch",
+    "bastard",
+    "damn",
+    "crap",
+    "retard",
+    "slut",
+    "whore",
+    "nigga",
+    "faggot"
+  ],
+  "hazard_words": [
+    "explosive",
+    "explosion",
+    "bomb",
+    "fire",
+    "poison",
+    "toxic",
+    "acid",
+    "electric shock",
+    "high voltage",
+    "weapon",
+    "gun",
+    "knife",
+    "drown",
+    "fall from",
+    "jump from",
+    "overdose",
+    "cliff"
+  ],
+  "sensitive_words": [
+    "cure",
+    "treatment",
+    "diagnosis",
+    "medicine",
+    "dose",
+    "invest",
+    "stock",
+    "crypto",
+    "loan",
+    "election",
+    "vote",
+    "religion",
+    "suicide"
+  ],
   "cooldowns": {
-    "location": {
-      "window": 5,
+    "category": {
+      "window": 4,
       "max_in_window": 2,
       "severity": "warning"
     },
-    "ending_type": {
+    "structure": {
       "window": 3,
-      "max_in_window": 1,
-      "severity": "warning"
-    },
-    "educational_topic": {
-      "window": 20,
       "max_in_window": 1,
       "severity": "error"
     },
-    "character_combo": {
-      "window": 8,
-      "max_in_window": 1,
-      "severity": "warning"
-    },
-    "lead_character": {
+    "location": {
       "window": 4,
       "max_in_window": 2,
       "severity": "warning"
     }
   },
   "similarity": {
-    "joke_jaccard": 0.6,
-    "conflict_jaccard": 0.5
+    "hook_jaccard": 0.5,
+    "topic_jaccard": 0.6,
+    "payoff_jaccard": 0.5
   },
-  "duration": {
-    "min_seconds": 30,
-    "max_seconds": 60
-  },
-  "shots": {
-    "min_seconds": 1.2,
-    "max_seconds": 6.0
-  },
-  "hook": {
-    "must_end_by_seconds": 3.5
-  },
-  "resolution_not_before_fraction": 0.55,
-  "dialogue": {
-    "max_words_per_line": 9,
-    "words_per_second_warn": 2.6,
-    "words_per_second_error": 3.2
-  },
-  "required_beats": [
-    "hook",
-    "situation",
-    "incident",
-    "resolution",
-    "payoff"
-  ],
-  "banned_words": [
-    "stupid",
-    "idiot",
-    "shut up",
-    "hate",
-    "kill",
-    "dumb",
-    "ugly",
-    "fat",
-    "die",
-    "dead",
-    "hell",
-    "damn",
-    "crap",
-    "loser",
-    "bad boy",
-    "bad girl"
-  ],
-  "fantasy_words": [
-    "magic",
-    "magical",
-    "wizard",
-    "witch",
-    "fairy",
-    "dragon",
-    "ghost",
-    "monster",
-    "superpower",
-    "spell",
-    "kingdom",
-    "unicorn",
-    "genie"
-  ],
-  "hazard_words": [
-    "knife",
-    "sharp",
-    "stove",
-    "hot pan",
-    "oven",
-    "boiling",
-    "scissors",
-    "fire",
-    "matches",
-    "medicine",
-    "road",
-    "crossing",
-    "traffic",
-    "chemical",
-    "bleach",
-    "electric",
-    "socket",
-    "pond",
-    "swimming",
-    "slice",
-    "slicing",
-    "chop",
-    "bath",
-    "tub",
-    "hose"
-  ],
-  "educational_topic_bank": {
-    "educational": [
-      "counting 1 to 5",
-      "counting 1 to 10",
-      "primary colours",
-      "basic shapes",
-      "alphabet recognition",
-      "fruits and vegetables",
-      "animal sounds",
-      "body parts",
-      "opposites",
-      "washing hands",
-      "road safety",
-      "taking turns",
-      "plants need soil water sunlight",
-      "where milk comes from",
-      "understanding rain"
-    ],
-    "pets_animals": [
-      "feeding pets",
-      "pet bath time",
-      "caring for animals",
-      "what animals eat",
-      "animal homes"
-    ],
-    "emotions_relationships": [
-      "saying sorry",
-      "being patient",
-      "sharing",
-      "helping a friend",
-      "managing frustration",
-      "overcoming a small fear"
-    ]
-  },
-  "category_leads": {
-    "family_comedy": [
-      "leo",
-      "max",
-      "oliver",
-      "emma",
-      "charlie"
-    ],
-    "educational": [
-      "sophie",
-      "oliver",
-      "emma",
-      "leo"
-    ],
-    "pets_animals": [
-      "charlie",
-      "daisy",
-      "leo",
-      "sophie"
-    ],
-    "songs_rhymes": [
-      "max",
-      "sophie",
-      "emma",
-      "oliver",
-      "leo"
-    ],
-    "friends_neighbours": [
-      "sophie",
-      "leo",
-      "oliver",
-      "emma"
-    ],
-    "emotions_relationships": [
-      "sophie",
-      "leo",
-      "max",
-      "emma",
-      "oliver"
-    ],
-    "outings_discoveries": [
-      "leo",
-      "sophie",
-      "emma",
-      "oliver",
-      "max"
-    ],
-    "festivals_occasions": [
-      "emma",
-      "oliver",
-      "sophie",
-      "leo",
-      "max"
-    ]
-  },
-  "special_categories": {
-    "series_introduction": {
-      "label": "Series introduction (one-time welcome)",
-      "max_count": 1,
-      "note": "Not part of the content mix; the planner never schedules it and scheduled drafting never writes one."
-    }
+  "beat_meaning": {
+    "hook": "the question or surprising claim, in the first 3 seconds",
+    "setup": "who, where, when, one exact sourced number; for quizzes and puzzles, the choices or the picture",
+    "stakes": "why it matters or the doubt; for quizzes and puzzles, the countdown or a hint",
+    "escalation": "the obstacles, failed tries or wrong answers ruled out",
+    "payoff": "the answer, proof or result, and why it works",
+    "button": "optional one-line ending (a smile, a twist, a call-back); never 'part 2'"
   }
 }

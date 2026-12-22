@@ -1,4 +1,4 @@
-"""Poppyville Studio: tooling for an original children's 3D-cartoon YouTube Shorts brand.
+"""Poppyville Studio: tooling for an original animated channel of true stories, science, quizzes and picture puzzles.
 
 Status key used throughout the project docs:
   WORKING   - implemented and covered by tests

@@ -8,7 +8,7 @@ Rules enforced (master instructions Part 11):
 - only 'approved' episodes qualify (rejected, failed, draft, in-production and pending episodes never do);
 - approval must name the approver and carry evidence;
 - a real, non-empty .mp4 must exist, QC must have passed, and the 10-item review package must be complete;
-- audience must be 'Made for Kids';
+- the audience setting must match publishing_controls (general audience: 'not_made_for_kids');
 - automated (unattended) publishing is off by default, can only be enabled by the owner, and never within the
   first 7 days after the first publication.
 """
@@ -153,8 +153,9 @@ def check_publishable(record: dict[str, Any] | None, controls: dict[str, Any], r
     if not complete:
         reasons.append(f"review package incomplete (review/{stage}/{record['episode_id']}): missing {', '.join(missing)}")
 
-    if record.get("youtube_audience") != controls.get("audience_setting_required", "made_for_kids"):
-        reasons.append("audience setting must be 'Made for Kids'")
+    required = controls.get("audience_setting_required", "not_made_for_kids")
+    if record.get("youtube_audience") != required:
+        reasons.append(f"audience setting must be '{required}'")
     if record.get("publishing_status") not in ("unpublished", "queued", "upload_failed"):
         reasons.append(f"publishing status is '{record.get('publishing_status')}'")
     return GateResult(not reasons, reasons)
