@@ -93,6 +93,10 @@ python scripts/doctor.py
 `/pv-session` (where are we), `/pv-story` (one sourced script end to end), plus `/poppy-plan`, `/poppy-review`,
 `/poppy-test` with the `architecture-advisor`, `code-reviewer` and `test-engineer` subagents.
 
+## Gemini (Antigravity CLI)
+`AGENTS.md` and `.agents/` are generated copies of this file and `.claude/` for Gemini (`docs/setup-gemini.md`).
+Edit only the Claude files, then run `python scripts/sync_agent_files.py`; the tests fail if the copies drift.
+
 ## Saving usage (Claude Pro limits)
 Start with `/pv-session`. Open single files, never whole folders. Regenerate `.md` outputs instead of reading them.
 If the owner asks for the same multi-step thing twice, propose a new skill in `.claude/skills/`.
